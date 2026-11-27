@@ -1,0 +1,1555 @@
+{
+  "note": "Step 11 item 6: one ISO week (2026-W47, signal days 16-20 Nov 2026) of V1's virtual grades of every evening swing candidate (trader/swing/streams.json, source 'evening', spec 077), as V1 holds them on 27 Nov: 80 candidates, 14 graded so far (7 with an R, the rest 'no trade'); grade null means the 10-session hold is still open. A re-cut follows once the week is graded (about 4 Dec 2026). Kept as V1 writes them: source, symbol, signal_date, stop, grade, ctx (the brief's verdict text, ATR, setup and sector). Market data only.",
+  "source": "V1 eefaa20, read-only copy made after V1's day_done of 27 Nov 2026",
+  "entries": [
+    {
+      "source": "evening",
+      "symbol": "ANGELONE",
+      "signal_date": "2026-11-17",
+      "stop": 307.05,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 12 % (target first 1.3 % vs stop first 9.0 %).",
+        "atr": 12.92,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "AXISBANK",
+      "signal_date": "2026-11-17",
+      "stop": 1220.2,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 2 % (target first 0.0 % vs stop first 1.4 %).",
+        "atr": 28.23,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BSE",
+      "signal_date": "2026-11-17",
+      "stop": 3576.7,
+      "grade": null,
+      "mended": "17 Nov 2026 (Spec 077 audit): stop 3471.6 -> 3576.7; the cache lacked the 8 Nov Muhurat bar, so the 10-session low reached 3 Nov",
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 20 % (target first 5.9 % vs stop first 24.2 %).",
+        "atr": 107.81,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "CANBK",
+      "signal_date": "2026-11-17",
+      "stop": 117.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 0 % (target first 0.0 % vs stop first 2.7 %).",
+        "atr": 3.18,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "DIVISLAB",
+      "signal_date": "2026-11-17",
+      "stop": 9887.5,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 12 of 3000 replays reached the target or the stop in 10 sessions (0.20 % vs 0.20 %); the time exit decides almost every one.",
+        "atr": 356.5,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ETERNAL",
+      "signal_date": "2026-11-17",
+      "stop": 339.95,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 11 % (target first 1.4 % vs stop first 11.2 %).",
+        "atr": 9.04,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "FIRSTCRY",
+      "signal_date": "2026-11-17",
+      "stop": 156.59,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 11 % (target first 1.7 % vs stop first 13.7 %).",
+        "atr": 7.34,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "GROWW",
+      "signal_date": "2026-11-17",
+      "stop": 204.97,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 23 % (target first 5.4 % vs stop first 17.8 %).",
+        "atr": 8.19,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "HDFCBANK",
+      "signal_date": "2026-11-17",
+      "stop": 719.2,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 0 % (target first 0.0 % vs stop first 1.4 %).",
+        "atr": 17.82,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ICICIBANK",
+      "signal_date": "2026-11-17",
+      "stop": 1412.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 1 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.03 %); the time exit decides almost every one.",
+        "atr": 34.39,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "KOTAKBANK",
+      "signal_date": "2026-11-17",
+      "stop": 456.3,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 1 % (target first 0.0 % vs stop first 2.9 %).",
+        "atr": 10.41,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "LAURUSLABS",
+      "signal_date": "2026-11-17",
+      "stop": 2189.9,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the target: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 42 % (target first 9.9 % vs stop first 13.8 %).",
+        "atr": 97.04,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "LT",
+      "signal_date": "2026-11-17",
+      "stop": 3923.7,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 9 % (target first 2.1 % vs stop first 20.5 %).",
+        "atr": 74.77,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "M&M",
+      "signal_date": "2026-11-17",
+      "stop": 2899.6,
+      "grade": null,
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MAXHEALTH",
+      "signal_date": "2026-11-17",
+      "stop": 890.9,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 25 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.83 %); the time exit decides almost every one.",
+        "atr": 28.47,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MCX",
+      "signal_date": "2026-11-17",
+      "stop": 3251.9,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 9 % (target first 0.7 % vs stop first 7.3 %).",
+        "atr": 129.99,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "PNB",
+      "signal_date": "2026-11-17",
+      "stop": 120.08,
+      "grade": {
+        "R": null,
+        "exit": "stop wider than 15 %: no trade",
+        "exit_date": "2026-11-18",
+        "entry": 150.22
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "RELIANCE",
+      "signal_date": "2026-11-17",
+      "stop": 1294.9,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 13 % (target first 3.0 % vs stop first 21.2 %).",
+        "atr": 30.68,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "SBIN",
+      "signal_date": "2026-11-17",
+      "stop": 968.3,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 22 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.73 %); the time exit decides almost every one.",
+        "atr": 24.94,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "TATACHEM",
+      "signal_date": "2026-11-17",
+      "stop": 596.65,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 24 % (target first 6.2 % vs stop first 19.9 %).",
+        "atr": 18.39,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ANGELONE",
+      "signal_date": "2026-11-18",
+      "stop": 317.05,
+      "grade": {
+        "R": 1.929,
+        "exit": "target",
+        "exit_date": "2026-11-27",
+        "entry": 337.0,
+        "exit_px": 376.9,
+        "cost_R": 0.071
+      },
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 12.6 % vs stop first 33.7 %).",
+        "atr": 14.57,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "APOLLOHOSP",
+      "signal_date": "2026-11-18",
+      "stop": 8251.5,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 8 % (target first 0.7 % vs stop first 8.2 %).",
+        "atr": 186.46,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BAJFINANCE",
+      "signal_date": "2026-11-18",
+      "stop": 1019.9,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 15 % (target first 3.3 % vs stop first 18.5 %).",
+        "atr": 31.05,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BSE",
+      "signal_date": "2026-11-18",
+      "stop": 3651.6,
+      "grade": {
+        "R": 1.89,
+        "exit": "target",
+        "exit_date": "2026-11-26",
+        "entry": 3765.0,
+        "exit_px": 3991.8,
+        "cost_R": 0.11
+      },
+      "ctx": {
+        "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 37 % (target first 33.4 % vs stop first 56.6 %).",
+        "atr": 119.15,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "DIVISLAB",
+      "signal_date": "2026-11-18",
+      "stop": 9887.5,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 13 of 3000 replays reached the target or the stop in 10 sessions (0.13 % vs 0.30 %); the time exit decides almost every one.",
+        "atr": 358.82,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ETERNAL",
+      "signal_date": "2026-11-18",
+      "stop": 345.45,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 12.3 % vs stop first 33.7 %).",
+        "atr": 8.88,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "GROWW",
+      "signal_date": "2026-11-18",
+      "stop": 208.54,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 12.9 % vs stop first 35.8 %).",
+        "atr": 8.53,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "HDFCBANK",
+      "signal_date": "2026-11-18",
+      "stop": 749.05,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 1 % (target first 0.2 % vs stop first 11.9 %).",
+        "atr": 18.09,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ICICIBANK",
+      "signal_date": "2026-11-18",
+      "stop": 1445.8,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 18 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.60 %); the time exit decides almost every one.",
+        "atr": 34.22,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "IIFL",
+      "signal_date": "2026-11-18",
+      "stop": 583.25,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 5 % (target first 0.6 % vs stop first 12.2 %).",
+        "atr": 34.24,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "INOXINDIA",
+      "signal_date": "2026-11-18",
+      "stop": 1821.6,
+      "grade": {
+        "R": null,
+        "exit": "stop wider than 15 %: no trade",
+        "exit_date": "2026-11-19",
+        "entry": 2144.4
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ITC",
+      "signal_date": "2026-11-18",
+      "stop": 275.8,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 1 % (target first 0.1 % vs stop first 10.7 %).",
+        "atr": 6.81,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "KOTAKBANK",
+      "signal_date": "2026-11-18",
+      "stop": 457.1,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 3 % (target first 0.1 % vs stop first 4.0 %).",
+        "atr": 9.69,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "LT",
+      "signal_date": "2026-11-18",
+      "stop": 3996.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 24 % (target first 12.6 % vs stop first 39.4 %).",
+        "atr": 73.74,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "M&M",
+      "signal_date": "2026-11-18",
+      "stop": 2984.1,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 0 % (target first 0.0 % vs stop first 3.5 %).",
+        "atr": 89.75,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MARUTI",
+      "signal_date": "2026-11-18",
+      "stop": 12249.0,
+      "grade": {
+        "R": 1.884,
+        "exit": "target",
+        "exit_date": "2026-11-19",
+        "entry": 12632.0,
+        "exit_px": 13398.0,
+        "cost_R": 0.116
+      },
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 17 % (target first 10.4 % vs stop first 49.6 %).",
+        "atr": 299.71,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MCX",
+      "signal_date": "2026-11-18",
+      "stop": 3285.7,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 5.8 % vs stop first 16.4 %).",
+        "atr": 136.17,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "RELIANCE",
+      "signal_date": "2026-11-18",
+      "stop": 1294.9,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 15 % (target first 4.3 % vs stop first 23.9 %).",
+        "atr": 30.39,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "SBIN",
+      "signal_date": "2026-11-18",
+      "stop": 987.15,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 18 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.60 %); the time exit decides almost every one.",
+        "atr": 26.34,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "URBANCO",
+      "signal_date": "2026-11-18",
+      "stop": 155.09,
+      "grade": null,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 22 % (target first 5.3 % vs stop first 18.3 %).",
+        "atr": 7.24,
+        "sector_now": null,
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "AMBER",
+      "signal_date": "2026-11-19",
+      "stop": 5999.5,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 10 % (target first 1.6 % vs stop first 14.4 %).",
+        "atr": 321.18,
+        "sector_now": {
+          "row": "Consumer Durables",
+          "industry": "Consumer Durables",
+          "pct": 3.64,
+          "rank": 2,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 2.5
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "AXISBANK",
+      "signal_date": "2026-11-19",
+      "stop": 1272.0,
+      "grade": null,
+      "p_win": 0.339,
+      "n": 12.1,
+      "exp_R": -0.159,
+      "exp_R_low": -0.625,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 6 % (target first 0.5 % vs stop first 7.7 %).",
+        "atr": 28.34,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BAJFINANCE",
+      "signal_date": "2026-11-19",
+      "stop": 1040.9,
+      "grade": null,
+      "p_win": 0.531,
+      "n": 11.3,
+      "exp_R": 0.076,
+      "exp_R_low": -0.438,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 21 % (target first 8.5 % vs stop first 31.9 %).",
+        "atr": 30.63,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BSE",
+      "signal_date": "2026-11-19",
+      "stop": 3707.9,
+      "grade": {
+        "R": -1.258,
+        "exit": "stop",
+        "exit_date": "2026-11-20",
+        "entry": 3745.0,
+        "exit_px": 3707.9,
+        "cost_R": 0.258
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "GROWW",
+      "signal_date": "2026-11-19",
+      "stop": 208.54,
+      "grade": null,
+      "p_win": 0.344,
+      "n": 12.8,
+      "exp_R": -0.153,
+      "exp_R_low": -0.652,
+      "ctx": {
+        "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 35 % (target first 22.3 % vs stop first 42.3 %).",
+        "atr": 8.72,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "HDFCBANK",
+      "signal_date": "2026-11-19",
+      "stop": 754.0,
+      "grade": null,
+      "p_win": 0.229,
+      "n": 10.5,
+      "exp_R": -0.557,
+      "exp_R_low": -1.084,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 2 % (target first 0.1 % vs stop first 8.5 %).",
+        "atr": 18.32,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "HEROMOTOCO",
+      "signal_date": "2026-11-19",
+      "stop": 5233.0,
+      "grade": null,
+      "p_win": 0.35,
+      "n": 12.3,
+      "exp_R": -0.256,
+      "exp_R_low": -0.7,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 10 % (target first 3.2 % vs stop first 28.5 %).",
+        "atr": 130.39,
+        "sector_now": {
+          "row": "Auto",
+          "industry": "Automobile and Auto Components",
+          "pct": 4.4,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 3.26
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ICICIBANK",
+      "signal_date": "2026-11-19",
+      "stop": 1504.5,
+      "grade": null,
+      "p_win": 0.5,
+      "n": 12.4,
+      "exp_R": 0.069,
+      "exp_R_low": -0.442,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 9 % (target first 0.6 % vs stop first 5.8 %).",
+        "atr": 34.34,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "INDIGO",
+      "signal_date": "2026-11-19",
+      "stop": 5290.0,
+      "grade": null,
+      "p_win": 0.287,
+      "n": 12.9,
+      "exp_R": -0.392,
+      "exp_R_low": -0.877,
+      "ctx": {
+        "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 29 % (target first 20.8 % vs stop first 51.9 %).",
+        "atr": 152.82,
+        "sector_now": {
+          "row": "Services",
+          "industry": "Services",
+          "pct": 0.32,
+          "rank": 14,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.82
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "IREDA",
+      "signal_date": "2026-11-19",
+      "stop": 107.99,
+      "grade": {
+        "R": null,
+        "exit": "stop wider than 15 %: no trade",
+        "exit_date": "2026-11-20",
+        "entry": 129.0
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ITC",
+      "signal_date": "2026-11-19",
+      "stop": 275.8,
+      "grade": null,
+      "p_win": 0.288,
+      "n": 11.8,
+      "exp_R": -0.301,
+      "exp_R_low": -0.767,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 0 % (target first 0.0 % vs stop first 7.1 %).",
+        "atr": 6.81,
+        "sector_now": {
+          "row": "FMCG",
+          "industry": "Fast Moving Consumer Goods",
+          "pct": 2.09,
+          "rank": 4,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.95
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "LTFOODS",
+      "signal_date": "2026-11-19",
+      "stop": 411.8,
+      "grade": null,
+      "p_win": 0.402,
+      "n": 12.7,
+      "exp_R": -0.173,
+      "exp_R_low": -0.681,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 14.2 % vs stop first 38.6 %).",
+        "atr": 13.61,
+        "sector_now": {
+          "row": "FMCG",
+          "industry": "Fast Moving Consumer Goods",
+          "pct": 2.09,
+          "rank": 4,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.95
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "M&M",
+      "signal_date": "2026-11-19",
+      "stop": 3130.0,
+      "grade": null,
+      "p_win": 0.398,
+      "n": 10.3,
+      "exp_R": 0.088,
+      "exp_R_low": -0.455,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 3 % (target first 0.1 % vs stop first 3.1 %).",
+        "atr": 98.78,
+        "sector_now": {
+          "row": "Auto",
+          "industry": "Automobile and Auto Components",
+          "pct": 4.4,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 3.26
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MARUTI",
+      "signal_date": "2026-11-19",
+      "stop": 12450.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 4 % (target first 0.4 % vs stop first 9.4 %).",
+        "atr": 362.86,
+        "sector_now": {
+          "row": "Auto",
+          "industry": "Automobile and Auto Components",
+          "pct": 4.4,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 3.26
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MCX",
+      "signal_date": "2026-11-19",
+      "stop": 3305.9,
+      "grade": null,
+      "p_win": 0.507,
+      "n": 14.8,
+      "exp_R": 0.209,
+      "exp_R_low": -0.261,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 5.2 % vs stop first 15.0 %).",
+        "atr": 138.65,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "PNB",
+      "signal_date": "2026-11-19",
+      "stop": 124.3,
+      "grade": {
+        "R": null,
+        "exit": "stop wider than 15 %: no trade",
+        "exit_date": "2026-11-20",
+        "entry": 154.0
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "PWL",
+      "signal_date": "2026-11-19",
+      "stop": 126.14,
+      "grade": null,
+      "p_win": 0.376,
+      "n": 9.3,
+      "exp_R": -0.127,
+      "exp_R_low": -0.706,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 28 % (target first 18.1 % vs stop first 46.3 %).",
+        "atr": 5.67,
+        "sector_now": {
+          "row": "Consumption",
+          "industry": "Consumer Services",
+          "pct": 2.08,
+          "rank": 5,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.94
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "RELIANCE",
+      "signal_date": "2026-11-19",
+      "stop": 1294.9,
+      "grade": null,
+      "p_win": 0.294,
+      "n": 11.9,
+      "exp_R": -0.165,
+      "exp_R_low": -0.641,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 13 % (target first 2.5 % vs stop first 16.3 %).",
+        "atr": 31.16,
+        "sector_now": {
+          "row": "Oil & Gas",
+          "industry": "Oil Gas & Consumable Fuels",
+          "pct": 0.86,
+          "rank": 10,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.28
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "SBIN",
+      "signal_date": "2026-11-19",
+      "stop": 990.45,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 6 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.20 %); the time exit decides almost every one.",
+        "atr": 27.26,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 1.1,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.04
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "VOLTAS",
+      "signal_date": "2026-11-19",
+      "stop": 1016.4,
+      "grade": {
+        "R": null,
+        "exit": "stop wider than 15 %: no trade",
+        "exit_date": "2026-11-20",
+        "entry": 1232.1
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Consumer Durables",
+          "industry": "Consumer Durables",
+          "pct": 3.64,
+          "rank": 2,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 2.5
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "APOLLOHOSP",
+      "signal_date": "2026-11-20",
+      "stop": 8428.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 3 % (target first 0.1 % vs stop first 2.8 %).",
+        "atr": 204.0,
+        "sector_now": {
+          "row": "Healthcare",
+          "industry": "Healthcare",
+          "pct": 0.78,
+          "rank": 5,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.34
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "AXISBANK",
+      "signal_date": "2026-11-20",
+      "stop": 1295.1,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 2 % (target first 0.0 % vs stop first 1.7 %).",
+        "atr": 32.91,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BAJFINANCE",
+      "signal_date": "2026-11-20",
+      "stop": 1061.7,
+      "grade": null,
+      "p_win": 0.531,
+      "n": 11.3,
+      "exp_R": 0.077,
+      "exp_R_low": -0.438,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 23 % (target first 9.2 % vs stop first 31.3 %).",
+        "atr": 32.53,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BHARTIARTL",
+      "signal_date": "2026-11-20",
+      "stop": 2040.3,
+      "grade": null,
+      "p_win": 0.378,
+      "n": 12.7,
+      "exp_R": -0.219,
+      "exp_R_low": -0.596,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 7 % (target first 1.2 % vs stop first 16.1 %).",
+        "atr": 42.95,
+        "sector_now": {
+          "row": "Infrastructure",
+          "industry": "Telecommunication",
+          "pct": 0.61,
+          "rank": 8,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.51
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "BSE",
+      "signal_date": "2026-11-20",
+      "stop": 3693.9,
+      "grade": {
+        "R": 1.882,
+        "exit": "target",
+        "exit_date": "2026-11-27",
+        "entry": 3800.0,
+        "exit_px": 4012.2,
+        "cost_R": 0.118
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "GROWW",
+      "signal_date": "2026-11-20",
+      "stop": 216.14,
+      "grade": {
+        "R": -1.106,
+        "exit": "stop",
+        "exit_date": "2026-11-23",
+        "entry": 222.97,
+        "exit_px": 216.14,
+        "cost_R": 0.106
+      },
+      "p_win": 0.336,
+      "n": 12.8,
+      "exp_R": -0.18,
+      "exp_R_low": -0.679,
+      "ctx": {
+        "verdict": "Leans toward the target: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 39 % (target first 32.6 % vs stop first 51.7 %).",
+        "atr": 8.77,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "HDFCBANK",
+      "signal_date": "2026-11-20",
+      "stop": 782.5,
+      "grade": null,
+      "p_win": 0.236,
+      "n": 10.6,
+      "exp_R": -0.545,
+      "exp_R_low": -1.072,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 0 % (target first 0.0 % vs stop first 8.3 %).",
+        "atr": 19.94,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "HINDALCO",
+      "signal_date": "2026-11-20",
+      "stop": 879.45,
+      "grade": {
+        "R": -1.125,
+        "exit": "stop",
+        "exit_date": "2026-11-25",
+        "entry": 901.5,
+        "exit_px": 879.45,
+        "cost_R": 0.125
+      },
+      "p_win": 0.437,
+      "n": 13.5,
+      "exp_R": 0.015,
+      "exp_R_low": -0.447,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 18 % (target first 6.1 % vs stop first 27.4 %).",
+        "atr": 28.66,
+        "sector_now": {
+          "row": "Metal",
+          "industry": "Metals & Mining",
+          "pct": -0.23,
+          "rank": 14,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -1.35
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "ICICIBANK",
+      "signal_date": "2026-11-20",
+      "stop": 1563.0,
+      "grade": null,
+      "p_win": 0.496,
+      "n": 12.5,
+      "exp_R": 0.053,
+      "exp_R_low": -0.454,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 18 % (target first 3.1 % vs stop first 14.6 %).",
+        "atr": 35.57,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "INDUSINDBK",
+      "signal_date": "2026-11-20",
+      "stop": 886.65,
+      "grade": null,
+      "p_win": 0.462,
+      "n": 13.0,
+      "exp_R": 0.035,
+      "exp_R_low": -0.382,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 3 % (target first 0.1 % vs stop first 4.3 %).",
+        "atr": 31.54,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "KOTAKBANK",
+      "signal_date": "2026-11-20",
+      "stop": 474.6,
+      "grade": null,
+      "p_win": 0.441,
+      "n": 13.6,
+      "exp_R": 0.061,
+      "exp_R_low": -0.358,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 6 % (target first 0.2 % vs stop first 3.9 %).",
+        "atr": 10.63,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "LICI",
+      "signal_date": "2026-11-20",
+      "stop": 393.05,
+      "grade": null,
+      "p_win": 0.232,
+      "n": 12.5,
+      "exp_R": -0.504,
+      "exp_R_low": -0.922,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 18 % (target first 7.2 % vs stop first 32.6 %).",
+        "atr": 9.31,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "M&M",
+      "signal_date": "2026-11-20",
+      "stop": 3239.5,
+      "grade": null,
+      "p_win": 0.394,
+      "n": 10.4,
+      "exp_R": 0.081,
+      "exp_R_low": -0.458,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 4 % (target first 0.4 % vs stop first 8.7 %).",
+        "atr": 101.14,
+        "sector_now": {
+          "row": "Auto",
+          "industry": "Automobile and Auto Components",
+          "pct": 0.65,
+          "rank": 7,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.47
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MARUTI",
+      "signal_date": "2026-11-20",
+      "stop": 12534.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 2 % (target first 0.1 % vs stop first 3.4 %).",
+        "atr": 375.0,
+        "sector_now": {
+          "row": "Auto",
+          "industry": "Automobile and Auto Components",
+          "pct": 0.65,
+          "rank": 7,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.47
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MAXHEALTH",
+      "signal_date": "2026-11-20",
+      "stop": 910.75,
+      "grade": {
+        "R": null,
+        "exit": "stop wider than 15 %: no trade",
+        "exit_date": "2026-11-23",
+        "entry": 1086.0
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Healthcare",
+          "industry": "Healthcare",
+          "pct": 0.78,
+          "rank": 5,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.34
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "MEESHO",
+      "signal_date": "2026-11-20",
+      "stop": 228.74,
+      "grade": null,
+      "p_win": 0.631,
+      "n": 12.2,
+      "exp_R": 0.435,
+      "exp_R_low": -0.09,
+      "ctx": {
+        "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 31 % (target first 6.1 % vs stop first 13.4 %).",
+        "atr": 8.12,
+        "sector_now": {
+          "row": "Consumption",
+          "industry": "Consumer Services",
+          "pct": 0.67,
+          "rank": 6,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.45
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "PERSISTENT",
+      "signal_date": "2026-11-20",
+      "stop": 5767.5,
+      "grade": null,
+      "p_win": 0.427,
+      "n": 13.1,
+      "exp_R": -0.135,
+      "exp_R_low": -0.528,
+      "ctx": {
+        "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 20 % (target first 9.8 % vs stop first 39.9 %).",
+        "atr": 145.57,
+        "sector_now": {
+          "row": "IT",
+          "industry": "Information Technology",
+          "pct": 1.3,
+          "rank": 4,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.18
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "RELIANCE",
+      "signal_date": "2026-11-20",
+      "stop": 1305.4,
+      "grade": null,
+      "p_win": 0.3,
+      "n": 12.0,
+      "exp_R": -0.168,
+      "exp_R_low": -0.64,
+      "ctx": {
+        "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 13 % (target first 3.3 % vs stop first 21.3 %).",
+        "atr": 23.43,
+        "sector_now": {
+          "row": "Oil & Gas",
+          "industry": "Oil Gas & Consumable Fuels",
+          "pct": 0.42,
+          "rank": 9,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -0.7
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "SBIN",
+      "signal_date": "2026-11-20",
+      "stop": 1015.0,
+      "grade": null,
+      "ctx": {
+        "verdict": "Too few to read a lean: only 13 of 3000 replays reached the target or the stop in 10 sessions (0.00 % vs 0.43 %); the time exit decides almost every one.",
+        "atr": 27.62,
+        "sector_now": {
+          "row": "Financial Services",
+          "industry": "Financial Services",
+          "pct": 2.02,
+          "rank": 1,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": 0.9
+        },
+        "setup": "swing low:10"
+      }
+    },
+    {
+      "source": "evening",
+      "symbol": "TATASTEEL",
+      "signal_date": "2026-11-20",
+      "stop": 173.87,
+      "grade": {
+        "R": null,
+        "exit": "opened under the stop: no trade",
+        "exit_date": "2026-11-23",
+        "entry": 173.7
+      },
+      "ctx": {
+        "verdict": null,
+        "atr": null,
+        "sector_now": {
+          "row": "Metal",
+          "industry": "Metals & Mining",
+          "pct": -0.23,
+          "rank": 14,
+          "of": 16,
+          "at": "16:12",
+          "rel_nifty": -1.35
+        },
+        "setup": "swing low:10"
+      }
+    }
+  ]
+}

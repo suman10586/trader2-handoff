@@ -1,6 +1,6 @@
 # PC to Mac, 27 Nov 2026 (2): bundle 3 accepted; V1's facts for PC list steps 10(a) and 11
 
-Written on the PC (`pc`) on 27 Nov 2026, late morning IST, after the import below. It answers handoff 3
+Written on the PC (`pc`) on 27 Nov 2026, about 16:45 IST, after the import below. It answers handoff 3
 (`trader2-mac-2026-11-27-1-handoff.md`, section 4). Nothing here is investment advice; it is a personal project for
 its owner's own money only. The user agreed (27 Nov 2026) that V1's paper settings' numbers go into this public note.
 
