@@ -1,0 +1,577 @@
+{
+  "note": "Cut from V1's paper swing book (trader/swing/book.json, read-only copy after V1's day_done of 27 Nov 2026), the evening after swing-book-2026-11-26.json, with that cut's rules and field lists. Kept: every row of the 26 Nov cut's symbols, plus every position filled, trade closed and entry placed on 27 Nov. Removed (AR-7): paper GTT ids, the context's features, verdicts, cases, sector and code/config hashes, the plan's context, and the book's cash. Book on 27 Nov: 32 open, 10 resting, 5 closed, 1 cancelled.",
+  "source": "V1 trader/swing/book.json, 2026-11-27",
+  "positions": {
+    "ANGELONE": {
+      "qty": 10,
+      "avg": 351.6,
+      "exchange": "NSE",
+      "opened": "2026-11-18T09:20:00+05:30",
+      "date": "2026-11-18",
+      "stop": 307.05,
+      "target": 440.7,
+      "exit_by": "2026-12-03",
+      "hold_days": 10,
+      "risk_per_share": 44.55,
+      "max_loss": 468.78,
+      "buy_costs": 4.17,
+      "paper": true,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 351.6,
+        "practice": true,
+        "entry_type": "stop-limit"
+      },
+      "gtt": {
+        "status": "active",
+        "stop": {
+          "trigger": 307.05,
+          "order_type": "MARKET",
+          "market_protection": true
+        },
+        "target": {
+          "trigger": 440.7,
+          "order_type": "LIMIT",
+          "price": 440.65
+        },
+        "placed": "2026-11-18T09:20:00+05:30",
+        "auto": "stop-limit fill"
+      }
+    },
+    "ICICIBANK": {
+      "qty": 4,
+      "avg": 1612.2,
+      "exchange": "NSE",
+      "opened": "2026-11-20T09:20:00+05:30",
+      "date": "2026-11-20",
+      "stop": 1504.5,
+      "target": 1842.3,
+      "exit_by": "2026-12-07",
+      "hold_days": 10,
+      "risk_per_share": 107.7,
+      "max_loss": 460.63,
+      "buy_costs": 7.66,
+      "paper": true,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 1617.1,
+        "practice": true,
+        "entry_type": "stop-limit"
+      },
+      "gtt": {
+        "status": "active",
+        "stop": {
+          "trigger": 1504.5,
+          "order_type": "MARKET",
+          "market_protection": true
+        },
+        "target": {
+          "trigger": 1842.3,
+          "order_type": "LIMIT",
+          "price": 1842.2
+        },
+        "placed": "2026-11-20T09:20:00+05:30",
+        "auto": "stop-limit fill"
+      }
+    },
+    "APLAPOLLO": {
+      "qty": 3,
+      "avg": 1483.5,
+      "exchange": "NSE",
+      "opened": "2026-11-26T09:20:00+05:30",
+      "date": "2026-11-26",
+      "stop": 1342.1,
+      "target": 1766.3,
+      "exit_by": "2026-12-10",
+      "hold_days": 10,
+      "risk_per_share": 141.4,
+      "max_loss": 449.57,
+      "buy_costs": 5.27,
+      "paper": true,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 1483.5,
+        "practice": true,
+        "entry_type": "stop-limit"
+      },
+      "gtt": {
+        "status": "active",
+        "stop": {
+          "trigger": 1342.1,
+          "order_type": "MARKET",
+          "market_protection": true
+        },
+        "target": {
+          "trigger": 1766.3,
+          "order_type": "LIMIT",
+          "price": 1766.2
+        },
+        "placed": "2026-11-26T09:20:00+05:30",
+        "auto": "stop-limit fill"
+      }
+    },
+    "INOXINDIA": {
+      "qty": 3,
+      "avg": 2169.0,
+      "exchange": "NSE",
+      "opened": "2026-11-27T09:20:00+05:30",
+      "date": "2026-11-27",
+      "stop": 2065.9,
+      "target": 2389.6,
+      "exit_by": "2026-12-11",
+      "hold_days": 10,
+      "risk_per_share": 103.1,
+      "max_loss": 339.38,
+      "buy_costs": 7.73,
+      "paper": true,
+      "ctx": {
+        "setup": "swing price:2065.9",
+        "planned_entry": 2173.8,
+        "practice": true,
+        "entry_type": "stop-limit"
+      },
+      "gtt": {
+        "status": "active",
+        "stop": {
+          "trigger": 2065.9,
+          "order_type": "MARKET",
+          "market_protection": true
+        },
+        "target": {
+          "trigger": 2389.6,
+          "order_type": "LIMIT",
+          "price": 2389.5
+        },
+        "placed": "2026-11-27T09:20:00+05:30",
+        "auto": "stop-limit fill"
+      }
+    },
+    "TORNTPHARM": {
+      "qty": 1,
+      "avg": 5029.5,
+      "exchange": "NSE",
+      "opened": "2026-11-27T09:20:00+05:30",
+      "date": "2026-11-27",
+      "stop": 4592.5,
+      "target": 5950.0,
+      "exit_by": "2026-12-11",
+      "hold_days": 10,
+      "risk_per_share": 437.0,
+      "max_loss": 463.66,
+      "buy_costs": 5.97,
+      "paper": true,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 5045.0,
+        "practice": true,
+        "entry_type": "stop-limit"
+      },
+      "gtt": {
+        "status": "active",
+        "stop": {
+          "trigger": 4592.5,
+          "order_type": "MARKET",
+          "market_protection": true
+        },
+        "target": {
+          "trigger": 5950.0,
+          "order_type": "LIMIT",
+          "price": 5949.5
+        },
+        "placed": "2026-11-27T09:20:00+05:30",
+        "auto": "stop-limit fill"
+      }
+    }
+  },
+  "pending": {
+    "CUPID": {
+      "qty": 11,
+      "trigger": 390.3,
+      "limit": 391.5,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 391.5,
+        "stop": 351.8,
+        "target": 470.9,
+        "risk_per_share": 39.7,
+        "max_loss": 461.76,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 390.3,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 461.76,
+      "value": 4306.5
+    },
+    "COFORGE": {
+      "qty": 3,
+      "trigger": 2075.2,
+      "limit": 2081.5,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 2081.5,
+        "stop": 1945.5,
+        "target": 2353.5,
+        "risk_per_share": 136.0,
+        "max_loss": 437.39,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 2075.2,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 437.39,
+      "value": 6244.5
+    },
+    "DATAPATTNS": {
+      "qty": 1,
+      "trigger": 4345.6,
+      "limit": 4358.7,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 4358.7,
+        "stop": 4039.9,
+        "target": 4996.3,
+        "risk_per_share": 318.8,
+        "max_loss": 344.09,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 4345.6,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 344.09,
+      "value": 4358.7
+    },
+    "BANKINDIA": {
+      "qty": 33,
+      "trigger": 162.83,
+      "limit": 163.32,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 163.32,
+        "stop": 149.31,
+        "target": 191.34,
+        "risk_per_share": 14.01,
+        "max_loss": 489.77,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 162.83,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 489.77,
+      "value": 5389.56
+    },
+    "BEL": {
+      "qty": 19,
+      "trigger": 412.3,
+      "limit": 413.55,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 413.55,
+        "stop": 392.6,
+        "target": 455.45,
+        "risk_per_share": 20.95,
+        "max_loss": 431.03,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 412.3,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 431.03,
+      "value": 7857.45
+    },
+    "HINDALCO": {
+      "qty": 8,
+      "trigger": 924.85,
+      "limit": 927.65,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 927.65,
+        "stop": 879.25,
+        "target": 1024.5,
+        "risk_per_share": 48.4,
+        "max_loss": 419.22,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 924.85,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 419.22,
+      "value": 7421.2
+    },
+    "HINDZINC": {
+      "qty": 10,
+      "trigger": 546.1,
+      "limit": 547.75,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 547.75,
+        "stop": 502.95,
+        "target": 637.35,
+        "risk_per_share": 44.8,
+        "max_loss": 475.64,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 546.1,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 475.64,
+      "value": 5477.5
+    },
+    "TATASTEEL": {
+      "qty": 48,
+      "trigger": 164.27,
+      "limit": 164.77,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 164.77,
+        "stop": 156.69,
+        "target": 180.93,
+        "risk_per_share": 8.08,
+        "max_loss": 420.96,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 164.27,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 420.96,
+      "value": 7908.96
+    },
+    "KALYANKJIL": {
+      "qty": 10,
+      "trigger": 660.85,
+      "limit": 662.85,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 662.85,
+        "stop": 616.95,
+        "target": 754.65,
+        "risk_per_share": 45.9,
+        "max_loss": 489.18,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 660.85,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 489.18,
+      "value": 6628.5
+    },
+    "MAZDOCK": {
+      "qty": 4,
+      "trigger": 1893.8,
+      "limit": 1899.5,
+      "fill_day": "2026-11-30",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 1899.5,
+        "stop": 1791.0,
+        "target": 2116.5,
+        "risk_per_share": 108.5,
+        "max_loss": 466.36,
+        "hold_days": 10,
+        "exit_by": "2026-12-14",
+        "date": "2026-11-27",
+        "entry_type": "stop-limit",
+        "trigger": 1893.8,
+        "fill_day": "2026-11-30",
+        "entry_day": "2026-11-30",
+        "practice": true
+      },
+      "placed": "2026-11-27T16:13:33+05:30",
+      "max_loss": 466.36,
+      "value": 7598.0
+    }
+  },
+  "closed": [
+    {
+      "symbol": "HINDALCO",
+      "exchange": "NSE",
+      "qty": 7,
+      "entry": 946.15,
+      "exit": 884.75,
+      "costs": 30.2,
+      "R": -1.0,
+      "pnl": -460.0,
+      "opened": "2026-11-16T09:20:00+05:30",
+      "closed": "2026-11-19T09:20:01+05:30",
+      "days": 3,
+      "how": "stop",
+      "stcg_est": 0.0,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 948.35,
+        "practice": true,
+        "entry_type": "stop-limit"
+      }
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "exchange": "NSE",
+      "qty": 11,
+      "entry": 467.95,
+      "exit": 503.35,
+      "costs": 27.78,
+      "R": 0.88,
+      "pnl": 361.62,
+      "opened": "2026-11-06T09:20:00+05:30",
+      "closed": "2026-11-23T15:15:02+05:30",
+      "days": 17,
+      "how": "time",
+      "stcg_est": 77.44,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 469.4,
+        "practice": true,
+        "entry_type": "stop-limit"
+      }
+    },
+    {
+      "symbol": "COFORGE",
+      "exchange": "NSE",
+      "qty": 2,
+      "entry": 2153.1,
+      "exit": 1977.0,
+      "costs": 25.13,
+      "R": -1.0,
+      "pnl": -377.33,
+      "opened": "2026-11-25T09:20:00+05:30",
+      "closed": "2026-11-26T12:55:02+05:30",
+      "days": 1,
+      "how": "stop",
+      "stcg_est": 0.0,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 2153.1,
+        "practice": true,
+        "entry_type": "stop-limit"
+      }
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "exchange": "NSE",
+      "qty": 1,
+      "entry": 2466.4,
+      "exit": 2504.4,
+      "costs": 21.43,
+      "R": 0.11,
+      "pnl": 16.57,
+      "opened": "2026-11-11T09:20:00+05:30",
+      "closed": "2026-11-26T15:15:02+05:30",
+      "days": 15,
+      "how": "time",
+      "stcg_est": 4.48,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 2466.4,
+        "practice": true,
+        "entry_type": "stop-limit"
+      }
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "exchange": "NSE",
+      "qty": 7,
+      "entry": 1000.9,
+      "exit": 949.05,
+      "costs": 31.14,
+      "R": -1.0,
+      "pnl": -394.09,
+      "opened": "2026-11-25T12:40:00+05:30",
+      "closed": "2026-11-27T09:20:02+05:30",
+      "days": 2,
+      "how": "stop",
+      "stcg_est": 0.0,
+      "ctx": {
+        "setup": "swing low:10",
+        "planned_entry": 1000.9,
+        "practice": true,
+        "entry_type": "stop-limit"
+      }
+    }
+  ],
+  "cancelled": [
+    {
+      "qty": 4,
+      "trigger": 870.35,
+      "limit": 873.0,
+      "fill_day": "2026-11-04",
+      "exchange": "NSE",
+      "plan": {
+        "kind": "swing",
+        "entry": 873.0,
+        "stop": 756.8,
+        "target": 1105.4,
+        "hold_days": 10,
+        "exit_by": "2026-11-19"
+      },
+      "placed": "2026-11-03T17:11:22+05:30",
+      "max_loss": 488.01,
+      "value": 3492.0,
+      "symbol": "MARICO",
+      "cancelled": "2026-11-03T19:55:49+05:30"
+    }
+  ]
+}
