@@ -1,0 +1,703 @@
+# Trader2.0: PC to Mac, the one handoff note (as of 27 Nov 2026, 23:55 IST)
+
+Written on the PC by Claude for the Mac. It replaces every earlier note in this repo: the two of 26 Nov, the outage
+retro of 27 Nov, and the PC's five notes of 27 Nov, removed from the tree in the same commit (git history keeps
+them). Each later update edits this file. Nothing here is investment advice; it is a personal project, for its owner's
+own money only. No credential, account id or personal data is here. The user agreed (27 Nov 2026) that V1's paper
+settings' numbers may be shown. V1's facts were read on V1 `eefaa20`, read only, and copied only while V1 was idle.
+
+## A. Where things stand
+
+### A.1 How work moves
+- **One way only.** The Mac builds on its own `main` and never rebases it. Each update goes as a bundle of the whole
+  of `main` with its SHA-256 and a handoff note beside it. The PC replays what is new onto its line and merges it on
+  the user's word. The PC's changes come back only as this note and the fixtures under `tests/fixtures/`.
+- **Last import:** your handoff 6, `trader2-mac-2026-11-27-4.bundle`, head `db9c4db`, merged on the user's word.
+  - Your `db9c4db` is the PC's `ebe4f22`. The PC's own commits since:
+    - `bf8826c`: the import record;
+    - `76bfa33`: `slice1-refactor` 3.2's run;
+    - `e771ed2`: Antigravity's review of 3.2, the discard and the close.
+  - **The next import replays your commits after `db9c4db`.**
+  - The gate on Windows at that import: pytest 810 passed, 3 xfailed; ruff, mypy and facts clean.
+- **Keep the next replay clean:**
+  - Leave these to the PC: `AGENTS.md`; the archived folders and `openspec/specs/`; the cleared state of
+    `openspec/waiting-for-pc.md` (you add steps or text; the PC clears them); `slice1-refactor` 3.2's tick and the
+    PC's entries in its `pairing.md`; its archive (3.3).
+  - Fine on both machines: new entries at the end of `DEVLOG.md` and of each `pairing.md`. The PC folds them in at
+    each import.
+  - Handoff 6 said no commit touched `waiting-for-pc.md`, but two did, both additions; the PC took them by hand.
+
+### A.2 Done on the PC
+- **`architecture-rules` archived** (26 Nov, task 4.4, with `well-architected-hardening` 1.2): AR-1 to AR-32 are in
+  `openspec/specs/architecture/spec.md`. Every open design's AR check has AR-24 to AR-32 in its table. On the PC, your
+  re-cut `swing-plans` AR table holds them as rows (your tree, without `openspec/specs/`, keeps its note).
+- **`kite-shared-token`:** 0.1 ticked by Antigravity; Antigravity's Minor (the login-time offset refusals) was built by
+  you. 2.2's first half was done 27 Nov: promote `baa1a4ed8b`, a live `sync` through V1's token with no second login
+  and no card.
+- **`slice1-refactor` 2.2's recording** (26 Nov 17:33 IST): margins, MF holdings and the two public quotes. `gtts`,
+  `trades`, `orders`, `holdings` and `positions` were `EMPTY`.
+- **`slice1-refactor` 3.2, done and ticked** (27 Nov, 22:42-22:46 IST, the user: "lets do step 6"):
+  - both real databases read `user_version` 2 first;
+  - `bf8826c` promoted as release **`bf8826c21d`**;
+  - the first live `sync` and paper `alerts` through it migrated both to **3**, after `runtime/backups/pre-v3-live-...`
+    and `pre-v3-paper-...` (both at 2);
+  - `live.db` kept its `live` stamp of that morning, and `paper.db` was stamped `paper` for the first time;
+  - no data issue, no crash.
+
+  Antigravity's AR-17 review: APPROVED, 2 wording Minors, fixed.
+- **Steps 10(a) and 11** (V1's facts, part C) and their fixtures (part D).
+
+### A.3 Still on the PC (`openspec/waiting-for-pc.md`)
+- **Step 4:** `kite-shared-token` 2.2's expired-token card: on a trading morning, a `sync` before V1's login. Then 2.3.
+- **Step 6:** `slice1-refactor` 3.3, the archive, after Monday 30 Nov 2026's session on the real runtime beside V1.
+- **Step 10(b):** V1's evening book copy, from your task M.3 on (you say when). The user: "Scheduled Job later", in
+  `jobs-and-health`.
+- **Step 11's rest:** item 6's W47 re-cut (about 4 Dec); item 7's full rows of any forward-test collector you name.
+- The PC waits for your next bundle. It carries the user's answers to the questions open in your `DEVLOG.md`, given on
+  the Mac.
+
+## B. Open for the Mac (from the PC's runs)
+1. **The real databases are at `user_version` 3**, with migration 3's frozen hash. Migration 3 can no longer change.
+   Any schema change from here is migration 4 or later, with its own `pre-v4` backup and another step-6-style check.
+2. **The paper account already holds by-hand copies of V1's trades.**
+   - `paper.db` has 23 open positions, all `origin 'manual'`, `strategy_id 'manual_swing'`, `opened_at` 23 Nov.
+     `mirror_copies`, `fills` and `orders` are empty. `closed_trades` row 1 is LAURUSLABS (point 3).
+   - Against V1's book of 27 Nov: **all 23 are identical** on quantity, average, stop, target and exit-by. **V1 holds 9
+     more**, opened after 23 Nov: APLAPOLLO, BAJAJFINSV, BELRISE, COHANCE, HINDUNILVR, INOXINDIA, SBIN, TCS and
+     TORNTPHARM. None of the 23 is closed in V1.
+   - So `mirror-v1`'s first real run would duplicate 23 positions. The design should settle it before that run, as one
+     decision for the user with its scenario in the spec. The options: close them or set them aside first; skip a
+     symbol already held by hand; refuse and name them; or link an identical by-hand row as already mirrored.
+   - Their exit-by dates are 3 Dec or later, so no time-exit card comes from them before then.
+3. **Discarding an outbox card: the user asks for it built, with its database change.**
+   - What happened: the first paper `alerts` queued `SWING TIME EXIT: LAURUSLABS` (key
+     `alert:3:2026-11-26:15:15:2026-11-27`). It was correct on V2's by-hand rows (exit-by 26 Nov) but stale, since V1
+     had closed the trade on 26 Nov at 15:15. Left unsent (`--no-notify`). The user: "discard it".
+   - **V2 has no discard.** `notify_outbox.status` allows only `pending`, `sending`, `sent` and `failed`, and
+     `core/store/outbox.py` has no discard. So the PC did it by hand: `db.backup_db` first, then in one transaction
+     the row was set to `status 'failed'` and `attempts 3`, so `claim_batch` (`max_attempts=3`) never takes it. Its
+     `last_error` names the user's reason, and the update was refused unless exactly that pending row matched. It is a
+     hand edit of the user's records, and the row says `failed` when nothing failed.
+   - **The card would have returned:** its key holds the day, and the position was still open. The user: "ok close it".
+     `close-manual LAURUSLABS --exit-price 2504.40 --qty 1 --reason time` wrote `closed_trades` row 1: gross Rs 38.00,
+     STT Rs 4.97, DP Rs 15.34, net Rs 17.14, `net_R` 0.0512. V1's own record: costs Rs 21.43, net Rs 16.57 (V1's old DP
+     rate, point 7). V2's dates are opened 23 Nov and closed 27 Nov; V1's are 11 Nov and 26 Nov.
+   - The user: "i think it should be build with db updates". A suggestion to design from:
+     - a migration adding `discarded` to the status CHECK, with when and why columns;
+     - one owner function in `outbox.py` that discards a `pending` or retryable `failed` row in one transaction, and
+       refuses a `sending` or `sent` one;
+     - a CLI command (`outbox list`, `outbox discard <id> --reason ...`) that shows the card before acting; `status`
+       counts discarded rows apart;
+     - flow tests, failing first: a discarded card is never sent (the drain run twice); a sent card cannot be
+       discarded; a discard racing a claim leaves one winner.
+     - A question for the user: should discarding a time-exit card also stop the next days' cards for that position,
+       or is a close the answer?
+4. **`close-manual` takes no close time.** A close copied from V1 a day late carries the wrong day. The mirror may make
+   this moot for V1's trades.
+5. **`status` prints its time in UTC** (`2026-11-27T17:14:24Z`). E-m9's IST wording needs a home after the re-scope.
+6. **The outage retro of 27 Nov** (V1, part E). Its seven proposals are in your `jobs-and-health/proposal.md`; the user
+   decides each there.
+7. **V1 faults, for a V1 session** (V2 never patches V1):
+   - V1's paper charges use Zerodha's DP rate from before 1 Oct 2024 (Rs 15.93 = "Rs 13.50 + GST", no dated source,
+     since V1's first commit), leave NSE's IPFT out, and price a same-day round trip as delivery.
+   - V1's closed swing trades carry no `paper` mark, and `paperbooks.archive` reads a missing mark as paper. So a
+     closed live trade would be archived as paper (latent: V1 has never run live).
+   - V1's open forward test `index-add-1` has no collector in V1's code.
+   - In V1's `nse-kite/connect.py` `serve_once`, `do_GET` catches only `KiteError`, so a failed token replace ends the
+     login silently ("no login came back"). Read in the code, not reproduced.
+   - V1's three outage alarm faults (part E).
+8. **The PC's health, for `jobs-and-health`:**
+   - The commit charge growth of 26-27 Nov (about 0.8 GB an hour) was traced on 27 Nov to a malicious browser
+     extension, removed that day; the growth is re-checked after the next restart.
+   - The clock runs 0.3 to 0.57 s off (nine samples 26 Nov, +0.50 to +0.57 s; overnight 0.3 to 0.37 s, once 0.96 s),
+     still traced. AR-27's 500 ms limit waits for the user's choice before task 1.4.
+   - The Windows facts of 26 Nov (V1's task times, the task XML, power and memory events) are in your
+     `jobs-and-health/pairing.md`.
+
+## C. V1's facts (read on V1 `eefaa20`)
+
+### C.0 V1's paper swing flow and charges (from the note of 26 Nov, corrected)
+
+Read read-only from V1's code (`.claude/skills/_lib/swing.py`, `_lib/invest.py`, `_lib/paperbooks.py`,
+`nse-swing/trade.py`) and from a copy of the book (`runtime/v1/swing/book-2026-11-26.json` on the PC, gitignored).
+
+**The file.** `trader/swing/book.json`, one JSON document, rewritten by V1's evening and manage runs:
+- `positions`: `{SYMBOL: position}`, one per symbol. V1 never adds to an open position (`fill_buy` refuses), so a
+  re-entry after a close is told apart by its `opened` time.
+- `pending`: `{SYMBOL: resting entry}`, a stop-limit buy for the next session.
+- `closed`: a list of closed trades. `cancelled`: entries the user cancelled before their fill day (a lapse leaves no row: C.1, item 2).
+- `cash`: the paper running cash. It goes negative: on paper no cash, slot or pot cap stops an entry (`paper_no_cap`).
+- `next_gtt`: a counter for paper GTT ids.
+- On 26 Nov: 31 open, 3 resting, 4 closed (2 `stop`, 2 `time`), 1 cancelled. Every position `paper: true`, all `NSE`.
+  `paperbooks.py`: a position is paper when `paper` is true, or is unmarked and older than the marks.
+
+**A position's fields:** `qty`, `avg` (the fill price), `exchange`, `opened` (IST, `+05:30`), `date` (entry day),
+`stop`, `target`, `exit_by`, `hold_days`, `risk_per_share` (`avg - stop`), `max_loss`, `buy_costs`, `paper`; `gtt`
+(`status`, `stop` {`trigger`, `order_type` MARKET, `market_protection`}, `target` {`trigger`, `order_type` LIMIT,
+`price` = target - 0.05}, `placed`, `auto`); `ctx` (what was known at entry: `planned_entry`, `entry_type`, `setup`,
+`practice`, and research fields the fixture leaves out).
+
+**A closed trade's fields:** `symbol`, `exchange`, `qty`, `entry`, `exit`, `costs`, `R`, `pnl`, `opened`, `closed`,
+`days` (calendar days), `how` (`stop`, `target`, `gap-stop`, `gap-target`, `time`), `stcg_est`, `ctx`; `partial` only
+on a live part-fill (never on paper).
+
+**The flow, step by step (all paper):**
+1. **Plan, in the evening run.** The entry is a stop-limit buy for the next session: trigger = the last price (the live
+   price when V1 has one, else the last close) plus `limit_slack_pct` 0.2 %, ticked up; limit = trigger plus `trigger_slack_pct` 0.3 %, ticked up. The stop is the rule
+   `low:10` (the 10-session low, one tick under), worked out from the limit, and the target is `2R`. The plan's
+   `entry` is the limit. Size: the most whole shares whose loss at the stop plus the delivery round trip fits
+   `max_loss_per_trade_inr` 500 (`swing.max_qty_for_loss`). `hold_days` 10; `exit_by` = the 10th NSE session after
+   the entry day.
+2. **Fill, on the fill day's 5-minute bars** (`swing.stop_limit_fill`; only bars after `placed`): a bar opening at or
+   over the trigger fills at the open if that is at or under the limit, else it rests and fills at the limit if a
+   later bar's low comes back to it; a bar opening under the trigger whose high reaches it fills at the trigger. Never
+   triggered by the close: removed from `pending` with no row left in the book (a `cancelled` event in
+   `state/broker.json`), not re-planned (C.1, item 2).
+3. **On the fill** (`swing.fill_buy`): `buy_costs` = delivery buy charges; `max_loss` = qty x (avg - stop) + buy
+   costs + sell costs at the stop; cash -= qty x price + buy costs; a paper GTT is attached in the same step (`auto`
+   "stop-limit fill").
+4. **Exit, on 5-minute bars since `opened`** (`swing.check_position`, `swing.step`), first hit wins: a bar opening at
+   or under the stop is `gap-stop` at the open; opening at or over the target is `gap-target` at the open; low at or
+   under the stop is `stop` at the stop; high at or over the target is `target` at the target; a bar touching both
+   counts as the stop. On `exit_by` at 15:15 (`exit_at`) with no hit: `time`, at the last bar's close. The whole
+   position sells.
+5. **The close** (`swing.fill_sell`): costs = buy costs (its share) + delivery sell charges; pnl = qty x (exit -
+   entry) - costs; R = (exit - entry) / `risk_per_share`; `stcg_est` = max(gain - costs + STT, 0) x 20 % x 1.04 (STT
+   added back: it is not deductible, s.48). cash += qty x exit - sell charges.
+
+**Delivery charges** (`invest.delivery_charges`, V1's config): brokerage 0; STT 0.1 % of turnover (buy and sell);
+NSE exchange charge 0.00297 % (BSE 0.00375 %); SEBI Rs 10 a crore; stamp 0.015 % on the buy; GST 18 % on brokerage +
+exchange + SEBI; DP Rs 15.93 once per stock per day sold. Each item is rounded to the paisa, and the buy and the sell
+are priced separately. Tax: STCG 20 %, cess 4 %.
+
+**Where V2's mirror will differ, by design, so the design names each one:**
+- **V2 has no bars** (AR-19 stays with Slice 2): V1 fills and exits on 5-minute bars; the re-scope checks stops and
+  targets on the day's low and high from quotes. So V2 cannot know which came first on a day both were touched, or
+  a gap open's fill price. The PC's suggestion: the mirror takes V1's fills and exits as events (what happened, at
+  what price and time), and V2 recomputes independently what it owns: charges, P&L, R, `max_loss`, `exit_by`, and
+  its own alerts (for example "stop traded" on the day V1 closed at the stop). Each difference is put in a class:
+  rounding, no bars, or a V2 fault (an open data issue, AR-9).
+- **Rounding:** V1 works in rupee floats rounded per item; V2 works in paise. A tolerance of a paisa per charge item
+  is the honest limit, and anything wider is a difference to explain.
+- **Exit-by:** V1 time-exits at 15:15 on `exit_by`; V2's re-scope reminds after the close of the session before.
+  The mirror compares the date, not the reminder.
+- **Cash:** V1's paper cash goes negative by design (no cap on paper). The mirror must not refuse an entry for cash.
+- **The book is rewritten in place** by V1's runs (evening, and manage every 5 minutes in market hours). The mirror
+  reads a copy, made when V1 is idle (after the evening `day_done`, or before 08:00 IST) and checked to parse, never
+  the live file. That copy step runs on the PC.
+
+### C.1 Step 10(a): the paper book's open facts (`trader/swing/book.json`)
+
+Book shape on 27 Nov (read in place): `cash`, `positions` (32 open), `closed` (5), `pending` (10 resting),
+`cancelled` (1), `next_gtt`.
+
+1. **How a row is told paper.**
+   - Open positions: `swing:fill_buy` writes `"paper": bool(cfg["paper"])` on every fill (all 32 carry `true`).
+   - Closed trades: `swing:fill_sell` writes **no** `paper` field (none of the 5 has one). `paperbooks:is_paper_pos`
+     reads a missing mark as paper (`default=True`).
+   - Resting entries: `swing:add_pending` writes no `paper` field (none of the 10 has one). They are paper by
+     construction: the only writer is `nse-broker/ticket.py:cmd_paper`'s paper path for a stop-limit swing BUY; a live
+     entry is a Kite order with a GTT, never a resting book row (`paperbooks` module docstring).
+   - Cancelled entries: `swing:cancel_pending` appends `dict(pending, symbol=..., cancelled=<IST time>)`, so no `paper`
+     field either; paper by construction, as resting entries.
+   - **Can a live row be in the book?** Yes: the book is shared by paper and live (`paperbooks` docstring). A live
+     fill gets `"paper": false`; a live closed trade would carry no mark, the same as a paper one. V1 has never run
+     live (`"paper": true` in its config throughout), so today every row is paper. Rule for the mirror's reader: an
+     open position is paper when `paper` is true; a resting, cancelled or closed row is paper while V1's config has
+     stayed paper. V1 offers no per-row mark for closed trades.
+2. **What moves an entry to `cancelled`.** Only `swing:cancel_pending`, called by `nse-swing/trade.py:cmd_cancel` on
+   the user's explicit yes (`lessons.explicit_yes`), and only before 09:15 IST of its fill day. **MARICO's (placed
+   3 Nov 17:11, cancelled 19:55) was a cancel by the user**, before its fill day. A resting entry that does not fill is
+   **not** moved to `cancelled`: `swing:settle_pending` deletes it from `pending` at or after 15:30 IST of its fill day
+   ("the DAY order lapsed unfilled"), and `trade.py:settle_resting` logs a `cancelled` event in
+   `trader/state/broker.json` and keeps the lapsed plan through `archive.swing_lapsed`. So a lapse leaves the book
+   with no trace; the mirror sees it as "resting yesterday, gone today, not opened". `paperbooks:archive` (run only
+   by the user, `ticket.py archive-paper`) also removes resting entries; it has never run (no such event in
+   `broker.json`).
+3. **Does V1 move a paper swing's stop or target, or change its quantity, after the fill?** No. No code writes a
+   swing position's `stop` or `target` after `swing:fill_buy` (the two stop writers found, `nse-trader/agent.py` and
+   `ticket.py:cmd_paper`'s protective-stop branch, write the intraday portfolio, not the swing book). After a fill
+   only `gtt` is added (`swing:attach_paper_gtt`, `ticket.py`'s paper GTT, `trade.py:cmd_verify_gtt`) or removed
+   (`trade.py:live_gtt_check`). Quantity changes only in `swing:fill_sell`'s part exit, which is the live GTT
+   part-fill path (audit W6-03). A paper exit (`trade.py:cmd_manage` through `swing:check_position`) always sells the
+   whole position.
+4. **Does `closed` keep every closed trade?** Yes. `swing:fill_sell` appends one record per exit (a part exit adds
+   a record with `partial`). The only remover is `paperbooks:archive` (the user's `archive-paper`), which has never
+   run.
+5. **V1's DP charge of Rs 15.93.** `invest:DELIVERY["dp_per_scrip_inr"] = 15.93`, commented "Rs 13.50 + GST"
+   (13.50 x 1.18). The table's own comment is "a typical discount broker's equity delivery rates (check yours)". It
+   has been in V1 since its first commit (`823dc77`, 3 Nov 2026), with no dated source. `trader/config.json` repeats
+   15.93 under its charges block. Charged once per stock per day sold (`invest:delivery_charges`).
+
+### C.2 Step 11: the 14 facts for `slice2-paper-picks`
+
+The most important fact first: **no swing setup in V1 has passed its evidence gate.** All 17 setups in
+`trader/research/setups.json` have `passed: false` (`oversold_bounce` is also quarantined). So V1's swing picks
+(`nse-picks/picks.py:swing_picks`) recommend nothing; every trade in the paper book is a *practice* trade (out of
+graduation, spec 009). The paper book holds every sized candidate because `swing.paper_no_cap` is on (spec 077).
+
+V1's paper settings (`trader/config.json`, the user's yes to share them): `paper` true; account `capital_inr` 50,000,
+`max_loss_per_trade_inr` 150, `max_daily_loss_inr` 3,000, `max_order_inr` 50,000, `min_order_inr` 1,000,
+`min_reward_risk` 1.0, `paper_no_trade_cap` true, `novice.on` true. The `swing` block: `capital_inr` 25,000,
+`max_loss_per_trade_inr` 500, `max_open_risk_inr` 3,000, `max_open` 3, `max_position_pct` 50, `min_reward_risk` 1.0,
+`hold_days` 10, `stop` `low:10`, `target` `2R`, `max_stop_pct` 15, `min_stop_atr` 0.5 (raised to 1.0 in novice mode
+by `swing:settings`), `limit_slack_pct` 0.2, `no_entries_before` 09:30, `no_entries_after` 15:15, `exit_at` 15:15,
+`paper_no_cap` true. Code defaults not overridden there: `entry_type` stop-limit, `trigger_slack_pct` 0.3,
+`min_order_inr` 3,500 (swing), `live_gtt` false. The `practice` block: `enabled` true, `offer_best_reject` true,
+`min_reward_risk` 0.8, `max_chase_R` 0.5, `count_toward_graduation` false. No `score` block (the code defaults).
+
+#### 3.1 The swing scan (item 1)
+The evening path: `nse-trader/agent.py:evening_run`, step 2, runs `picks.py run --horizon swing`, which runs
+`nse-picks/picks.py:swing_picks`:
+1. **The stock list:** `nse-scanner/scan.py:cmd_daily` on `trader/universe.txt` plus the new listings
+   (`universe:scan_keys`; section 3.10).
+2. **Bars:** `dailydata:load` (section 3.9).
+3. **Liquidity filter** (`scan.py:scan_daily`): the last complete close is at least Rs 50 (`--min-price`) and that
+   session's turnover at least Rs 5 crore (`--min-turnover`); at least 30 daily closes (`MIN_DAILY_BARS`).
+4. **Setups** (`scan.py:find_setups`, on closes, oldest first, the last close `c[-1]`). A stock with any tag is a hit:
+   - `breakout_20d`: the last close is above the highest of the 20 closes before it;
+   - `bull_flag`: `c[-6]/c[-16] - 1 > 10 %` and the 5-close range under 5 % of the last close;
+   - `reclaim_ma20`: the previous close under the 20-close average before it, and the last close above today's;
+   - `oversold`: Wilder RSI(14) under 30;
+   - `oversold_bounce`: the previous close's RSI(14) under 30 and the last close above the previous one;
+   - `up2_held`: the previous close at least 2 % over the one before it, and the last close at or above it.
+5. **Ranking of hits:** by that session's turnover, highest first. The swing brief plans the first 20
+   (`--scan-top`, default 20; `trade.py:brief_symbols`).
+6. **The plan** (`nse-swing/trade.py:make_plan`, per stock): at least 120 completed sessions (`swing.MIN_SESSIONS`).
+   The basis is the last close (after 15:30, Kite's official close through `swing:official_close` and
+   `apply_official`). The stop-limit trigger is `tick_up(last x (1 + 0.2 %))` and the limit `tick_up(trigger x (1 +
+   0.3 %))`. The stop is `low:10` (`swing:stop_for`: one tick under the last 10 sessions' low), refused when it is more
+   than 15 % under the limit or less than `min_stop_atr` x ATR(14) under it. The target is 2R from the limit; the
+   reward:risk is at least `min_reward_risk`. The exit date is the 10th session after the entry day, holidays skipped
+   (`swing:exit_date`). Then the replay, the history and the size (sections 3.2 and 3.3), then a check of NSE's
+   corporate-action list (section 3.9).
+7. **Recommendation, practice or turned down** (`picks.py:swing_picks`, in order, the first failure is the reason
+   kept): `setups:passing` (no setup passed: the reason is "setup gate (spec 015): ..."), then
+   `surveillance:rules` blocks, then no size, then `score:gate` fails, then `lessons:blocks_for` (the user's approved
+   lessons). A row passing all is a recommendation (none today). **Practice:** `agent.py:practice_swing_all` takes
+   *every* sized row of the brief, ranks them (`score:rank`, by cautious expected R), and with `paper_no_cap` on the
+   evening books them all (`agent.py:evening_run`: recommendations first, then the practice list in rank order, then
+   one EP practice). Reasons are recorded on each dropped row (`dropped[].why`) and per ticket in
+   `trader/swing/evening.json` (`tickets`: state and why).
+8. **To a resting entry:** `agent.py:swing_tickets` plans each (`trade.py plan --write`, `--practice` for practice),
+   prints its news (section 3.8), runs the risk gate once over the batch (section 3.4), then, with the standing paper
+   yes (section 3.12), `ticket.py:cmd_standing_paper` approves each PASSED ticket and books it:
+   `swing:add_pending`, resting for the next trading day.
+
+#### 3.2 The evidence gate (item 2)
+- **The replay** (`swing:build_pool`, `simulate`, `summarize`): the pool is the stock's last 250 sessions
+  (`trade.POOL_SESSIONS`), each as four ratios (open, high, low, close) to the previous close. A session is left out
+  when any ratio is more than 40 % from 1 (`ODD_MOVE`) or the open is more than 25 % from it (`GAP_SUSPECT`, a
+  suspected corporate action). 10,000 holds (seed 19), each of up to 10 sessions drawn with replacement. Within a
+  bar (`swing:step`): an open at or under the stop fills at the open ("gap-stop"); an open at or over the target fills
+  at the open; then a low at the stop fills at the stop; then a high at the target at the target. A bar touching both
+  counts as the stop. Unresolved after the hold: out at the last close.
+- **History** (`swing:history`, `trade_from`): the same stop and target rule applied on the stock's own past
+  sessions, giving a list of R.
+- **Cautious expected R** (`score:expectancy`): mean of the history's R, minus `costs_in_R` (one delivery round trip
+  at the entry, as a share of the risk); the low bound is `mean - z(0.95) x sd / sqrt(n_eff)`, z = 1.6449, with
+  `n_eff = len(Rs) / hold_days` (overlapping trades count as n / 10; `score:swing_case`). No shrinkage there
+  (`setups:shrink`, k = 20, is for the setup tests only).
+- **The gate** (`score:gate`, defaults, no `score` block in the config): `n_samples` at least 10 (`min_samples`);
+  `exp_R_low` above 0 (`min_exp_R_low`); the best-of-N bound `exp_R_low_N` above 0; the replay's average R after
+  costs above 0; `p_win` at least 0 (`min_win_prob`, off).
+- **Best of N and the luck line** (spec 076): N is the number of candidate setups in that day's
+  `trader/swing/watchlist.json`, summed over hits, a hit with no setup counted once (`score:scan_n`).
+  `z_best_of(N) = NormalDist().inv_cdf(1 - 0.05 / N)` (Sidak); `exp_R_low_N = exp_R - z_best_of(N) x se`, with
+  `se = stdev(Rs) / sqrt(n_eff)`. Luck line (`score:luck_line`): "best of N; its edge is `exp_R / se` standard
+  errors", "indistinguishable from luck" under 2.
+- **The setup gate** (`setups:judge`, spec 015): a setup passes when its confirm part has at least 100 trades
+  (`MIN_CONFIRM`), its day-clustered low bound is above 0, and its choose part's day mean is above 0. Quarantined
+  when both parts are worse than a random day. A pass on only the pre-spec-038 bar (`practice_only`) does not count.
+- **Freshness and chase:** for swing, `score:entry_fails` (breakout age at most 20 min, chase at most 0.5 R) is
+  intraday only. Swing's version is the stop-limit itself: it fills only if the price comes up to the trigger and at
+  most to the limit, never chased (spec 021).
+- **Results inside the hold:** `trade.py:results_in`, NSE's `event-calendar?index=equities`, a "result" purpose
+  between today and the exit date. In the brief it is not checked (`results={"checked": False}`); `trade.py plan`
+  checks it per ticket. The risk gate **blocks** it in novice mode (on), else warns (`check.py:check_swing`).
+- **Bans:** `surveillance:verdict` blocks NSE's ASM and GSM lists, the trade-for-trade series (BE, BZ), a 2 % or
+  5 % price band, and a promoter pledge over the limit (`PLEDGE_MAX`, a lower one in novice mode); a 10 % band
+  warns; a list NSE did not serve is "not checked", never clean. On paper the risk gate turns these blocks into
+  warnings (`check.py:surveillance_rule`), but `swing_picks` drops a blocked row before it reaches a recommendation.
+  Ex-dates of splits, bonuses, demergers, rights, consolidations or schemes, and a dividend of 2 % of the price or
+  more, inside the hold (`trade.py:ex_events`, NSE's `corporates-corporateActions`): blocked in novice mode, else
+  warned (Zerodha cancels a GTT before such an ex-date).
+
+#### 3.3 Sizing and caps (item 3)
+`swing:size` takes the smallest of these whole-share limits, in this order (the first that equals the minimum is the
+"decider"):
+1. **max loss:** `swing:max_qty_for_loss(entry, stop, 500)`: the most shares whose `qty x (entry - stop)` plus a
+   delivery round trip at the stop fits Rs 500 (it starts from `500 // risk` and steps down);
+2. **position cap:** `25,000 x 50 % // entry`;
+3. **max order:** `50,000 // entry`;
+4. **cash:** the book's cash, buy costs included; **left out on paper** (`nse:paper_swing_uncapped`, spec 077);
+5. **gap cap:** `2 x 500 / max(the stock's 1st-percentile opening gap down over 250 sessions, 12.5 %) // entry`
+   (`swing:gap_p1`, `STRESS_GAP`).
+- Zero shares raises an error (no order); the row is then "no size fits" and is turned down. It is never booked.
+- **Minimum order:** the value `qty x entry` under `max(config min_order_inr 1,000, swing min_order_inr 3,500)` is
+  refused (spec 065).
+- **Ticks:** entry (trigger and limit) rounded up by `nse.tick_up`; the stop one tick under the 10-session low,
+  rounded down (`swing:stop_for`, `nse.tick_down`). `nse.tick_size` holds NSE's price-band ticks.
+- **`paper_no_cap`'s exact effect** (`nse:paper_swing_uncapped`, true only when `paper` is exactly true and the switch
+  is on): it removes the slot count (`max_open`) in the evening and the gate, the open-risk cap, the cash limit in
+  sizing and the gate's cash check (the book's cash may go below zero, "notional"), and the swing share of the
+  combined budget. The Rs 500 max loss, position cap, max order, gap cap, minimum order, stop distance, reward:risk,
+  setup and surveillance rules all stay.
+
+#### 3.4 Risk checks (item 4)
+`nse-risk/check.py:check_swing`, for a swing BUY:
+- format (a stop-limit entry is an SL order with trigger at or under the limit);
+- the blocked list; a stop that exists and sits below the entry;
+- loss at the stop plus delivery costs at most `swing.max_loss_per_trade_inr` (500);
+- stop distance at most `max_stop_pct` (15 %), and at least `min_stop_atr` x the plan's ATR (no ATR: blocked);
+- the gap cap; reward:risk at least `min_reward_risk`;
+- open risk plus this loss at most `max_open_risk_inr` (**skipped** by `paper_no_cap`);
+- value at least the minimum order (3,500) and at most `max_order_inr`; at most 50 % of the swing capital;
+- cash (**skipped** by `paper_no_cap`);
+- no open position or resting entry for the stock (no adding);
+- open or resting count under `max_open` (**skipped** by `paper_no_cap`);
+- for an evening entry, its fill day is the next trading day; in the session, the window 09:30 to 15:15;
+- the plan is today's; no duplicate BUY in the batch;
+- a daily order cap (`nse:day_caps`, off on paper with `paper_no_trade_cap`);
+- the next session's band from Kite's quote (a trigger or limit above tomorrow's upper circuit is blocked);
+- results and ex-dates inside the hold (block in novice mode); the user's approved lessons (`lessons:blocks_for`).
+- **Day's risk for swing:** there is no swing-only daily loss limit. Open swing risk is
+  `swing:open_risk` (sum of `max_loss` of open positions), capped by `max_open_risk_inr` on live, and the combined
+  budget (`check.py:combined_rule`, spec 014) leaves the paper swing book out.
+- **Where a verdict is recorded:** `trader/state/risk.json`, `verdicts` keyed by the order's fingerprint
+  (`nse.fingerprint`), with `verdict` PASS or BLOCK and the reasons (read back by `agent.py:ticket_outcomes`).
+- **A BLOCK** is printed in the gate's report and the ticket list; a BLOCKED ticket is never offered for a yes and the
+  standing paper yes leaves it alone (`ticket.py:cmd_standing_paper`).
+- **Exits:** a SELL of a swing position is never blocked but for format and shorts (it must sell the whole position,
+  `check_swing`'s first branch), so the day limits never stop an exit.
+
+#### 3.5 The research registry (item 5)
+`trader/research/registry.json`, read in place: 86 entries (58 hypotheses, 28 results). **Its hash chain holds**
+(re-computed with `nse-scanner/prereg.py:_hash`'s formula, `sha256(prev + json.dumps(entry without hash,
+sort_keys, compact separators))`, from "genesis", each `n` in order). Outcomes: 14 FAIL, 5 INCONCLUSIVE, 1 PASS, 38
+open. **The one PASS is an intraday rule** (an opening-range breakout filter). **No swing pick rule has a PASS.**
+Swing-related entries:
+- closed (no edge): a 52-week-high breakout, a Nifty-dip rule, the quality-momentum breakout (all FAIL); the
+  quality-momentum EP variant and its trailing-stop control (INCONCLUSIVE); two NR7 breakout rules (FAIL);
+- open forward tests, each judged after 30 graded weeks or signal dates, families in brackets: every evening
+  candidate graded virtually (breakout; about mid June 2027; the one the paper book feeds, section 3.6); EP catalyst
+  breakouts (event; 2027 at the earliest); SUE and residual-momentum swing candidates on paper (fundamental and
+  other; late and mid 2027); the swing exit shadow (other; mid 2027); new-listing drift (event; late 2027); rank IC
+  and residual momentum (other; June 2027); SUE and earnings-surprise variants (fundamental; mid 2028).
+- Tries recorded before the latest entries: 22 to 25 (`tries_before`), the count the deflated-Sharpe hurdle uses.
+- Entry numbers and test ids stay on the PC, as the proposal asks. The copy into V2's `runtime/v1/research/` waits
+  for V1's idle window (after the evening `day_done`).
+
+#### 3.6 Virtual grading of every evening candidate (item 6)
+`_lib/swingstreams.py`, source `evening` (spec 077), file `trader/swing/streams.json`, `entries[]` of
+`{source, symbol, signal_date, stop, grade, ...context}`:
+- `swingstreams:evening_signals`: every row of that evening's swing brief (sized, unsized and skipped).
+- `swingstreams:record` adds them deduplicated by (source, symbol, day) and grades open ones each evening;
+  `attach_context` adds the brief's raw odds and context (spec 086 and 087).
+- `swingstreams:stop_of`: one tick under the 10-session low through the signal day.
+- `swingstreams:grade_entry` (the fill model): entry at the next session's **open**; no trade when that open is at
+  or under the stop or the stop is wider than 15 %; then `catradar:grade` with the same 2R target and 10-session exit
+  at the 10th session's close, an open through a side filling at the open, delivery costs at the Rs 500 size
+  (`catradar:cost_R`); a split or bonus inside the hold is left out (`catradar:jumped`).
+- The judging rule (`swingstreams:weekly_report`): the mean net R of each ISO week's graded candidates (signal week),
+  Newey-West over 2 weeks, through `evaluate:hurdle`; a pass is mean above 0 and t at least 3 over at least 30 weeks,
+  with the deflated Sharpe at least 0.95.
+- It differs from the paper book on purpose: the book enters by a stop-limit that can lapse, the record at the open.
+- The one-week fixture waits for V1's idle window (step 11, item 6).
+
+#### 3.7 V1's forward-test file (item 7)
+Waits for the user's export from V1, under V1's copy rules.
+
+#### 3.8 The news step (item 8)
+- When: `agent.py:swing_tickets` runs `news --symbols <SYM> --hours 72 --max 4` for each planned symbol, after the
+  plan and before the risk gate, and prints it for the user.
+- Sources (`nse-news/news.py`): NSE's own filings first (`news:nse_filings`, `corporate-announcements?index=equities
+  &symbol=`; the market-wide dated list `news:market_filings`, capped at 500 rows); headlines from Google News India
+  RSS, Business Standard's RSS feeds and Zerodha's Pulse (`news:market_feeds`); NSE's F&O ban list.
+- Word lists: `news:TAGS`, `TONE_ADVERSE`, `TONE_POSITIVE`, `TONE_BOILER`, `ROUTINE_FILING` (word-boundary regexes,
+  V1 rules 28 and 29); `news:tone_of` gives a stock's tone from its items.
+- **What a filing does to a swing candidate: nothing automatic.** The risk gate never reads news (`check.py` has no
+  news check). A filing's tone is used for the EP catalyst practice (`catradar`), and `news:results_filed_today` feeds
+  the intraday results veto.
+- Whether NSE's site refuses an honest client: V1 reads it through `nse.NSESession` daily. No refusal is recorded in
+  the code paths read here. Not re-tested today (no V1 code was run).
+- The 20 or more trading days of filings' text wait for V1's idle window (a cut fixture).
+
+#### 3.9 Bars and corporate actions (item 9)
+- **Daily bars for the scan's levels** (`dailydata:load`, spec 028): Kite's daily cache
+  (`trader/research/bars1d_kite`), with NSE's own bhavcopy (`sec_bhavdata_full`, `trader/data/bhav/`) laid over the
+  latest 3 sessions (`WINDOW`); after 15:30 and before NSE's file, Kite's quote for today's close (spec 022); then
+  screener.in's chart for a few missing stocks; Yahoo as the last resort, flagged.
+- **Adjustment:** Kite's history is used as served. NSE's previous close is checked against the cached bar
+  (`PREV_TOL` 0.05 %); a cached close up to 10 % under it with an ex-date is taken as a dividend adjustment
+  (`DIV_MAX`); a real mismatch (a split or bonus) re-reads 30 days of Kite's history (`HEAL_DAYS`), and a stock still
+  mismatched is named (`MISMATCHED`). The replay drops sessions with an open over 25 % from the previous close.
+- **5-minute bars for fills and exits** (`trade.py:settle_resting` and `cmd_manage`): `nse:fetch_chart(...,
+  interval "5m")`, which is **Kite's history when Kite is up** (retried once, then an error: no Yahoo), else Yahoo.
+  `nse.intraday_bars` keeps the session's bars. A resting entry whose bars cannot be read stays resting; a position's
+  levels are "not checked this run".
+- **Splits, bonuses and results dates:** NSE's `corporates-corporateActions` (`trade.py:ex_events`) and NSE's
+  `event-calendar` (`trade.py:results_in`).
+- The three bar cuts for the swing-book fixture's trades wait for V1's idle window.
+
+#### 3.10 The stock list (item 10)
+- `trader/universe.txt`: the Nifty 500 from niftyindices.com (the file's header: "2026-11-27 08:00 IST"; 495
+  stocks), written by `scan.py universe`. `trader/equity.txt` (every EQ stock) and `trader/new_listings.txt` (EQ
+  stocks listed in the last 180 days and not in the universe) come from NSE's `EQUITY_L.csv`, re-read when over 20
+  hours old (`scan.py:write_listings`).
+- The swing scan reads `universe:scan_keys` = the Nifty 500 plus the new listings (734 asked on 27 Nov).
+- `universe:listed_after(day)`: {symbol: listing date} for new listings dated after `day`, from NSE's own listing
+  file. A stock with no NSE bar possible yet is never treated as a gap for another source (V1's fix of 25 Nov).
+- **Recorded each evening?** Yes: `trader/swing/watchlist.json` keeps `requested` and `asked` (the stocks asked
+  for), plus `scanned`, `illiquid`, `failed`, `no_trade`, `reasons`, `covered` and `hits`.
+
+#### 3.11 The investor profile's role (item 11)
+Field names only (`trader/profile.json`): `age`, `updated`, `emergency_months`, `costly_debt`, `insured`,
+`horizon_years`, `max_fall_pct`, `experience_years`, `investable_inr`, `equity_funds_inr`, `monthly_sip`, `goal`,
+`coin_equity_inr`, `coin_read`, `cas_equity_inr` (the code also knows `dependents` and `income_stable`, optional).
+- `investor:assess` (spec 008, 6.1): **no stock picks of any horizon** while a required field is missing
+  (`emergency_months`, `costly_debt`, `horizon_years`, `max_fall_pct`), the emergency fund is under the setting, or
+  `costly_debt` is true. Long-term picks also need `horizon_years` at least `min_horizon_years`. The risk level
+  comes from `max_fall_pct` (tolerance) and `investor:capacity` (age, horizon, emergency fund, insurance, dependents,
+  income, experience), the lower of the two.
+- `picks.py:suitability` runs it first in every `picks.py run`, the swing evening included.
+- `investor:equity_room` (`investable_inr`, `equity_funds_inr`) and `check.py:live_ceiling` bound a **live** swing or
+  long-term entry; paper and practice are exempt. `investor:holding_rules` bounds a long-term buy.
+
+#### 3.12 The lasting paper yes (item 12)
+`trader/standing_paper_yes.json`, written only by `nse-broker/ticket.py:cmd_standing` with the user's own words
+(`--reply`):
+- `--always` writes `{always: true, date, words, recorded, spec: "060"}`: every day until revoked;
+- without it, `{date, words, recorded, spec: "029"}`: today only;
+- `--revoke` writes `{date: null, words: null, revoked, revoke_words, spec: "060"}`.
+Readers (all refuse a live config): `ticket.py:standing_words`, `agent.py:paper_standing`,
+`nse-trader/runday.py:standing_today`. It covers **paper intraday entries** (`cmd_approve --standing` and the
+scheduled fast path, spec 046) and **paper swing stop-limit entries** (`ticket.py:cmd_standing_paper`, spec 060),
+each only after the risk gate PASSED it. Without it the evening stops at the tickets: "Claude asks about ONE order at
+a time". The user's words are not copied here.
+
+#### 3.13 The pick record (item 13)
+`trader/track.json` (`_lib/track.py`), a hash chain:
+- `nse-picks/picks.py:cmd_run` appends each **printed pick**, which means recommendations only. Practice never enters
+  it (`practice_swing_all` is in `agent.py`, outside `picks.py`).
+- Both horizons are possible (a swing record keeps entry, stop, target, hold, exit date, `p_win`, `exp_R_low`).
+  Today it holds 20 entries: 13 long-term picks and 7 corrections, **no swing pick** (none passed).
+- Grading:
+  - `track:grade_long`: the fill is the pick session's close or the next open (`track:fill`), costed at the user's
+    real lot size (`track:lot_inr`), after delivery costs and tax.
+  - `track:grade_swing`: the plan replayed on daily bars.
+- The benchmark: AMFI's daily `NAVAll.txt`, the **Flexi Cap direct growth** schemes, snapshotted on the days V1 runs
+  (`track:snapshot`). The median and top quarter of the schemes in both snapshots (`track:fund_returns`,
+  `fund_over`). The Nifty 50 is NIFTYBEES (dividends reinvested).
+- The headline is a time-weighted NAV of equal-weight sleeves, one per recording day, the same sleeves for the fund
+  and the Nifty (`track:sleeve_values`, `nav`), with XIRR beside it (`track:money_weighted`).
+- The bar (`track:bar_status`): return at least the median fund's plus 25 % of it, and no deeper fall. TOO EARLY
+  under 12 months or 20 graded picks; MET after 3 years and 30 graded picks with the one-sided 90 % bound above 0.
+
+#### 3.14 Slippage and refused fills (item 14)
+**No slippage** is added to a paper swing fill or exit:
+- `swing:stop_limit_fill` fills at the open (when triggered at the open, at or under the limit), at the trigger, or
+  at the limit;
+- `swing:check_position` with `swing:step` fills a stop or target at its level, or at the open on a gap.
+**No fill is refused** for a circuit or thin volume: neither function reads volume or bands. Circuits are handled
+only before the order, at the gate, and an evening entry also by its stop-limit:
+- a trigger or limit above tomorrow's upper circuit (Kite's quote) is blocked;
+- a stock that closed locked at a circuit gets a warning;
+- a 2 % or 5 % band blocks on live and warns on paper.
+
+## D. The fixtures (under `tests/fixtures/`, each placed at the same path in the Trader2.0 repo, byte for byte)
+
+Already in your tree (sent before, recorded in your commits): the Kite recording of 26 Nov (`kite/2026-11-26-manifest.json`, `margins-`, `mf_holdings-`, `quote-2026-11-26.json`); `sntp/time-windows-com-2026-11-26.json`; `windows/system-low-memory-2026-11-23.json` and `system-power-events-2026-11-26.json`; `v1/swing-book-2026-11-26.json` and `v1/swing-book-2026-11-27.json`. In this repo now: the two swing books, and the files below.
+
+### D.1 The evening cuts of 27 Nov (items 5, 6 and 9)
+
+#### 1. Item 5: the registry copy
+`trader/research/registry.json` is copied to `runtime/v1/research/registry.json` on the PC. It parses, and its hash
+chain holds on the copy (86 entries, `prereg._hash`'s formula from "genesis"). It stays on the PC; C.2, 3.5, is what
+travels.
+
+#### 2. Item 6: one week of evening grades
+`tests/fixtures/v1/swing-evening-grades-2026-w47.json`: ISO week 2026-W47 (signal days 16 to 20 Nov), 80 candidates
+from `trader/swing/streams.json` (source `evening`). Entries are kept as V1 writes them: `source`, `symbol`,
+`signal_date`, `stop`, `grade`, `p_win`, `exp_R`, `exp_R_low`, `n`, `ctx` (verdict text, ATR, setup, sector) and one
+`mended` note.
+- **Only 14 of the 80 are graded:** 7 with an R (4 at the target, 3 at the stop) and 7 "no trade" (6 "stop wider
+  than 15 %", 1 "opened under the stop"). The other 66 holds of 10 sessions are still open (`grade` null).
+- No ISO week is fully graded yet. A re-cut follows once W47 is (about 4 Dec 2026).
+
+#### 3. Item 9: the three bar cuts
+Each file holds, per stock: `sessions` (NSE's trading days from V1's bhavcopy files), `bars` (5-minute, `date start
+end o h l c v`, from Kite through V1's archive `trader/archive/bars5m/<SYM>/2026-11.json.gz`), and `nse_daily`
+(NSE's bhavcopy row: `date prev o h l c v series`).
+1. `tests/fixtures/v1/swing-bars-open-fills-2026-11.json`: ANGELONE 18 Nov, APLAPOLLO 26 Nov, ICICIBANK 20 Nov
+   (each fill day).
+2. `tests/fixtures/v1/swing-bars-closed-holds-2026-11.json`: every session from entry to exit:
+   - HINDALCO 16 to 19 Nov (4 sessions);
+   - KOTAKBANK 6 to 23 Nov (12);
+   - COFORGE 25 to 26 Nov (2);
+   - LAURUSLABS 11 to 26 Nov (11).
+3. `tests/fixtures/v1/swing-bars-cancelled-fill-day-2026-11.json`: MARICO on 4 Nov, its scheduled fill day.
+
+Two facts the cuts show, for the mirror and the simulator:
+- **V1's archive keeps 72 bars a session, 09:15 to 15:15.** There are no 15:15 to 15:30 bars. V1's `exit_at` and
+  `no_entries_after` are both 15:15, so its paper fills never needed them; V2's bars must not assume a full 75.
+- **Sunday 8 Nov 2026 (NSE's Muhurat session) is in NSE's daily files but has no 5-minute bars in V1's archive**
+  (KOTAKBANK's hold spans it: an empty list for that day). V1 hit the same gap itself: one W47 evening entry carries
+  V1's `mended` note that the daily cache lacked the 8 Nov Muhurat bar, so a 10-session low had reached too far back.
+  A V2 reader should count the Muhurat session as a session and expect it to be missing from some sources.
+
+### D.2 The filings' text (item 8): not in V1
+
+V1 keeps only fingerprints of the items it read (`trader/state/news.json`), so the text was fetched from NSE instead (D.3, its item 8). The original finding:
+
+#### 4. Item 8: the filings' text is not in V1
+V1 keeps no text of the filings or headlines it reads. `trader/state/news.json` holds only fingerprints of seen items
+(`news.py`, `KEEP_DAYS`). So 20 or more trading days of the filings' own text cannot be cut from V1's records. They
+would be a fresh read of NSE's dated market-wide list (`corporate-announcements?index=equities&from_date=&to_date=`,
+the request `news:market_filings` makes). That waits for the user's choice of whether the PC fetches it.
+
+### D.3 V1's forward-test records (item 7), NSE's filings (item 8) and the 27 Nov book
+
+#### 1. Item 7: V1's forward-test records, consolidated
+V1 has no export command and no consolidated file, so the PC built one from V1's collector files.
+- The full file is `runtime/v1/forward-tests-2026-11-27.json` on the PC (5.8 MB, every record). It stays private.
+- **What travels is the sample:** `tests/fixtures/v1/forward-tests-sample-2026-11-27.json`.
+- **`tests`:** the 38 open forward tests (registered, no result). Each has its registered entry (`id`, `family`,
+  `hypothesis`, `rule`, `data`, `measure`, `pass_bar`, `bar`, `hurdle`, `judge_after`, `tries_before`, `at`, and
+  `user_yes` as true or false) and the collector files it reads (`files`).
+- **`collectors`:** 48 files. Each has its layout (`top_keys`, `rows_at`, `row_keys`), `rows`, a date range, and up to
+  3 sample rows.
+- **Removed from the samples:**
+  - any key naming an order, GTT, fingerprint, reply, the user's words, notes or lessons;
+  - **the names of bulk-deal clients, buyers and sellers** (NSE's bulk deals name private traders);
+  - the ledger's rows (the user's notes and lessons): its layout and counts only.
+- How the files were found: from each entry's `data` text. Five older entries name no file, so their collectors were
+  found in V1's code by test id: `gapfade_forward.json` (`edge_test.py`), `ce_forward.json` (`ce_test.py`),
+  `bulk_history.json` (`edge_test.py`), `qdrift.json` (`inv-screener/qdrift.py`), and `multifactor_fixture.json`
+  (`multifactor.py`).
+- **Three open tests have no records:**
+  - `index-add-1`: no collector in V1's code, only its registry entry;
+  - `multifactor-long-ic-1` and `invvol-long-forward-1`: `research/multifactor_monthly.jsonl` is not written yet (a
+    monthly record).
+- The biggest collectors: the intraday shadow days (`shadow/`, 16 days, about 100 to 300 setups each, `notes`
+  dropped), `resmom_forward.jsonl` (950 rows), `bulk_history.json` (1,887 deals), `swing/streams.json` (164).
+- For the intake change (the user's decision of 25 Nov): this gives the real shape of each file. Ask for the full
+  rows of any collector by name, and the PC sends a cut of it.
+
+#### 2. Item 8: the filings' own text, fetched from NSE
+`tests/fixtures/nse/announcements-2026-10-22-to-2026-11-27.json` (6.4 MB): 17,993 filings over **26 trading days,
+22 Oct to 27 Nov 2026**, `days{YYYY-MM-DD: [...]}`.
+- Fields kept: `symbol`, `sm_name`, `an_dt`, `sort_date`, `desc`, and `attchmntText` (the filing's text).
+- The request: `www.nseindia.com/api/corporate-announcements?index=equities&from_date=D&to_date=D`, one trading day
+  each, after one landing-page read for NSE's cookies. It is the dated market-wide request V1's
+  `news:market_filings` makes.
+- Plain requests, a generic client name, a 3-second pause. **NSE did not refuse** (HTTP 200 throughout).
+- 16 of the 26 days returned more than 500 rows (5 Nov: 1,530), so NSE's dated list is not cut at 500 for a one-day
+  range. V1 treats 500 or more rows as "may be cut short" and then reads its key stocks one by one (`FILINGS_CAP`,
+  `news:market_filings`), so on most days of this window V1 made those extra per-stock reads.
+- 27 Nov was fetched in the evening and may be incomplete. 8 Nov (Muhurat) has 39.
+- Text lengths: median 109 characters, 90th percentile 214, longest 2,228. V1 keeps 220 characters of a filing's
+  body (`news:_filing_item`).
+
+#### 3. The 27 Nov book, for the mirror's evening comparison
+`tests/fixtures/v1/swing-book-2026-11-27.json`, cut with the 26 Nov fixture's own field lists (the same AR-7
+removals). It keeps every row of the 26 Nov cut's symbols, plus every position filled, trade closed and entry placed
+on 27 Nov. Book that evening: 32 open, 10 resting, 5 closed, 1 cancelled.
+- What changed from the 26 Nov cut (confirmed in V1's `state/broker.json`, read in place):
+  - **TORNTPHARM:** the resting entry filled at 5,029.50 (the trigger) on the 09:15 bar (`paper-filled` at 09:20);
+  - **INOXINDIA:** filled at 2,169.00, the same bar;
+  - **SHRIRAMFIN:** closed at its stop, 949.05 (09:20);
+  - **INFY lapsed:** gone from `pending` with no row anywhere in the book, and a `cancelled` event at 16:02, "never
+    reached the trigger 1185.40 on 2026-11-27". This is C.1, item 2: a lapse leaves the book with no trace.
+- 10 entries rest for 28 Nov, among them HINDALCO and COFORGE again (each closed earlier).
+
+## E. The outage retro of 27 Nov (V1, a market-hours network outage), for V2's design
+
+Written at the user's request ("write a retro for V2 to cover these scenarios"). Its proposals are in `jobs-and-health/proposal.md` for the user's decision.
+
+### 1. What happened (V1, Fri 27 Nov 2026, paper only)
+- The PC's Wi-Fi went down from about 10:05 IST to some time after 15:25 IST (the user confirmed the Wi-Fi was down).
+  Every network call failed at name lookup: `[Errno 11001] getaddrinfo failed`.
+- Before it went down, V1 had opened three intraday paper practice positions (09:40, 09:45, 09:59) and held about 30
+  paper swing positions. One swing stop had filled at the 09:15 open, before the outage.
+- From 10:05 to 15:25, every 5-minute `manage` run (63 runs) and every `check` run read no data at all.
+- So the 15:00 IST flat-by of the three intraday positions never happened. At 16:00 they were still open in the paper
+  book, long after the close.
+- Nobody was told during the outage: the push channel (Telegram) needs the same network.
+- After the network came back, Claude ran the missed checks by hand from the tested release, at about 16:00. V1's
+  late-check rule then did the right thing: it walked the day's 1-minute bars from each entry and closed the three
+  positions at the 15:00 bar, as the flat-by would have. It found no swing stop or target touched during the outage.
+  The evening job then ran on time and clean.
+- No money was at risk: paper only. **With real money, a position whose stop lives only in the PC's poll would have
+  gone unprotected for five hours.**
+
+### 2. What V1 got wrong (verified in that day's run log and report)
+1. **Every failed run read as a success.** Each `manage` and `check` run during the outage exited with code 0, and
+   none was entered in the crash register or the data-issues register. A job that did none of its work is a failed
+   job (V1 rule 33: judge a job by its schedule, not by its output; rule 14: a summary is never greener than its worst
+   line).
+2. **The verdict lied about what it saw.** The 10:04 check printed "Fetched 0 of 508 charts", and then, in the same
+   output, "No chart closed above its 15-minute opening range" and "no takeable setup in brief, no trade". "Nothing
+   happened" and "could not look" were reported the same way (V1 rules 9, 10, 14).
+3. **The error message named the wrong cause.** Each failure read "no data from Kite ... (Kite is up, so Yahoo is not
+   used)" while the whole connection was down. The data-source health flag said "up" because it was set at the login,
+   not by a call that had just worked.
+4. **The intraday positions left no trail.** Between their fills and the 16:01 catch-up, the run log holds no line
+   for the three intraday positions; only the swing book's "32 of 32 positions not checked" lines are there. No
+   "not checked" push was recorded either. (Rule 9: a fault with no trail cannot be ruled out.)
+5. **A hard deadline passed without a run.** The `manage` series ends at 15:25. Positions past their flat-by were
+   still open after its last run, and nothing ran again until a person did it by hand.
+6. **Recovery needed a person.** V1 has a correct late-fill rule, but nothing triggered it when the network came back.
+
+### 3. What V1 got right (keep these in V2)
+- The late-check rule: a stop, target or flat-by missed while the PC was blind is settled from the bars, at the price
+  and time it would have happened (V1 spec 030 (7)), never at the price when the check finally ran.
+- One unreadable stock never stopped the rest (V1 rule 19), and the swing book named every unchecked position.
+- The evening job's freshness and planning-coverage checks caught nothing missing afterwards, because they count keys
+  (V1 rules 4 and 10).
+
+### 4. Proposed requirements for V2 (for the Mac to place; the user decides each in review)
+1. **Connectivity is a check of its own.** Before a job's data work, V2 makes one cheap call that tells "no network"
+   (name lookup or connection fails for every host) from "one source is down" (one host refuses). The job's status,
+   its message and the source-health flag say which, in plain words. A health flag is only ever set by a call that
+   just succeeded, never carried over from the login.
+2. **A run that read nothing is a failed run.** Any job whose required reads all failed ends with a non-zero status
+   and an entry in the data-issues register (V2's register, design 7.1 of swing-plans), and the entry stays open
+   until a passing run closes it. "Fetched 0 of N" never sits next to a verdict like "no setup" or "no trade"; the
+   verdict reads "not checked: no data" instead.
+3. **Track how long each open position has gone unchecked.** For each open paper position, V2 records when its stop
+   and target were last checked against fresh bars. A position past its deadline (the intraday flat-by, a swing exit
+   date) and still open with no successful check is shown as OVERDUE wherever the book is shown, and V2 does not end
+   the day while one remains.
+4. **Catch up automatically when the network returns.** When a connectivity check passes after a failed one, V2 runs
+   the missed position checks at once (stops, targets, flat-by, time exits), settled from the bars by the late-check
+   rule in section 3, without waiting for the next scheduled run or a person. After the session ends, a run repeats
+   until every position due to close that day is settled or recorded as unsettled, rather than the series simply
+   stopping at a fixed time.
+5. **Raise the alarm locally when the push channel is down.** If a push cannot be sent, V2 queues it, shows a local
+   alert on the PC (a toast or similar) and sends the queued pushes, oldest first, once the network returns, marked as
+   late. One push says when the outage began and ended and what was left unchecked meanwhile.
+6. **Real money never depends on the PC's poll.** Before any live trade, its protective stop and its exit (intraday
+   square-off, swing stop as a GTT or SL-M order) rest at the broker, so a PC or network outage cannot leave a live
+   position unprotected. V2's paper fills may follow the PC's poll; its live design may not. This is already a V1
+   rule (paper trades run as real: stops, GTTs and the flat-by in place on every trade); the outage shows why.
+7. **Test the outage itself.** V2's tests include a session where every network read fails from mid-morning until
+   after the close, with open intraday and swing paper positions, built in the shape the real code writes (V1 rule
+   17). The test fails on code without points 2 to 4 (V1 rule 18), and checks: non-zero job status, an open data
+   issue, the OVERDUE flag, no "no setup" verdict over zero charts, and the automatic catch-up closing the intraday
+   positions at the flat-by bar once the network returns.
+
+### 5. The never-again lesson, in one line
+A job that could not see the market must say so, loudly, and must catch up by itself when it can see again. A quiet
+exit code 0 over zero reads is the worst status a trading tool can give.
+
+### 6. V1's side
+V1 is frozen (bug fixes only). Its three alarm faults (section 2, items 1 to 3) are bug fixes the user may ask for on
+the PC; this note does not wait on them. The PC will send a short note if V1 gets the fix, so V2 can copy its test.
+
+## F. The user's decisions behind this work
+
+- 26 Nov 2026: no by-hand trade flow is built ("i wont be having time to place 10 orders manually"); `swing-plans` is re-scoped to the groundwork V2's own paper trades write into, plus a mirror of V1's paper trades compared each evening; the Mac builds everything; Slice 2's paperwork may start; the handoff repo stays public (notes and cut fixtures only).
+- 26 Nov 2026, 22:42 (on the Mac): "hold" on promoting the first-built migration 3. Its condition was met at `swing-plans` M.1, and the promote ran on 27 Nov (A.2).
+- 27 Nov 2026 (on the Mac, 08:50): the dated lists move to 30 Jun 2027; the evening book copy becomes a scheduled job later; the mirror may name a "V1 rule" difference (V1's figures never enter V2's charges, P&L or R); mirrored alerts push one by one; Slice 2's first picks re-write V1's best-supported rules; AR-12 changes for paper only and V2 takes over V1's research loop.
+- 27 Nov 2026 (on the PC): V1's paper settings' numbers may be shown here; "all permissions" to send what the Mac needs (credentials, the profile's values and the theses stay out); step 6 run; the LAURUSLABS card discarded and the trade closed; a built discard asked for (B.3).
