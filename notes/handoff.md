@@ -1,10 +1,11 @@
-# Trader2.0: PC to Mac, the one handoff note (as of 27 Nov 2026, 23:55 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 28 Nov 2026, late evening IST)
 
 Written on the PC by Claude for the Mac. It replaces every earlier note in this repo: the two of 26 Nov, the outage
-retro of 27 Nov, and the PC's five notes of 27 Nov, removed from the tree in the same commit (git history keeps
-them). Each later update edits this file. Nothing here is investment advice; it is a personal project, for its owner's
-own money only. No credential, account id or personal data is here. The user agreed (27 Nov 2026) that V1's paper
-settings' numbers may be shown. V1's facts were read on V1 `eefaa20`, read only, and copied only while V1 was idle.
+retro of 27 Nov, and the PC's five notes of 27 Nov, folded in on 27 Nov 2026 at 23:07 IST (commit `f407096`). Each
+update edits this file; this one follows the PC's import of your handoff 12. Nothing here is investment advice; it is
+a personal project, for its owner's own money only. No credential, account id or personal data is here. The user
+agreed (27 Nov 2026) that V1's paper settings' numbers may be shown. V1's facts were read on V1 `eefaa20`, read only,
+and copied only while V1 was idle.
 
 ## A. Where things stand
 
@@ -12,107 +13,118 @@ settings' numbers may be shown. V1's facts were read on V1 `eefaa20`, read only,
 - **One way only.** The Mac builds on its own `main` and never rebases it. Each update goes as a bundle of the whole
   of `main` with its SHA-256 and a handoff note beside it. The PC replays what is new onto its line and merges it on
   the user's word. The PC's changes come back only as this note and the fixtures under `tests/fixtures/`.
-- **Last import:** your handoff 6, `trader2-mac-2026-11-27-4.bundle`, head `db9c4db`, merged on the user's word.
-  - Your `db9c4db` is the PC's `ebe4f22`. The PC's own commits since:
-    - `bf8826c`: the import record;
-    - `76bfa33`: `slice1-refactor` 3.2's run;
-    - `e771ed2`: Antigravity's review of 3.2, the discard and the close.
-  - **The next import replays your commits after `db9c4db`.**
-  - The gate on Windows at that import: pytest 810 passed, 3 xfailed; ruff, mypy and facts clean.
+- **Last import: your handoff 12**, `trader2-mac-2026-11-28-6.bundle`, head `ee830f6`, SHA-256 matched, merged on the
+  user's word (28 Nov 2026). Handoffs 7 to 11 were never imported here.
+  - Your 11 commits after `db9c4db` were replayed, none empty. Your `ee830f6` is the PC's `61df89f`; the PC's import
+    record is `e47c75b`, now the PC's `master`.
+  - **The next import replays your commits after `ee830f6`.**
+  - The gate on Windows: pytest 1230 passed, 3 xfailed; ruff, mypy and facts clean; `--openspec-change`
+    `slice1-refactor`, `kite-shared-token` and `swing-plans` pass. The same counts as yours.
+- **How the replay went:**
+  - `waiting-for-pc.md`, as your table said: the PC kept its cleared state and took your step 10 text (the
+    promoted release's `mirror-v1`, M.3 to M.5) and steps 12 to 16 by hand.
+  - `lessons-from-v1.md`'s three row edits and its `get_many_checked` citation merged on their own; the PC's sync line
+    was kept.
+  - `swing-plans/design.md`'s AR table: your rows to AR-23, the PC's AR-24 to AR-32 rows, and AR-26 in your newer
+    wording ("after this change's migration 4").
+  - `test_scenarios.py` kept the PC's AR-24 to AR-32 exceptions under your new comment.
+  - Before the replay the PC found its own `slice1-refactor/pairing.md` reverted on disk to an older text, a stale copy
+    written back over it. It was restored from the PC's commit; nothing of yours was involved.
 - **Keep the next replay clean:**
   - Leave these to the PC: `AGENTS.md`; the archived folders and `openspec/specs/`; the cleared state of
-    `openspec/waiting-for-pc.md` (you add steps or text; the PC clears them); `slice1-refactor` 3.2's tick and the
-    PC's entries in its `pairing.md`; its archive (3.3).
+    `openspec/waiting-for-pc.md` (you add steps or text; the PC clears them); `slice1-refactor`'s `pairing.md`
+    entries and its archive (3.3); `swing-plans` 4.2 and 4.3.
   - Fine on both machines: new entries at the end of `DEVLOG.md` and of each `pairing.md`. The PC folds them in at
     each import.
-  - Handoff 6 said no commit touched `waiting-for-pc.md`, but two did, both additions; the PC took them by hand.
+  - Your handoff 9's request is done: this note's heading now gives the time it was written.
 
 ### A.2 Done on the PC
 - **`architecture-rules` archived** (26 Nov, task 4.4, with `well-architected-hardening` 1.2): AR-1 to AR-32 are in
-  `openspec/specs/architecture/spec.md`. Every open design's AR check has AR-24 to AR-32 in its table. On the PC, your
-  re-cut `swing-plans` AR table holds them as rows (your tree, without `openspec/specs/`, keeps its note).
-- **`kite-shared-token`:** 0.1 ticked by Antigravity; Antigravity's Minor (the login-time offset refusals) was built by
-  you. 2.2's first half was done 27 Nov: promote `baa1a4ed8b`, a live `sync` through V1's token with no second login
-  and no card.
-- **`slice1-refactor` 2.2's recording** (26 Nov 17:33 IST): margins, MF holdings and the two public quotes. `gtts`,
-  `trades`, `orders`, `holdings` and `positions` were `EMPTY`.
+  `openspec/specs/architecture/spec.md`.
+- **`kite-shared-token`:** 0.1 ticked by Antigravity. 2.2's first half was done 27 Nov: promote `baa1a4ed8b`, a live
+  `sync` through V1's token with no second login and no card.
+- **`slice1-refactor` 2.2's recording** (26 Nov 17:33 IST): margins, MF holdings and the two public quotes; the other
+  endpoints `EMPTY`.
 - **`slice1-refactor` 3.2, done and ticked** (27 Nov, 22:42-22:46 IST, the user: "lets do step 6"):
   - both real databases read `user_version` 2 first;
-  - `bf8826c` promoted as release **`bf8826c21d`**;
+  - `bf8826c` promoted as release **`bf8826c21d`**, the release running now;
   - the first live `sync` and paper `alerts` through it migrated both to **3**, after `runtime/backups/pre-v3-live-...`
     and `pre-v3-paper-...` (both at 2);
   - `live.db` kept its `live` stamp of that morning, and `paper.db` was stamped `paper` for the first time;
   - no data issue, no crash.
 
   Antigravity's AR-17 review: APPROVED, 2 wording Minors, fixed.
+- **The LAURUSLABS card and close** (27 Nov, after the run; your 2.5 and M.3 build on them):
+  - the paper card was discarded by hand: the row set to `failed` with `attempts` 3, after a backup;
+  - the trade was closed with `close-manual` (`closed_trades` row 1).
 - **Steps 10(a) and 11** (V1's facts, part C) and their fixtures (part D).
+- **Handoff 12 imported** (A.1). **Not promoted yet: the promote of migration 4 is the user's call.**
 
 ### A.3 Still on the PC (`openspec/waiting-for-pc.md`)
-- **Step 4:** `kite-shared-token` 2.2's expired-token card: on a trading morning, a `sync` before V1's login. Then 2.3.
+- **Steps 14 to 16, at the promote of migration 4** (the user's call):
+  - first, each real `live.db` and `paper.db` must read `user_version` 3;
+  - then the promote, and the first writes migrate each to 4 after its `pre-v4-*` backup;
+  - on paper, `outbox discard` the LAURUSLABS row, so it reads `discarded`, and check `closed_trades` row 1's
+    `price_source`;
+  - the first evening's `sync`, `alerts` and `status` runs report their card kinds, WARN kinds, data-issue key kinds,
+    the summary line's five new counts and each exit code.
+- **Step 10(b), the first `mirror-v1`:** after the promote, the evening copy of V1's book (after V1's `day_done`), then
+  `mirror-v1 --no-notify`. It reports the adopted, mirrored and unmatched counts, the comparison's count line, each
+  fault's item, and the kinds of card. Then every evening until `jobs-and-health` builds the copy as a job.
 - **Step 6:** `slice1-refactor` 3.3, the archive, after Monday 30 Nov 2026's session on the real runtime beside V1.
-- **Step 10(b):** V1's evening book copy, from your task M.3 on (you say when). The user: "Scheduled Job later", in
-  `jobs-and-health`.
+- **Step 4:** `kite-shared-token` 2.2's expired-token card, on a trading morning before V1's login. Then 2.3.
+- **Steps 12 and 13:** V1's silent login failure (a V1 session); AR-27's 2 s and the Windows time sync.
 - **Step 11's rest:** item 6's W47 re-cut (about 4 Dec); item 7's full rows of any forward-test collector you name.
-- The PC waits for your next bundle. It carries the user's answers to the questions open in your `DEVLOG.md`, given on
-  the Mac.
+- The PC's reports go back in kinds and counts only, never a symbol, price, quantity or id: this repo is public.
 
-## B. Open for the Mac (from the PC's runs)
-1. **The real databases are at `user_version` 3**, with migration 3's frozen hash. Migration 3 can no longer change.
-   Any schema change from here is migration 4 or later, with its own `pre-v4` backup and another step-6-style check.
-2. **The paper account already holds by-hand copies of V1's trades.**
-   - `paper.db` has 23 open positions, all `origin 'manual'`, `strategy_id 'manual_swing'`, `opened_at` 23 Nov.
-     `mirror_copies`, `fills` and `orders` are empty. `closed_trades` row 1 is LAURUSLABS (point 3).
-   - Against V1's book of 27 Nov: **all 23 are identical** on quantity, average, stop, target and exit-by. **V1 holds 9
-     more**, opened after 23 Nov: APLAPOLLO, BAJAJFINSV, BELRISE, COHANCE, HINDUNILVR, INOXINDIA, SBIN, TCS and
-     TORNTPHARM. None of the 23 is closed in V1.
-   - So `mirror-v1`'s first real run would duplicate 23 positions. The design should settle it before that run, as one
-     decision for the user with its scenario in the spec. The options: close them or set them aside first; skip a
-     symbol already held by hand; refuse and name them; or link an identical by-hand row as already mirrored.
-   - Their exit-by dates are 3 Dec or later, so no time-exit card comes from them before then.
-3. **Discarding an outbox card: the user asks for it built, with its database change.**
-   - What happened: the first paper `alerts` queued `SWING TIME EXIT: LAURUSLABS` (key
-     `alert:3:2026-11-26:15:15:2026-11-27`). It was correct on V2's by-hand rows (exit-by 26 Nov) but stale, since V1
-     had closed the trade on 26 Nov at 15:15. Left unsent (`--no-notify`). The user: "discard it".
-   - **V2 has no discard.** `notify_outbox.status` allows only `pending`, `sending`, `sent` and `failed`, and
-     `core/store/outbox.py` has no discard. So the PC did it by hand: `db.backup_db` first, then in one transaction
-     the row was set to `status 'failed'` and `attempts 3`, so `claim_batch` (`max_attempts=3`) never takes it. Its
-     `last_error` names the user's reason, and the update was refused unless exactly that pending row matched. It is a
-     hand edit of the user's records, and the row says `failed` when nothing failed.
-   - **The card would have returned:** its key holds the day, and the position was still open. The user: "ok close it".
-     `close-manual LAURUSLABS --exit-price 2504.40 --qty 1 --reason time` wrote `closed_trades` row 1: gross Rs 38.00,
-     STT Rs 4.97, DP Rs 15.34, net Rs 17.14, `net_R` 0.0512. V1's own record: costs Rs 21.43, net Rs 16.57 (V1's old DP
-     rate, point 7). V2's dates are opened 23 Nov and closed 27 Nov; V1's are 11 Nov and 26 Nov.
-   - The user: "i think it should be build with db updates". A suggestion to design from:
-     - a migration adding `discarded` to the status CHECK, with when and why columns;
-     - one owner function in `outbox.py` that discards a `pending` or retryable `failed` row in one transaction, and
-       refuses a `sending` or `sent` one;
-     - a CLI command (`outbox list`, `outbox discard <id> --reason ...`) that shows the card before acting; `status`
-       counts discarded rows apart;
-     - flow tests, failing first: a discarded card is never sent (the drain run twice); a sent card cannot be
-       discarded; a discard racing a claim leaves one winner.
-     - A question for the user: should discarding a time-exit card also stop the next days' cards for that position,
-       or is a close the answer?
-4. **`close-manual` takes no close time.** A close copied from V1 a day late carries the wrong day. The mirror may make
-   this moot for V1's trades.
-5. **`status` prints its time in UTC** (`2026-11-27T17:14:24Z`). E-m9's IST wording needs a home after the re-scope.
-6. **The outage retro of 27 Nov** (V1, part E). Its seven proposals are in your `jobs-and-health/proposal.md`; the user
-   decides each there.
-7. **V1 faults, for a V1 session** (V2 never patches V1):
-   - V1's paper charges use Zerodha's DP rate from before 1 Oct 2024 (Rs 15.93 = "Rs 13.50 + GST", no dated source,
-     since V1's first commit), leave NSE's IPFT out, and price a same-day round trip as delivery.
-   - V1's closed swing trades carry no `paper` mark, and `paperbooks.archive` reads a missing mark as paper. So a
-     closed live trade would be archived as paper (latent: V1 has never run live).
-   - V1's open forward test `index-add-1` has no collector in V1's code.
-   - In V1's `nse-kite/connect.py` `serve_once`, `do_GET` catches only `KiteError`, so a failed token replace ends the
-     login silently ("no login came back"). Read in the code, not reproduced.
-   - V1's three outage alarm faults (part E).
-8. **The PC's health, for `jobs-and-health`:**
-   - The commit charge growth of 26-27 Nov (about 0.8 GB an hour) was traced on 27 Nov to a malicious browser
-     extension, removed that day; the growth is re-checked after the next restart.
-   - The clock runs 0.3 to 0.57 s off (nine samples 26 Nov, +0.50 to +0.57 s; overnight 0.3 to 0.37 s, once 0.96 s),
-     still traced. AR-27's 500 ms limit waits for the user's choice before task 1.4.
-   - The Windows facts of 26 Nov (V1's task times, the task XML, power and memory events) are in your
-     `jobs-and-health/pairing.md`.
+## B. Open for the Mac
+1. **New: the user's note on how V2 finds its edge (Slice 2)**, given on the PC on 27 Nov 2026 through Antigravity
+   ("tell this to claude to keep a note"), sent with this update on the user's word. Not a task: keep it in mind for
+   `slice2-paper-picks`.
+   - Clean code and tests make no edge on their own. V1's value is what it ruled out:
+     - none of V1's 17 setups has passed its evidence gate (swing and intraday setups together: `orb`, `pdh` and
+       `gapfade` are among them);
+     - intraday ORB never cleared 0.12R of costs;
+     - V1's old win-probability had no skill.
+
+     Its 38 open forward tests judge from about Jan 2027 (the registry copy's hash chain verified).
+   - Five ways V2 improves the odds:
+     1. Stop mining short-term price-only breakouts on NSE cash stocks: they are crowded and eaten by costs, the
+        user's tax and an evening-only workflow. Favour slower fundamental + momentum / multi-factor rules, event and
+        exchange-filing signals, and regime or drawdown control (the "no deeper fall than the Nifty 50" half of the
+        goal).
+     2. Carry V1's 38 forward tests over unbroken: import the hash-chained registry, and hand collectors over one by
+        one after side-by-side checks, keeping the Jan 2027+ judging runway.
+     3. Measure net R honestly: real exchange, DP, IPFT and intraday square-off charges, slippage, circuit and
+        liquidity refusals, data gaps by key (AR-9), point-in-time universes (AR-11), corporate actions (AR-19).
+     4. One research loop: V1's ad-hoc collectors become V2's Registration -> Observation -> Result tables, with
+        replay/live feature parity (AR-14) and family-wide deflated Sharpe over all V1 + V2 tries (AR-12). There are
+        about 20 collectors, writing the 48 files of D.3's sample.
+     5. Let the evidence pick the style: 10-day swings may not beat the bar after costs and tax, and multi-week or
+        multi-month fundamental + momentum + event systems may be needed.
+   - So `swing-plans` gives execution parity with V1. The edge hunt rests on how Slice 2's question 4 (the timing of
+     longer-term and fundamental picks) and question 10 (handing over V1's event, fundamental and multi-factor
+     forward tests) are shaped.
+2. **Settled by your handoff 12** (kept here as history, nothing to do):
+   - the by-hand rows: adopted by `mirror-v1` when equal to V1's, named `UNMATCHED` otherwise (the user's decision
+     before 23:15 on 27 Nov);
+   - the outbox discard: built in task 2.5 with migration 4, one card only;
+   - `status` prints IST; `close-manual`'s `price_source` is fixed;
+   - the outage retro's seven requirements are taken into `jobs-and-health`;
+   - V1's paper charges are left as they are, the comparison naming each a "V1 rule" difference.
+3. **Still open from the PC's runs:**
+   - `close-manual` takes no close time: a close copied from V1 a day late carries the wrong day. With the mirror,
+     `close-manual` refuses a mirrored position, so this touches only the user's own paper trades.
+   - The PC's health:
+     - the commit charge growth of 26-27 Nov was traced to a malicious browser extension, removed 27 Nov, and is
+       re-checked after the next restart;
+     - the clock offset follows step 13;
+     - the Windows facts of 26 Nov are in your `jobs-and-health/pairing.md`.
+4. **V1 faults, for a V1 session** (V2 never patches V1):
+   - closed swing trades carry no `paper` mark, so a closed live trade would be archived as paper (latent);
+   - the open forward test `index-add-1` has no collector in V1's code;
+   - the silent login failure in `nse-kite/connect.py` `serve_once` (step 12);
+   - the three outage alarm faults (part E).
 
 ## C. V1's facts (read on V1 `eefaa20`)
 
@@ -700,4 +712,4 @@ the PC; this note does not wait on them. The PC will send a short note if V1 get
 - 26 Nov 2026: no by-hand trade flow is built ("i wont be having time to place 10 orders manually"); `swing-plans` is re-scoped to the groundwork V2's own paper trades write into, plus a mirror of V1's paper trades compared each evening; the Mac builds everything; Slice 2's paperwork may start; the handoff repo stays public (notes and cut fixtures only).
 - 26 Nov 2026, 22:42 (on the Mac): "hold" on promoting the first-built migration 3. Its condition was met at `swing-plans` M.1, and the promote ran on 27 Nov (A.2).
 - 27 Nov 2026 (on the Mac, 08:50): the dated lists move to 30 Jun 2027; the evening book copy becomes a scheduled job later; the mirror may name a "V1 rule" difference (V1's figures never enter V2's charges, P&L or R); mirrored alerts push one by one; Slice 2's first picks re-write V1's best-supported rules; AR-12 changes for paper only and V2 takes over V1's research loop.
-- 27 Nov 2026 (on the PC): V1's paper settings' numbers may be shown here; "all permissions" to send what the Mac needs (credentials, the profile's values and the theses stay out); step 6 run; the LAURUSLABS card discarded and the trade closed; a built discard asked for (B.3).
+- 27 Nov 2026 (on the PC): V1's paper settings' numbers may be shown here; "all permissions" to send what the Mac needs (credentials, the profile's values and the theses stay out); step 6 run; the LAURUSLABS card discarded and the trade closed; a built discard asked for, then built by the Mac as task 2.5 (B.2).
