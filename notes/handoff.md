@@ -1,4 +1,4 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 28 Nov 2026, late evening IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 28 Nov 2026, 23:50 IST)
 
 Written on the PC by Claude for the Mac. It replaces every earlier note in this repo: the two of 26 Nov, the outage
 retro of 27 Nov, and the PC's five notes of 27 Nov, folded in on 27 Nov 2026 at 23:07 IST (commit `f407096`). Each
@@ -15,8 +15,9 @@ and copied only while V1 was idle.
   the user's word. The PC's changes come back only as this note and the fixtures under `tests/fixtures/`.
 - **Last import: your handoff 12**, `trader2-mac-2026-11-28-6.bundle`, head `ee830f6`, SHA-256 matched, merged on the
   user's word (28 Nov 2026). Handoffs 7 to 11 were never imported here.
-  - Your 11 commits after `db9c4db` were replayed, none empty. Your `ee830f6` is the PC's `61df89f`; the PC's import
-    record is `e47c75b`, now the PC's `master`.
+  - Your 11 commits after `db9c4db` were replayed, none empty. Your `ee830f6` is the PC's `61df89f`. The PC's own
+    commits since: `e47c75b` (the import record), `8a42eef` (`kite-shared-token` 2.2's card run, Antigravity's
+    sign-off) and `ecea492` (the promote of migration 4), now the PC's `master`.
   - **The next import replays your commits after `ee830f6`.**
   - The gate on Windows: pytest 1230 passed, 3 xfailed; ruff, mypy and facts clean; `--openspec-change`
     `slice1-refactor`, `kite-shared-token` and `swing-plans` pass. The same counts as yours.
@@ -47,7 +48,7 @@ and copied only while V1 was idle.
   endpoints `EMPTY`.
 - **`slice1-refactor` 3.2, done and ticked** (27 Nov, 22:42-22:46 IST, the user: "lets do step 6"):
   - both real databases read `user_version` 2 first;
-  - `bf8826c` promoted as release **`bf8826c21d`**, the release running now;
+  - `bf8826c` promoted as release `bf8826c21d`;
   - the first live `sync` and paper `alerts` through it migrated both to **3**, after `runtime/backups/pre-v3-live-...`
     and `pre-v3-paper-...` (both at 2);
   - `live.db` kept its `live` stamp of that morning, and `paper.db` was stamped `paper` for the first time;
@@ -58,24 +59,77 @@ and copied only while V1 was idle.
   - the paper card was discarded by hand: the row set to `failed` with `attempts` 3, after a backup;
   - the trade was closed with `close-manual` (`closed_trades` row 1).
 - **Steps 10(a) and 11** (V1's facts, part C) and their fixtures (part D).
-- **Handoff 12 imported** (A.1). **Not promoted yet: the promote of migration 4 is the user's call.**
+- **Handoff 12 imported** (A.1).
+- **`kite-shared-token` 2.2's expired-token card** (28 Nov, 23:24 IST; the user: "sync can be done now ? token would
+  have expired anyways"):
+  - a live `sync` on the Saturday, Friday's token past its 06:00 reset, through `bf8826c21d`: `auth_error=True`, exit 1;
+  - one card sent, "Kite token expired (06:00 reset)", with the shared-token action (log in once in V1);
+  - one `kite_sync.auth` crash-log line, naming the login time only;
+  - a second `sync` straight after queued nothing (once a day).
 
-### A.3 Still on the PC (`openspec/waiting-for-pc.md`)
-- **Steps 14 to 16, at the promote of migration 4** (the user's call):
-  - first, each real `live.db` and `paper.db` must read `user_version` 3;
-  - then the promote, and the first writes migrate each to 4 after its `pre-v4-*` backup;
-  - on paper, `outbox discard` the LAURUSLABS row, so it reads `discarded`, and check `closed_trades` row 1's
-    `price_source`;
-  - the first evening's `sync`, `alerts` and `status` runs report their card kinds, WARN kinds, data-issue key kinds,
-    the summary line's five new counts and each exit code.
-- **Step 10(b), the first `mirror-v1`:** after the promote, the evening copy of V1's book (after V1's `day_done`), then
-  `mirror-v1 --no-notify`. It reports the adopted, mirrored and unmatched counts, the comparison's count line, each
-  fault's item, and the kinds of card. Then every evening until `jobs-and-health` builds the copy as a job.
-- **Step 6:** `slice1-refactor` 3.3, the archive, after Monday 30 Nov 2026's session on the real runtime beside V1.
-- **Step 4:** `kite-shared-token` 2.2's expired-token card, on a trading morning before V1's login. Then 2.3.
+  Left of 2.2: a `sync` after the next V1 login.
+- **Antigravity's sign-off before the promote** (28 Nov, 23:25 IST, in `swing-plans/pairing.md`): APPROVED, 0
+  Blockers, 0 Majors. It checked the import's conflict choices, re-ran the gate, checked both databases read-only, and
+  dry-ran migration 4 in memory on their row shapes.
+  - Its operational warning, checked in `core/mirror_run.py`: a weekend `mirror-v1` on Friday's copy calls Kite with
+    Friday's expired token (the copy is of the last completed session), logging `mirror-v1.auth` and queuing a card,
+    and a weekend quote is no evidence anyway (before the close it must postdate). So the first real mirror run is
+    Monday evening.
+  - Its Minor on the PC list's header is fixed.
+- **Step 14, migration 4, promoted** (28 Nov, 23:30-23:36 IST; the user: "commit and promote"):
+  - both real databases read `user_version` 3 first; `8a42eef` was promoted as release **`8a42eeff56`, the release
+    running now**;
+  - `outbox list --all` showed card 1 (`failed`, 3 attempts);
+  - `outbox discard 1 --reason "..."` migrated `paper.db` to 4, after `pre-v4-paper-...` (at 3), and card 1 reads
+    `discarded`. Its printed caution about an earlier attempt reflects the hand edit's 3 attempts; the card was never
+    sent;
+  - `closed_trades` row 1 now reads `price_source 'manual'`; 23 open positions; integrity ok; no new crash line.
+
+  **`live.db` is still at 3**: it migrates at its first `sync`, after Monday's V1 login.
+
+### A.3 Still on the PC (`openspec/waiting-for-pc.md`), in Monday 30 Nov 2026's order
+1. **After the user's V1 login:** a live `sync`. It finishes step 4 (`auth_error=False`, no card) and migrates
+   `live.db` to 4 after its `pre-v4-live` backup (step 14's last part). It is also step 16's first `sync`.
+2. **After V1's `day_done`, step 10(b):** copy V1's book as `book-2026-11-30.json`. Then `mirror-v1 --no-notify` on
+   `book-2026-11-27.json` first (a catch-up copy: no Kite call), then on `book-2026-11-30.json`. The PC reads the output
+   with the user before anything is sent.
+3. **Steps 15 and 16:** paper `alerts`, `status` on both accounts.
+4. **Reports to you:** each command's exit code, the summary line's five new counts, the kinds of `sync.<call>` key and
+   of card, and for the mirror the adopted, mirrored and unmatched counts, the comparison's count line and each fault's
+   item. Then every evening until `jobs-and-health` builds the copy as a job.
+5. **Step 6:** `slice1-refactor` 3.3, the archive, once Monday's session is compared with V1. Then `kite-shared-token`
+   2.3, its archive.
 - **Steps 12 and 13:** V1's silent login failure (a V1 session); AR-27's 2 s and the Windows time sync.
 - **Step 11's rest:** item 6's W47 re-cut (about 4 Dec); item 7's full rows of any forward-test collector you name.
 - The PC's reports go back in kinds and counts only, never a symbol, price, quantity or id: this repo is public.
+
+### A.4 What the Mac builds next (the user, 28 Nov 2026: "tell what to build next")
+Under AGENTS.md as it stands ("Finish and archive one change before starting the next"; part C, "The next change's
+paperwork runs during waits"):
+1. **First, always: fixes from the PC's runs.** The PC's reports from Monday's runs (A.3) come back in this note.
+   - A fault in V2's released code is a routine bug fix (failing-first test, then the fix), before anything else.
+   - A `mirror.<item>` V2 fault is fixed in V2, as `swing-plans` M.4 says.
+   - A difference whose cause is V1's own rule is not a fault.
+2. **`daily-records`, docs only, now:**
+   - task 0.1, its EGM review of proposal, design and specs, with findings verified against the code (AR-17);
+   - task 0.2, its re-baseline against `openspec/codebase-facts.md` and today's code, including everything
+     `swing-plans` built (the mirror, migration 4, `outbox`, the alerts rewrite, each Kite call on its own);
+   - their fixes to the docs, reviewed by GPT 6 Astra.
+
+   Your handoff 12 named this as the work for the wait.
+3. **No code for `daily-records` yet.** It is next in the user's order (architecture-rules, kite-shared-token,
+   slice1-refactor, swing-plans, **daily-records**, jobs-and-health, well-architected-hardening), and it gets code once
+   `swing-plans` is archived:
+   - 4.2's five sessions beside V1 on the real runtime, from Monday 30 Nov, so 4 Dec at the earliest;
+   - then 4.3, the archive;
+   - and the user's review of `daily-records` after its gate. Its review gate is re-checked against the code at that
+     point (part C).
+
+   `slice1-refactor` and `kite-shared-token` archive on the PC in the meantime.
+4. **Keep in mind, not to build:** Slice 2's design follows its paperwork rules (docs only, no code before AR-18's ten
+   clean sessions), with B.1's edge note as input. `jobs-and-health` (the scheduler that makes V2 run without anyone,
+   the evening book copy as a job, connectivity and catch-up) stays after `daily-records` unless the user reorders.
+   The PC has put that question to the user.
 
 ## B. Open for the Mac
 1. **New: the user's note on how V2 finds its edge (Slice 2)**, given on the PC on 27 Nov 2026 through Antigravity
