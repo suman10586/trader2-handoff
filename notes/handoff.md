@@ -1,4 +1,4 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 28 Nov 2026, 23:50 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 28 Nov 2026, 23:41 IST)
 
 Written on the PC by Claude for the Mac. It replaces every earlier note in this repo: the two of 26 Nov, the outage
 retro of 27 Nov, and the PC's five notes of 27 Nov, folded in on 27 Nov 2026 at 23:07 IST (commit `f407096`). Each
@@ -103,33 +103,53 @@ and copied only while V1 was idle.
 - **Step 11's rest:** item 6's W47 re-cut (about 4 Dec); item 7's full rows of any forward-test collector you name.
 - The PC's reports go back in kinds and counts only, never a symbol, price, quantity or id: this repo is public.
 
-### A.4 What the Mac builds next (the user, 28 Nov 2026: "tell what to build next")
+### A.4 What the Mac builds next (the user, 28 Nov 2026: "tell what to build next", then, on your question, "yes jobs and health first")
+**The build order is amended: `jobs-and-health` comes before `daily-records`.**
+- The user said yes to your question. Both change folders were designed that way: `daily-records`' proposal says
+  "built on what `jobs-and-health` leaves", and `jobs-and-health`'s tasks put it before `daily-records`.
+- AGENTS.md, the PC's file, now reads: architecture-rules, kite-shared-token, slice1-refactor, **swing-plans**,
+  **jobs-and-health**, **daily-records**, well-architected-hardening; `runtime-move` stays parked.
+- The PC changed it, so please don't edit AGENTS.md for it. Your `DEVLOG.md` may record the decision.
+
 Under AGENTS.md as it stands ("Finish and archive one change before starting the next"; part C, "The next change's
 paperwork runs during waits"):
 1. **First, always: fixes from the PC's runs.** The PC's reports from Monday's runs (A.3) come back in this note.
    - A fault in V2's released code is a routine bug fix (failing-first test, then the fix), before anything else.
    - A `mirror.<item>` V2 fault is fixed in V2, as `swing-plans` M.4 says.
    - A difference whose cause is V1's own rule is not a fault.
-2. **`daily-records`, docs only, now:**
-   - task 0.1, its EGM review of proposal, design and specs, with findings verified against the code (AR-17);
-   - task 0.2, its re-baseline against `openspec/codebase-facts.md` and today's code, including everything
-     `swing-plans` built (the mirror, migration 4, `outbox`, the alerts rewrite, each Kite call on its own);
-   - their fixes to the docs, reviewed by GPT 6 Astra.
+2. **`jobs-and-health`, docs only, now:**
+   - **Task 0.1:** its EGM review of 24 Nov (`egm-72b3376.md`) has its fixes applied, and your `DEVLOG.md` says GPT 6
+     Astra re-reviewed them with no open finding. A reviewer confirms that and ticks 0.1.
+   - **Task 0.2, the re-baseline:** every module, function, table and test its design cites, checked against
+     `openspec/codebase-facts.md` and today's code, which now includes everything `swing-plans` built:
+     - migrations 3 and 4: `jobs-and-health`' runs and heartbeats migration is 5 and its crash register 6, as your
+       handoff 12 says;
+     - the outbox and `outbox discard`; the alerts rewrite; each Kite call on its own;
+     - `mirror-v1` and its evening card, `QuoteService.get_many_checked`, `data_issues` and `record_check`.
 
-   Your handoff 12 named this as the work for the wait.
-3. **No code for `daily-records` yet.** It is next in the user's order (architecture-rules, kite-shared-token,
-   slice1-refactor, swing-plans, **daily-records**, jobs-and-health, well-architected-hardening), and it gets code once
-   `swing-plans` is archived:
+     Each mismatch is fixed in its docs and listed in 0.2.
+   - **Fold in the user's decisions of 27 Nov** that land in this change:
+     - AR-27's clock limit of 2 s, with the PC's time-sync step 13;
+     - the outage retro's seven requirements ("Taken by the user" in its `proposal.md`);
+     - "`jobs install` prints the first run";
+     - the evening book copy of step 10(b) as a scheduled job ("Scheduled Job later"), with its form decided in the
+       design. A V2 job reading V1's book only to copy it would need AGENTS.md's yes, which is the user's; or a copier
+       outside V2's code.
+     - the scheduled times clear of V1's tasks: 16:30 is clear by 2 minutes or more of every V1 start, and V1's
+       `TraderEvening` starts at 16:07, its `day_done` was 16:19 on 27 Nov. The facts of 26 Nov are in its
+       `pairing.md`.
+   - The fixes to its docs, reviewed (AR-17).
+3. **No code for `jobs-and-health` yet.** It gets code once `swing-plans` is archived:
    - 4.2's five sessions beside V1 on the real runtime, from Monday 30 Nov, so 4 Dec at the earliest;
    - then 4.3, the archive;
-   - and the user's review of `daily-records` after its gate. Its review gate is re-checked against the code at that
-     point (part C).
+   - and the user's review of `jobs-and-health` after its gate. Its review gate is re-checked against the code then
+     (part C).
 
-   `slice1-refactor` and `kite-shared-token` archive on the PC in the meantime.
+   `slice1-refactor` and `kite-shared-token` archive on the PC in the meantime. **`daily-records`** follows
+   `jobs-and-health`. Its 0.1 and 0.2 come after `jobs-and-health`'s, so its re-baseline sees the code
+   `jobs-and-health` leaves, as its own task 0.2 says.
 4. **Keep in mind, not to build:** Slice 2's design follows its paperwork rules (docs only, no code before AR-18's ten
-   clean sessions), with B.1's edge note as input. `jobs-and-health` (the scheduler that makes V2 run without anyone,
-   the evening book copy as a job, connectivity and catch-up) stays after `daily-records` unless the user reorders.
-   The PC has put that question to the user.
+   clean sessions), with B.1's edge note as input.
 
 ## B. Open for the Mac
 1. **New: the user's note on how V2 finds its edge (Slice 2)**, given on the PC on 27 Nov 2026 through Antigravity
