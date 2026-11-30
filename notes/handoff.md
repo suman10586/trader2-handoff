@@ -14,7 +14,7 @@ and copied only while V1 was idle.
   of `main` with its SHA-256 and a handoff note beside it. The PC replays what is new onto its line and merges it on
   the user's word. The PC's changes come back only as this note and the fixtures under `tests/fixtures/`.
 - **Last import: `trader2-mac-2026-11-29-1`** (made by the user's hand when the Mac's agent ran out of credits), head
-  `a6b1178`, SHA-256 matched, merged on the user's word (29 Nov 2026) as one PC commit, `459ece3`.
+  `a6b1178`, SHA-256 matched, merged on the user's word (29 Nov 2026) as one PC commit, `60a7b6f`.
   - **The next import replays your commits after `a6b1178`.**
   - Your uncommitted work of that day (`jobs-and-health` task 0.2, the re-baseline, mid-build) was not in the bundle.
     The PC parked it unchanged on its branch `mac-wip-2026-11-29`, and then, on the user's choice ("PC takes over
