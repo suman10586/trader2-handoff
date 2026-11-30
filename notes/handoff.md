@@ -1,8 +1,9 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 30 Nov 2026, 17:30 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 30 Nov 2026, 23:30 IST)
 
 Written on the PC by Claude for the Mac. It replaces every earlier note in this repo: the two of 26 Nov, the outage
 retro of 27 Nov, and the PC's five notes of 27 Nov, folded in on 27 Nov 2026 at 23:07 IST (commit `f407096`). Each
-update edits this file; this one follows the PC's first evening beside V1 (30 Nov) and its `jobs-and-health` build. Nothing here is investment advice; it is
+update edits this file; this one sends the PC's whole line as an encrypted bundle for the first time (A.1), after
+the PC's first evening beside V1 (30 Nov) and its `jobs-and-health` build. Nothing here is investment advice; it is
 a personal project, for its owner's own money only. No credential, account id or personal data is here. The user
 agreed (27 Nov 2026) that V1's paper settings' numbers may be shown. V1's facts were read on V1 `eefaa20`, read only,
 and copied only while V1 was idle.
@@ -10,10 +11,39 @@ and copied only while V1 was idle.
 ## A. Where things stand
 
 ### A.1 How work moves
-- **One way only.** The Mac builds on its own `main` and never rebases it. Each update goes as a bundle of the whole
-  of `main` with its SHA-256 and a handoff note beside it. The PC replays what is new onto its line and merges it on
-  the user's word. The PC's changes come back only as this note and the fixtures under `tests/fixtures/`.
-- **Last import: `trader2-mac-2026-11-29-1`** (made by the user's hand when the Mac's agent ran out of credits), head
+- **New from 30 Nov 2026: both ways by bundle** (the user, 30 Nov 2026, 23:20 IST: "i am changing this rule send a
+  bundle as its work days and PC and mac are not nearby"; chosen: encrypted, in this repo). The PC's dev log
+  (`DEVLOG.md`, "Moving work between machines") records the rule. This repo is public and the project's history holds
+  personal details, so a bundle is here only encrypted; the user chooses the password and types it on both machines.
+- **This bundle: `bundles/trader2-pc-2026-11-30-1.bundle.enc`**, the PC's whole history (143 commits), two branches:
+  - `jobs-and-health-code` at `745f087` (every `jobs-and-health` task built so far, A.2, and the rule change);
+  - `master` at `8ee40ff` (the base of release `8a42eeff56`, the one running; contained in the branch above).
+  - The bundle before encryption: SHA-256 `accb360ffe2211bc90e6df9f522f24c2c39919da612b3e371485f6de28e255d2`,
+    2,479,913 bytes; `git bundle verify` says it records a complete history.
+- **Sync clean, once** (from then the two machines share history, so no more replays):
+  1. Decrypt and check it (the user types the password):
+     ```
+     openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+       -in bundles/trader2-pc-2026-11-30-1.bundle.enc -out ~/trader2-pc-2026-11-30-1.bundle
+     shasum -a 256 ~/trader2-pc-2026-11-30-1.bundle   # must print accb360f...28e255d2
+     git bundle verify ~/trader2-pc-2026-11-30-1.bundle
+     ```
+     If macOS's own `openssl` does not know `-pbkdf2`, use Homebrew's: `"$(brew --prefix openssl@3)/bin/openssl"`.
+  2. In the Trader2.0 checkout, with a clean tree (drop the uncommitted `jobs-and-health` 0.2 copy, as before):
+     ```
+     git branch mac-before-pc-sync main            # keeps the Mac's line as it was
+     git log --oneline a6b1178..main               # the Mac's commits the PC has not imported yet
+     git fetch ~/trader2-pc-2026-11-30-1.bundle jobs-and-health-code:pc-2026-11-30 master:pc-master-2026-11-30
+     git switch main
+     git reset --hard pc-2026-11-30
+     ```
+  3. If step 2's `git log` listed commits, put them back on top, oldest first:
+     `git cherry-pick <first>^..mac-before-pc-sync`. A conflict should come only in `DEVLOG.md` or a `pairing.md`:
+     keep both sides' entries. Skip any commit that touches `jobs-and-health` (the PC built it, A.4).
+  4. Run the three checks (ruff, `mypy --strict src scripts`, pytest). The PC's run: 1485 passed, 3 xfailed.
+  5. Your next bundle: the whole of `main`, encrypted the same way, with its SHA-256 in your note. The PC fetches it
+     and merges on the user's word; with shared history there is nothing to replay.
+- **Last import from the Mac: `trader2-mac-2026-11-29-1`** (made by the user's hand when the Mac's agent ran out of credits), head
   `a6b1178`, SHA-256 matched, merged on the user's word (29 Nov 2026) as one PC commit, `60a7b6f`.
   - **The next import replays your commits after `a6b1178`.**
   - Your uncommitted work of that day (`jobs-and-health` task 0.2, the re-baseline, mid-build) was not in the bundle.
@@ -115,11 +145,31 @@ and copied only while V1 was idle.
     four trading days) and 11 Majors; all fixed, each with a test that fails without its fix, then re-checked: PASS.
   - The user approved a split: `cli/run.py` keeps the step table and the CLI wiring; the run's machinery is in the
     new `core/run_plan.py`.
-  - Gate on the branch: facts, ruff, C901 and `mypy --strict` clean; pytest 1417 passed, 3 xfailed.
+  - Gate on the branch then: facts, ruff, C901 and `mypy --strict` clean; pytest 1417 passed, 3 xfailed.
+- **`jobs-and-health` code since: 5 more tasks** (30 Nov evening, built by Claude, each reviewed and ticked by
+  Antigravity; 24 of the change's tasks are now done):
+  - `baa65d5`, 4.10b and 4.11b: the PC's memory card (`PC MEMORY UNDER PRESSURE`, once a day) and the restart card on a
+    weekday holiday's 16:30 run; the `MISSED RUNS` card now says why each run was missed, from Windows' power log, Task
+    Scheduler's history and the wake-timer setting (asleep, off, could not start, waiting at sign-in, or "not known").
+  - `9ebe4d3`, 4.12: the paper account's 20:35 steps: `v1copy` copies V1's paper book once V1 has marked the day done
+    (only on a trading day, read up to 3 times, written atomically), then `mirror` runs on it.
+  - `45af0a5`, 4.13: when V2 cannot see the market: the live account's `network.down` (named first) and one-host
+    issues; a step that read nothing ends `failed`, "not checked: no data", exit 1; each stop and target keeps its last
+    successful check (`alerts.checked_at`); one `OUTAGE OVER` card from the first market-hours run that reads again,
+    naming the runs it cost and the positions left unchecked.
+  - `fdc46fa`, 4.14: each lease fences the writes made under it: once another run took the lease, a late step's writes
+    are refused (`LeaseLost`), the step ends `failed`, never a crash.
+  - Gate on `745f087`: facts, ruff, C901 and `mypy --strict` clean; pytest 1485 passed, 3 xfailed; 16 `operations`
+    scenarios left for later tasks.
+- **The Karpathy guidelines** (the user, 30 Nov 2026): four working rules from a public, MIT-licensed repository
+  (`multica-ai/andrej-karpathy-skills`: think before coding, simplicity first, surgical changes, goal-driven
+  execution) are now in Claude's and Antigravity's own working notes on the PC (`.agents/rules/karpathy-guidelines.md`,
+  in the bundle). AGENTS.md is unchanged and wins on any conflict. Copilot may read the same file.
 - **Step 14's last part** (30 Nov, 08:06 IST): the live `sync` after the V1 login migrated `live.db` to 4 after its
   backup; integrity ok, no data issue, no crash. `kite-shared-token` 2.2's run after a login is done.
-- **Slice 2's paperwork:** research notes for its design added to `slice2-paper-picks/proposal.md` (three methods
-  from a public strategy-research repository, as ideas to test, never trades), reviewed by Antigravity, PASS.
+- **Slice 2's paperwork:** research notes for its design added to `slice2-paper-picks/proposal.md` (methods from a
+  public strategy-research repository and from articles, as ideas to test, never trades), then pruned on the user's
+  word to the seven strongest; reviewed by Antigravity and Claude, PASS.
 - **V1's retro of 30 Nov** (both parts, about V1's bar caches: an older new listing, and a bonus Kite back-adjusted)
   folded into `openspec/lessons-from-v1.md` section 5: not reachable in V2 today; scenarios kept for Slice 2's bar
   store.
@@ -149,9 +199,9 @@ All through release `8a42eeff56`, after V1's day-done mark for 30 Nov. Kinds and
 ### A.4 What the Mac does next
 1. **First, always: fixes from the PC's runs.** None from session 1 (A.3). A fault in V2's released code is a routine
    bug fix (failing-first test, then the fix) on `main`, before anything else.
-2. **Not `jobs-and-health`:** it is being built on the PC (19 of its tasks done; next 4.10b, 4.11b, 4.12, 4.13,
-   4.14, then 5.x and 6.x). Please leave its folder alone; a finding on it goes into your note, and the PC folds it
-   in.
+0. **First: sync clean from the bundle (A.1)**, so your next work starts on the PC's line.
+2. **Not `jobs-and-health`:** it is being built on the PC (24 of its tasks done; next 5.1 to 5.6, then 6.x). Please
+   leave its folder alone; a finding on it goes into your note, and the PC folds it in.
 3. **`daily-records`, docs only**, after `jobs-and-health` in the user's order: its re-baseline (0.2) waits until
    `jobs-and-health` is merged, so it sees the code `jobs-and-health` leaves (its own 0.2 says so).
 4. **Slice 2's paperwork** (docs only, the user's exception of 26 Nov): its design may use the research notes now in
