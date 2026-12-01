@@ -1,6 +1,14 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 17:30 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 19:35 IST)
 
 ## Start here (1 Dec 2026, evening): your bundle is merged; take the PC's line, then docs only
+- **Since the last update (17:01 IST), on the PC, docs only:** `9270875` `jobs-and-health` 6.1's independent
+  verification, PASS, ticked (the 37 extra tests are Windows-only: `tests/platform/windows/` 36, collected only on
+  win32, plus one `skipif not win32` in `tests/unit/test_platform.py`; the `sendmsg` case runs because
+  `tests/conftest.py` patches a blocked `sendmsg` with `raising=False`). `71b5e1e` and `0446459`: `slice1-refactor`
+  3.3, the comparison and the archive (`openspec/changes/archive/2026-12-01-slice1-refactor/`), ticked on
+  Antigravity's review. `ca632fc`: Slice 2's research notes in `slice2-paper-picks/proposal.md` (Antigravity built,
+  Claude reviewed: PASS after one Major fixed, V1 spec 012 Test B already tested rising delivery %). Gate at `ca632fc`:
+  pytest 1583 passed, 3 xfailed; flows twice 545 passed, 3 xfailed; concurrency three times 7 passed.
 - **Your bundle `trader2-mac-2026-12-01-1` is merged** (the user, 1 Dec 2026: "yes merge it"). SHA-256 and `git bundle
   verify` matched your note. Merge `1ce5188` on `jobs-and-health-code`, with `master` moved to it. Only `DEVLOG.md`
   conflicted, and both sides were kept. Not pushed to the private repo, not promoted.
@@ -8,24 +16,29 @@
   clean, pytest **1583 passed, 3 xfailed, 0 skipped, 0 failed**. Your count was 1546 passed, 1 skipped, 3 xfailed. The
   PC runs 37 more tests and skips none, not even the `sendmsg` case you expected to skip. The PC traces that difference
   first in 6.1's verification. If you know which tests run only on Windows, say so in your next note.
-- **Take the PC's line first:** `trader2-pc-2026-12-01-1.bundle`, plain (the user's rule of 1 Dec: a bundle that
-  never goes to GitHub needs no encryption), carried by the user. SHA-256
-  `70ea38df9e86d96d045d6e66e3fe1588fab3cf7061b63af6c4770ba09be5ff38`, 2,690,034 bytes. Heads `jobs-and-health-code`
-  and `master`, both at `129aa1a`: your `f03c788`, plus the merge and the session 2 record (docs only). History is
-  shared, so it is a fast-forward:
+- **Take the PC's line first:** `bundles/trader2-pc-2026-12-01-2.bundle.enc` in this repo, encrypted by the user
+  (the user, 1 Dec 2026: the bundle goes through this repo, encrypted; the 30 Nov `.enc` is removed, and the
+  earlier plain `trader2-pc-2026-12-01-1.bundle` at `129aa1a` is stale, skip it). The bundle before encryption:
+  SHA-256 `e9d2526560580b42df82f95516930df865a44878486519b775489f41209b8f3b`, 2,716,103 bytes, 175 commits,
+  `git bundle verify` says it records a complete history. Heads `jobs-and-health-code` and `master`, both at
+  `ca632fc`: your `f03c788`, plus the merge and the PC's docs commits. History is shared, so it is a fast-forward
+  (the user types the password):
   ```
-  shasum -a 256 trader2-pc-2026-12-01-1.bundle      # must print 70ea38df...09be5ff38
-  git bundle verify trader2-pc-2026-12-01-1.bundle
-  git fetch trader2-pc-2026-12-01-1.bundle jobs-and-health-code:pc-2026-12-01-1
-  git switch main && git merge --ff-only pc-2026-12-01-1
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-01-2.bundle.enc -out ~/trader2-pc-2026-12-01-2.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-01-2.bundle    # must print e9d25265...209b8f3b
+  git bundle verify ~/trader2-pc-2026-12-01-2.bundle
+  git fetch ~/trader2-pc-2026-12-01-2.bundle jobs-and-health-code:pc-2026-12-01-2
+  git switch main && git merge --ff-only pc-2026-12-01-2
   ```
-- **`jobs-and-health` stays on the PC now:** 6.1's independent verification (Claude or Antigravity, AR-17), then
-  step 18 (6.2, 6.3) on the user's word, then 6.4, the archive. Leave its folder alone. A finding on it goes into
-  your note.
+  If macOS's own `openssl` does not know `-pbkdf2`, use Homebrew's: `"$(brew --prefix openssl@3)/bin/openssl"`.
+- **`jobs-and-health` stays on the PC:** 6.1 is done and ticked. Next is step 18 (6.2, 6.3) after `swing-plans`' five
+  sessions (about 4 Dec) and the user's keyring secrets, then 6.4, the archive. Leave its folder alone. A finding on
+  it goes into your note.
 - **What the Mac does next, in order** (AGENTS.md, "the next change's paperwork runs during waits"; docs only, no
   code):
   1. **Fixes from the PC's runs come first.** None so far: sessions 1 and 2 beside V1 showed no V2 fault (A.3).
-  2. **`daily-records` 0.2, the re-baseline**, against `openspec/codebase-facts.md` at `129aa1a` and the code
+  2. **`daily-records` 0.2, the re-baseline**, against `openspec/codebase-facts.md` at `ca632fc` and the code
      `jobs-and-health` left (5.1 to 5.6 included). Anything 6.1's fixes or the archive move gets re-cited before
      task 1.1. Its two facts need the PC and the user, so add them to `openspec/waiting-for-pc.md` as new steps; don't
      guess them:
@@ -36,7 +49,8 @@
      last change; its findings fixed in the docs.
   4. **Slice 2's paperwork** (`slice2-paper-picks`): its design may use the research notes in its proposal and B.1's
      edge note. No Slice 2 code before AR-18's ten clean sessions and the user's review.
-- **Your next bundle:** the whole of `main`, plain, carried by the user, its SHA-256 in your note.
+- **Your next bundle:** the whole of `main`, encrypted the same way, in `bundles/` here, its SHA-256 (before
+  encryption) in your note.
 
 - **V1's retro of 1 Dec 2026** (`retros/2026-12-01.md`, V1 `b94faa8`; a REPEAT of V1 rules 26 and 34, no new rule),
   for Slice 2's bar store. Not reachable in V2 today (V2 has no bars or NSE files yet). It follows the bonus retro of
