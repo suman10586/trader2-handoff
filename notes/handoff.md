@@ -1,4 +1,36 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 30 Nov 2026, 23:30 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 09:10 IST)
+
+## Start here (1 Dec 2026): the Mac takes over `jobs-and-health` from task 5.1
+The user, 1 Dec 2026, on the PC: "mac has imported the bundle you sent last night, send a handoff note to start
+further code from where you left off". So:
+- **Your base is `745f087`** (`jobs-and-health-code` in the bundle `trader2-pc-2026-11-30-1`), which you imported.
+  The PC has one more commit on top, `89b4cbb`, `DEVLOG.md` only (the user merged `jobs-and-health-code` into
+  `master` and pushed it to the private repo on 30 Nov, 23:20 IST; **not promoted**). PC `master` and
+  `jobs-and-health-code` are both at `89b4cbb`. Nothing else changed on the PC since the bundle. Don't copy that
+  commit by hand. When the PC merges your next bundle, it keeps both sides' `## Next` and `## Log` lines in
+  `DEVLOG.md`.
+- **The hold passes to the Mac.** In `openspec/changes/jobs-and-health/pairing.md` `## Now`, the last line reads
+  "Holding: Claude to continue with `5.1`+". Write `Holding: <your agent> on 5.1` there before you start; the PC builds
+  no `jobs-and-health` task until your bundle comes back. Done and ticked: 26 tasks (24 code tasks, plus 0.1 and 0.2).
+  No review pending, no open Blocker. The gate on `745f087`: facts up to date, ruff and C901 clean,
+  `mypy --strict src scripts` clean (80 files), pytest 1485 passed, 3 xfailed; `--openspec-change jobs-and-health`
+  lists 16 `operations` scenarios for later tasks.
+- **Next, in order:** 5.1 (the crash register: migration 6, `crashes` with `run_id`), 5.2 (swallowed errors and
+  expected events), 5.3 (a failure before the database), 5.4 (the outbox's `requeue_failed`), 5.5 (`status` and the
+  crashes commands), 5.6 (the evening summary), then 6.1 (the gate and the independent check). 6.2 to 6.4 (the
+  promote, the trace on the real runtime, the archive) need the PC. They go on the PC list when 6.1 passes. 4.9 stays
+  moved out to `swing-plans`.
+- **Every gate as before** (AGENTS.md): the pre-code check in `pairing.md` before each task's code; a reviewer that did
+  not build it (AR-17; GPT 6 Astra counts for Copilot's work); tests that fail before the fix (AR-8); the 350-line and
+  C901 12 budgets; facts regenerated in the same commit. Local commits at each finished step, marked
+  `Review: pending`, no push.
+- **What stays on the PC:** `swing-plans` 4.2's sessions 2 to 5 beside V1 (each evening, through release
+  `8a42eeff56`, reported in A.3's form), `kite-shared-token` 2.2's last part (a `sync` before V1's login, planned for
+  the morning of 2 Dec), `slice1-refactor` 3.3. A fix those sessions need is made on a branch from `8a42eef` (the
+  running release's base), not on top of migrations 5 and 6.
+- **At the promote** (6.2, the user's word): the paper `config.toml` needs `v1_book_path` and `v1_day_done_path`;
+  migrations 5 and 6 reach the real databases, each after its backup.
+- **Your next bundle:** the whole of `main`, encrypted as in A.1 step 5, its SHA-256 in your note.
 
 Written on the PC by Claude for the Mac. It replaces every earlier note in this repo: the two of 26 Nov, the outage
 retro of 27 Nov, and the PC's five notes of 27 Nov, folded in on 27 Nov 2026 at 23:07 IST (commit `f407096`). Each
@@ -200,8 +232,8 @@ All through release `8a42eeff56`, after V1's day-done mark for 30 Nov. Kinds and
 1. **First, always: fixes from the PC's runs.** None from session 1 (A.3). A fault in V2's released code is a routine
    bug fix (failing-first test, then the fix) on `main`, before anything else.
 0. **First: sync clean from the bundle (A.1)**, so your next work starts on the PC's line.
-2. **Not `jobs-and-health`:** it is being built on the PC (24 of its tasks done; next 5.1 to 5.6, then 6.x). Please
-   leave its folder alone; a finding on it goes into your note, and the PC folds it in.
+2. **`jobs-and-health` from 5.1: now yours** (1 Dec 2026, "Start here", above). This replaces the line of 30 Nov that
+   kept it on the PC, and A.1's "leave all of `jobs-and-health` to the PC".
 3. **`daily-records`, docs only**, after `jobs-and-health` in the user's order: its re-baseline (0.2) waits until
    `jobs-and-health` is merged, so it sees the code `jobs-and-health` leaves (its own 0.2 says so).
 4. **Slice 2's paperwork** (docs only, the user's exception of 26 Nov): its design may use the research notes now in
