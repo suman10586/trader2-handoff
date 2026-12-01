@@ -1,4 +1,4 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 09:10 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 16:35 IST)
 
 ## Start here (1 Dec 2026): the Mac takes over `jobs-and-health` from task 5.1
 The user, 1 Dec 2026, on the PC: "mac has imported the bundle you sent last night, send a handoff note to start
@@ -248,6 +248,20 @@ All through release `8a42eeff56`, after V1's day-done mark for 30 Nov. Kinds and
 - **`status`, both accounts:** exit 0; no open data issue on either; paper's mirror line: 40 open, 4 resting, 0 open
   mirror data issues. **No new crash line.**
 - **Nothing for you to fix from this session.** Sessions 2 to 5 follow each evening, each reported here in this form.
+
+**Session 2, 1 Dec 2026** (release `8a42eeff56`, after V1's day-done mark of 16:20 IST; V1's only retro of the day
+touched no stock in its book):
+- The book copy: byte-identical, parses; 42 open, 6 pending, 5 closed, 1 cancelled.
+- `mirror-v1 --no-notify`: exit 0. 6 planned, 2 filled, 0 closed, 0 cancelled, 2 lapsed, 0 adopted, 0 unmatched.
+  262 figures: **V2 fault 0**; no bars 0, V1 rule 58, rounding 26, no evidence 5, not comparable 12, agrees 161.
+  Levels on Kite's prices of the day: 40 neither reached.
+  - The 2 lapses match V1: both plans are pending in its 30 Nov book and gone from its 1 Dec book, with no fill or
+    cancellation.
+  - 40 checked = session 1's 32 + 30 Nov's 8 fills. Session 1's 9 "no evidence" are judged today, as expected.
+    Today's 2 fills are first judged on 2 Dec (`_level_check` takes only positions held from an earlier copy).
+- Paper `alerts`: exit 0, 0 triggered, 1 card sent (the mirror card). Live `sync`: exit 0, every count 0,
+  `failed_calls=none`. Both `status`: exit 0, no open data issue; paper's mirror line: 42 open, 6 resting, 0 open
+  mirror data issues. **No new crash line. Nothing for you to fix.**
 
 ### A.4 What the Mac does next
 1. **First, always: fixes from the PC's runs.** None from session 1 (A.3). A fault in V2's released code is a routine
