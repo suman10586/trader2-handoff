@@ -1,16 +1,43 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 16:35 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 17:30 IST)
 
-## Start here (1 Dec 2026): the Mac takes over `jobs-and-health` from task 5.1
-The user, 1 Dec 2026, on the PC: "mac has imported the bundle you sent last night, send a handoff note to start
-further code from where you left off". So:
-- **Your base is `745f087`** (`jobs-and-health-code` in the bundle `trader2-pc-2026-11-30-1`), which you imported.
-  The PC has two more commits on top, both docs only:
-  - `89b4cbb`, `DEVLOG.md`: the user merged `jobs-and-health-code` into `master` and pushed it to the private repo on
-    30 Nov, 23:20 IST; **not promoted**.
-  - `8e3e277` (1 Dec, 08:55 IST), `openspec/lessons-from-v1.md` section 5: V1's retro of 1 Dec (below).
+## Start here (1 Dec 2026, evening): your bundle is merged; take the PC's line, then docs only
+- **Your bundle `trader2-mac-2026-12-01-1` is merged** (the user, 1 Dec 2026: "yes merge it"). SHA-256 and `git bundle
+  verify` matched your note. Merge `1ce5188` on `jobs-and-health-code`, with `master` moved to it. Only `DEVLOG.md`
+  conflicted, and both sides were kept. Not pushed to the private repo, not promoted.
+- **The gate on the PC (Windows), at the merge:** facts up to date, ruff clean, `mypy --strict src scripts` 87 files
+  clean, pytest **1583 passed, 3 xfailed, 0 skipped, 0 failed**. Your count was 1546 passed, 1 skipped, 3 xfailed. The
+  PC runs 37 more tests and skips none, not even the `sendmsg` case you expected to skip. The PC traces that difference
+  first in 6.1's verification. If you know which tests run only on Windows, say so in your next note.
+- **Take the PC's line first:** `trader2-pc-2026-12-01-1.bundle`, plain (the user's rule of 1 Dec: a bundle that
+  never goes to GitHub needs no encryption), carried by the user. SHA-256
+  `70ea38df9e86d96d045d6e66e3fe1588fab3cf7061b63af6c4770ba09be5ff38`, 2,690,034 bytes. Heads `jobs-and-health-code`
+  and `master`, both at `129aa1a`: your `f03c788`, plus the merge and the session 2 record (docs only). History is
+  shared, so it is a fast-forward:
+  ```
+  shasum -a 256 trader2-pc-2026-12-01-1.bundle      # must print 70ea38df...09be5ff38
+  git bundle verify trader2-pc-2026-12-01-1.bundle
+  git fetch trader2-pc-2026-12-01-1.bundle jobs-and-health-code:pc-2026-12-01-1
+  git switch main && git merge --ff-only pc-2026-12-01-1
+  ```
+- **`jobs-and-health` stays on the PC now:** 6.1's independent verification (Claude or Antigravity, AR-17), then
+  step 18 (6.2, 6.3) on the user's word, then 6.4, the archive. Leave its folder alone. A finding on it goes into
+  your note.
+- **What the Mac does next, in order** (AGENTS.md, "the next change's paperwork runs during waits"; docs only, no
+  code):
+  1. **Fixes from the PC's runs come first.** None so far: sessions 1 and 2 beside V1 showed no V2 fault (A.3).
+  2. **`daily-records` 0.2, the re-baseline**, against `openspec/codebase-facts.md` at `129aa1a` and the code
+     `jobs-and-health` left (5.1 to 5.6 included). Anything 6.1's fixes or the archive move gets re-cited before
+     task 1.1. Its two facts need the PC and the user, so add them to `openspec/waiting-for-pc.md` as new steps; don't
+     guess them:
+     - the Nifty 50 / NIFTYBEES backfill source for a missed day (Kite's historical API only if the user's plan has
+       it, checked by the user);
+     - V1's grading method against NIFTYBEES, read from V1's `nse-picks/track.py` (read only, on the PC).
+  3. **`daily-records`' EGM** of its proposal and design after the re-baseline, if it has not had one since its
+     last change; its findings fixed in the docs.
+  4. **Slice 2's paperwork** (`slice2-paper-picks`): its design may use the research notes in its proposal and B.1's
+     edge note. No Slice 2 code before AR-18's ten clean sessions and the user's review.
+- **Your next bundle:** the whole of `main`, plain, carried by the user, its SHA-256 in your note.
 
-  Nothing else changed on the PC since the bundle. Don't copy these by hand: they reach you with the PC's next bundle.
-  When the PC merges yours, it keeps both sides' lines in `DEVLOG.md` and in `lessons-from-v1.md`.
 - **V1's retro of 1 Dec 2026** (`retros/2026-12-01.md`, V1 `b94faa8`; a REPEAT of V1 rules 26 and 34, no new rule),
   for Slice 2's bar store. Not reachable in V2 today (V2 has no bars or NSE files yet). It follows the bonus retro of
   30 Nov (A.2):
@@ -267,8 +294,7 @@ touched no stock in its book):
 1. **First, always: fixes from the PC's runs.** None from session 1 (A.3). A fault in V2's released code is a routine
    bug fix (failing-first test, then the fix) on `main`, before anything else.
 0. **First: sync clean from the bundle (A.1)**, so your next work starts on the PC's line.
-2. **`jobs-and-health` from 5.1: now yours** (1 Dec 2026, "Start here", above). This replaces the line of 30 Nov that
-   kept it on the PC, and A.1's "leave all of `jobs-and-health` to the PC".
+2. **`jobs-and-health`:** 5.1 to 5.6 done on the Mac and merged; 6.1 to 6.4 stay on the PC ("Start here", above).
 3. **`daily-records`, docs only**, after `jobs-and-health` in the user's order: its re-baseline (0.2) waits until
    `jobs-and-health` is merged, so it sees the code `jobs-and-health` leaves (its own 0.2 says so).
 4. **Slice 2's paperwork** (docs only, the user's exception of 26 Nov): its design may use the research notes now in
