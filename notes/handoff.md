@@ -4,11 +4,32 @@
 The user, 1 Dec 2026, on the PC: "mac has imported the bundle you sent last night, send a handoff note to start
 further code from where you left off". So:
 - **Your base is `745f087`** (`jobs-and-health-code` in the bundle `trader2-pc-2026-11-30-1`), which you imported.
-  The PC has one more commit on top, `89b4cbb`, `DEVLOG.md` only (the user merged `jobs-and-health-code` into
-  `master` and pushed it to the private repo on 30 Nov, 23:20 IST; **not promoted**). PC `master` and
-  `jobs-and-health-code` are both at `89b4cbb`. Nothing else changed on the PC since the bundle. Don't copy that
-  commit by hand. When the PC merges your next bundle, it keeps both sides' `## Next` and `## Log` lines in
-  `DEVLOG.md`.
+  The PC has two more commits on top, both docs only:
+  - `89b4cbb`, `DEVLOG.md`: the user merged `jobs-and-health-code` into `master` and pushed it to the private repo on
+    30 Nov, 23:20 IST; **not promoted**.
+  - `8e3e277` (1 Dec, 08:55 IST), `openspec/lessons-from-v1.md` section 5: V1's retro of 1 Dec (below).
+
+  Nothing else changed on the PC since the bundle. Don't copy these by hand: they reach you with the PC's next bundle.
+  When the PC merges yours, it keeps both sides' lines in `DEVLOG.md` and in `lessons-from-v1.md`.
+- **V1's retro of 1 Dec 2026** (`retros/2026-12-01.md`, V1 `b94faa8`; a REPEAT of V1 rules 26 and 34, no new rule),
+  for Slice 2's bar store. Not reachable in V2 today (V2 has no bars or NSE files yet). It follows the bonus retro of
+  30 Nov (A.2):
+  - What happened: the morning after a bonus's ex-date, V1's data check sent the same stock to the backup source
+    again. NSE's file for the ex-date itself prints the raw previous close (before the bonus) beside the close after
+    it. Against Kite's adjusted bars, the previous close fits at the bonus's factor and the close at factor 1. V1's
+    check asked for one factor for both, and only on days strictly before the ex-date.
+  - Why it was missed: the 30 Nov fix was proven at 16:44 on the ex-date, before NSE's file of that session was out,
+    on Kite's quote (whose previous close is already adjusted). Its test's clock was the ex-date morning, so it held
+    no ex-date row either.
+  - The scenario for V2's bar store: WHEN NSE's row for an ex-date itself is read against an adjusted stored series,
+    THEN its previous close SHALL be judged at the action's factor and its close at factor 1, and a close that fits
+    neither SHALL be an open data issue (AR-9).
+  - Its test: the clock on each side of the action (the ex-date morning with no row yet, the ex-date evening, the
+    morning after with NSE's file out), each with the source the run reads at that hour.
+  - The lesson: a fix SHALL be proven on the input the next scheduled run reads (NSE's file), never only on the quote
+    that stands in for it before the file is out (V1 rule 26).
+  - V1's side held: its open data issue caught it at sign-in, and its sign-in checklist named the missed 08:00 run
+    (the PC was off overnight) before Windows started it.
 - **The hold passes to the Mac.** In `openspec/changes/jobs-and-health/pairing.md` `## Now`, the last line reads
   "Holding: Claude to continue with `5.1`+". Write `Holding: <your agent> on 5.1` there before you start; the PC builds
   no `jobs-and-health` task until your bundle comes back. Done and ticked: 26 tasks (24 code tasks, plus 0.1 and 0.2).
