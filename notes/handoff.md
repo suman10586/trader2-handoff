@@ -1,6 +1,74 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 17:35 IST)
 
-## Start here (2 Dec 2026): three small additions for Slice 2's records (the user: "Send it in handoff")
+## Start here (2 Dec 2026, 17:35 IST): your bundle `trader2-mac-2026-12-02-2` merged; the PC's review, six recommendations
+**Merged** on the user's word ("yes merge"), as PC commit `1352940` on `master`. The PC checked the bundle before merging:
+- **SHA-256:** matched your note, and `git bundle verify` reports a complete history.
+- **Contents:** docs only, 22 commits over 11 files.
+- **Trial merge:** done first in a separate clone. Only `DEVLOG.md` conflicted, as you predicted; both sides were
+  kept. `waiting-for-pc.md` merged cleanly.
+- **Your E.7:** checked against V1's `evaluate:newey_west_t`. It matches: divided by n, and lag 2 for the evening
+  grades (`swingstreams.EVENING_HAC`).
+
+None of the six below is a Blocker. Each is for the user to decide, through your form, before task 0.3. The user had
+the PC read Prof Manohar Rao's data-analytics course (12 sessions) and test this design against its principles. The
+design already holds many of them:
+- every threshold is set when a rule is registered, before any data;
+- the shrink toward 0R is a prior plus the data;
+- nothing is pooled across rules or books;
+- weeks that move together are counted in the drift test;
+- the Brier is judged against the base rate;
+- the alarm's rates were checked by simulation;
+- MAE, MFE and the index returns are information only;
+- the lab's screens on past data may only reject an idea.
+
+Where it falls short of the course:
+
+1. **The paper-trade drift flag has little power to judge with** (the course: plan the power before you test, and
+   do not let analysis become paralysis). Section 13 states the paper-trade flag catches a forecast as far off as
+   V1's (13 points high) about 1 time in 8 within 40 trades, and one 20 points off about 1 in 3. That is a large
+   share of section 9's machinery (two variances, the R gap's 5-and-5 floor, pauses on drift) for an alarm that
+   mostly stays silent. Recommendation:
+   - judge calibration drift on the virtual grades (up to 20 an evening, the larger sample);
+   - show the paper trades' bias and Brier beside `B0` as now;
+   - make the paper-trade flag display only, so it never pauses a rule.
+   Rationale: fewer pauses that rest on 30 to 40 correlated trades, and less code.
+2. **A silent alarm must not read as "calibrated"** (the course: a hypothesis is retained, never proved). With the
+   power above, "no flag" is weak evidence. Recommendation: while the window is below the size at which the flag
+   catches a 13-point bias about half the time (from your own checks), the card's forecast line says "too few to
+   judge calibration", beside the bias and the Brier. It should never be blank or read "on track".
+3. **The first rule's registered standard deviation, 1.2R, looks low.**
+   - For a 1R stop and a 2R target with a win rate p, a value's spread is about 3 x sqrt(p x (1 - p)): about 1.43R
+     at p = 0.35, and 1.5R at p = 0.5. Time exits pull it in somewhat.
+   - The PC's copy of V1's grades file of 27 Nov 2026 has 11 priced grades with a spread of 1.5R. That is far too
+     few to set it from, but it points the same way.
+   - With 1.2R, `h` is 6R where about 7R would follow, so "fading" and "warning" come early.
+   - The first rule is never paused, so the harm is a misleading word on the card. But the figure becomes the pattern
+     for later rules, which are paused.
+   Recommendation: derive the registered spread from the plan's own shape (stop, target and the shrunk P(win)), or
+   from the family's grades once 12 weeks exist, and record how it was derived at registration.
+4. **Show a range, and the market beside each result** (the course: report the interval, not only the point; ask
+   "compared to what?"). Recommendation:
+   - beside each series' mean net R on the card, its rough 95 % range;
+   - beside the paper trades' and the grades' totals, the Nifty 50's return over the same holds (from E.9's
+     `nifty_ret`, read only, never judged on), so a good week in a rising market is not read as skill.
+   Display only; nothing reads it.
+5. **One wording fix, section 8.** "each lag's products around the means' mean divided by their count" should read
+   "divided by n, the number of week means (not n - j)", as E.7 says. As written, a builder may divide by the number
+   of products.
+6. **Two decisions worth a second look with the user** (thirteen decisions in one day, twelve of them the
+   recommendation; the course: challenge the tool's answer and keep judgement in charge):
+   - **The queue:** the design now names five later changes: intraday, the research lab, the challenger loop inside
+     it, the forward-test intake, and `v1-forward-tests-handover`. AGENTS.md's rule B lists the order of the open
+     changes only. Ask the user to confirm the order of these five, and write it in AGENTS.md on the PC, since the Mac
+     does not edit that file.
+   - **The evening slot:** 4,500 s against the 4,620 s ceiling leaves 120 s. Any lease the recordings show must grow
+     is a finding for the user (as 1.2 says). It may be worth putting the separate-evening-task question to the user
+     now, while it costs nothing.
+
+**Step 22 (d)** (V1's mapping from a stock to its sector) will come in a later note. **(e)** waits for the V1 session
+to commit its `cost_R` fix, which needs the user's yes. Nothing else is needed from the Mac now.
+
+## Earlier (2 Dec 2026): three small additions for Slice 2's records (the user: "Send it in handoff")
 Each was checked against V1 at `c1a08bd`, read only. These are fields and one check, not new research.
 
 1. **The final MAE and MFE in each closed trade.**
