@@ -1,6 +1,78 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
 
-## Start here (2 Dec 2026): the user's input to Slice 2's design from V1's paper ledger
+## Start here (2 Dec 2026): a calibration spec from the user, with the PC's 8 review notes
+The user pasted a draft spec ("Batch Calibration, Probability Haircuts & CUSUM Drift Triage", written for V1's
+`/nse-ledger`) as more input to the forecast-accuracy part of the section below. The user, on sending it: "Ok send the
+8 notes in handoff i am not able to paste the formulas". Its equations did not survive the paste, so this is the
+spec's content without them. **The Mac writes the formulas out** in Slice 2's design.
+
+### The draft, as pasted (thresholds kept, formulas lost)
+1. **Scope:** calibration, Brier, haircut and CUSUM run only on gate-approved trades (`gate_decision == PASS`, not
+   overridden). Overridden trades go to a counterfactual shadow book. Metrics are computed separately per `horizon`
+   (INTRADAY or SWING), `regime` (for example LOW_VOL, NORMAL_VOL, HIGH_VOL_CHOP) and `setup_family`. Maturity:
+   N < 15 provisional (log only); 15 to 29 early (haircut and warnings); N >= 30 full (haircuts and CUSUM actions).
+2. **Fields per closed trade:** trade id, closed at, session date, horizon, setup family, regime, gate decision,
+   override flag, `p_win_forecast`, `exp_r_forecast` (net of charges and slippage), `realized_r_net`, `win_outcome`
+   (1 when `realized_r_net` > 0), `charge_r`.
+3. **Calibration:** over the last W = 30 approved trades (or all, at 15 to 29): mean forecast against realised win
+   rate. Bias = mean forecast - win rate (V1's 37: about 0.45 - 0.324 = +0.126). Brier score against a base-rate
+   reference; flag `POOR_DISCRIMINATION_OR_CALIBRATION` when it is worse, at N >= 20.
+   - **Haircut:** when bias > 0.05 and N >= 15, h = min(0.25, 1.5 x (bias - 0.05)). The adjusted P(win) = raw x
+     (1 - h). Example: bias 0.126 gives h = 0.114, so 0.45 becomes 0.399.
+   - **Cost guard:** on intraday, block entry when the mean `charge_r` is over 0.25 x the mean gross winning R.
+4. **Two-sided tabular CUSUM** on the residual e = realised net R - forecast net R:
+   - sigma_e floored at 0.50R; allowance k = 0.5 sigma_e;
+   - alarm H = 4.0 sigma_e; warning at 2.5 sigma_e;
+   - the downward side detects decay, and the upward side detects improvement.
+5. **Triage states:**
+
+   | When | State | What it does |
+   |---|---|---|
+   | override | `GATE_OVERRIDE` | kept out of edge stats; logged to the shadow book |
+   | C- >= H and N >= 15 | `EDGE_DECAY_CONFIRMED` | probation: size 0.25x or paper only, then re-qualify |
+   | C- >= warning, or bias > 0.08 at N >= 20 | `CALIBRATION_DRIFT` | apply the haircut; flag for review |
+   | a loss, C- under the warning, rule followed | `VARIANCE_SINGLE` | stays active |
+   | C+ >= H | `REGIME_UPSIDE_SHIFT` | re-estimate the baseline on a fresh window |
+
+   - **To leave probation:** 20 more paper or shadow trades, with C- = 0 and bias <= 0.05.
+
+### The PC's 8 review notes (the user agreed to send them)
+**Keep:**
+- refused trades out of edge stats;
+- forecast and net R stored per trade;
+- horizons kept apart;
+- `GATE_OVERRIDE` never counted as variance.
+
+The worked figures check: bias +0.126, h = 0.114, 0.45 to 0.399.
+
+1. **It would measure nothing for months.** Everything runs on gate-approved trades only, and V1 has had 0 of those
+   in 37. Keep two questions apart:
+   - *Edge* (is the rule profitable?): approved trades only, as the draft says.
+   - *Forecast accuracy* (is P(win) right?): every trade, approved or overridden, because the same model made the
+     forecast either way. This is also point 1's second gap below (practice needs a reference to be judged against).
+2. **Too many cells for the data.** Horizon x regime x setup family, with floors of 15 and 30 per cell, means years
+   before a cell counts. Split by horizon only. Record regime and setup family as fields, but do not gate on them
+   until the record is large enough.
+3. **The automatic haircut fires on noise.**
+   - At N = 15, the standard error of a win rate is about +/-12 points, larger than the 5-point trigger.
+   - V1's 37-trade gap of 12.6 points is itself only borderline (z = -1.57, one-sided p about 0.06).
+   - Keep it as a flag plus pause to shadow, as the section below asks, not an automatic re-fit of the probabilities.
+4. **`REGIME_UPSIDE_SHIFT` loosens after a lucky run.** Re-estimating the baseline upward after a good streak chases
+   luck, and the design's section 9 only ever tightens. Make it report-only.
+5. **It duplicates what the design has.**
+   - Reuse `trader2.core.edge:cusum_down` (AR-2, one implementation per job), not a second, two-sided CUSUM.
+   - Map probation onto section 9's pause to shadow, not a new state machine.
+   - The "size cut to 0.25x" means nothing while V2 places paper trades only.
+6. **The formulas are missing** (lost in the paste): the win rate and forecast mean, the Brier score and its
+   reference, the haircut, and both CUSUM recursions. The Mac writes them out, with a worked example each, as the
+   EGM asked for the CUSUM.
+7. **It repeats "-8.5R, a sustained negative run".** The ledger contradicts that: the residual went to -4.7R by
+   trade 7, back to -0.2R at trade 11, then down to -9.1R by trade 29 (section below).
+8. **Wrong target.** `/nse-ledger` is V1's skill and V1 is frozen. This belongs in `slice2-paper-picks`' design (the
+   Mac's), docs only, no code until the changes ahead are archived, and in proportion: fold in only what the
+   design does not have.
+
+## Earlier (2 Dec 2026): the user's input to Slice 2's design from V1's paper ledger
 The user sent this to the Mac as input to `slice2-paper-picks`' design, docs only, for the Mac to place and the user
 to review. It comes from V1's paper ledger (`trader/ledger.json`, 37 closed trades, 2 Nov to 2 Dec 2026), read only
 at V1 `c1a08bd`. Figures are in R and counts only: the repo is public, so no rupee amounts or symbols.
