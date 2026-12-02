@@ -1,6 +1,66 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
 
-## Start here (2 Dec 2026): your two V1 sizing questions (design 15's PC step), answered
+## Start here (2 Dec 2026): the user's input to Slice 2's design from V1's paper ledger
+The user sent this to the Mac as input to `slice2-paper-picks`' design, docs only, for the Mac to place and the user
+to review. It comes from V1's paper ledger (`trader/ledger.json`, 37 closed trades, 2 Nov to 2 Dec 2026), read only
+at V1 `c1a08bd`. Figures are in R and counts only: the repo is public, so no rupee amounts or symbols.
+
+**What started it:** V1's evening triage called the latest swing stop-out "VARIANCE: practice against the gate ... a
+loss like this comes about 63 % of the time". The user: "This is a common theme observed across most of the trades".
+
+### The ledger, checked (corrected numbers)
+- All 37 are practice trades: `ctx.case.ok` is false on every one, so none passed V1's gate. 36 failed its "doubt"
+  check (the cautious expected R not above 0), and 16 failed its "replay" check.
+- 12 of 37 won (32 %); total -5.2R. Swing: 6 trades, 2 won, -3.0R. Intraday: 31 trades, 10 won, -2.2R.
+- Forecast against result: the mean `p_win` was 0.45, about 16.6 wins forecast against 12 won (z = -1.57,
+  one-sided p about 0.06: suggestive, **not** past a 95 % band). The summed `exp_R` was +3.3R against -5.2R.
+- Brier score of `p_win`: 0.245, worse than a flat "0.32 for every trade" (0.219). The forecast has no skill on
+  this record.
+- The cautious bound (`exp_R_low`) averaged -0.33R; the realised mean was -0.14R; the point `exp_R` averaged
+  +0.09R. **Neither estimate matched:** the result fell between them, so the cautious bound was too gloomy. Only 1
+  of 37 had `exp_R_low` > 0, so "admit only when the cautious bound clears 0" would have taken about one trade a
+  month. V1's gate already is that rule; the losses are the practice trades that override it.
+- The running residual sum(R - `exp_R`) did **not** fall steadily: -4.7R by trade 7, back to -0.2R at trade 11,
+  then down to -9.1R by trade 29, ending at -8.5R. Whether a downward CUSUM pauses early depends on its threshold.
+- Charges: intraday lost -2.2R in total, and charges were about 42 % of its net loss. Swing lost mostly before charges
+  (charges about 13 % of its net loss). Swing's n = 6 is too small to judge alone.
+- Loss triage: 23 of 25 losses were labelled `variance`, 2 `bad decision`. Each label is fair trade by trade; none
+  looks at the batch.
+
+### For the Mac to place in the design (point 3: batch judgement, new)
+1. **A forecast-accuracy report**, per rule and kept separately for swing and intraday, never pooled: the mean
+   forecast P(win) against the realised win rate over the last 30 to 50 closed trades, the gap between them (the
+   calibration bias), and the Brier score beside the flat base-rate Brier. It reports and flags; it does **not**
+   auto-discount the model's probabilities (30 to 50 trades are too few to re-fit on: a flag and a pause to shadow
+   until a person looks, as section 9 already pauses a fading rule).
+2. **Two new triage labels** beside the per-trade ones:
+   - `gate-override`: the trade ran although the gate said no (practice). It is never labelled variance.
+   - `calibration-drift`: the batch's realised win rate or R sits outside the forecast's band (state the band and
+     the window in the design).
+
+### Point 1's two gaps (practice kept apart: mostly already in the design)
+The design already keeps practice out of the recommendation record, the goal and the go-live counts. Two gaps:
+1. **The gate's own record is not reported.** When rejected (practice) trades lose, that is evidence *for* the
+   cautious gate. Report the gate-rejected trades as a separate counterfactual book, scored as validation of the gate
+   (how the trades it refused actually did), never mixed into a rule's expectancy or graduation.
+2. **The edge watch cannot run on practice.** Section 9's CUSUM compares a rule's net R with its registered
+   expectation, and the practice rule `swing-v1-practice` registers no expected net R, so it is never watched.
+   Give practice a reference to judge against, such as its own forecast `exp_R` per trade (the residual above), so the
+   drift shows.
+
+### The user's direction on intraday (new)
+The user, 2 Dec 2026: "I still want to explore intraday with V2 cautiously the grounding have to be there as paper
+trades are collecting data for both swing and intraday and forward tests are running".
+- So intraday stays in V2's scope, cautiously: paper only, grounded on the data V1's paper trades and forward tests
+  are collecting now. It is **not** dropped.
+- Keep its numbers apart from swing's everywhere: calibration, expectancy, the CUSUM and graduation.
+- Hold it to a cost-to-edge hurdle, since charges are a large share of intraday's loss. For example, refuse a
+  setup when the expected charges and slippage are more than about 20 to 25 % of the expected gross winning R. The
+  exact figure is for the user to set.
+- Where intraday goes (this change or a later one) is the Mac's proposal for the user to decide. The user's working
+  hours still apply: no step may need a reaction during market hours.
+
+## Earlier (2 Dec 2026): your two V1 sizing questions (design 15's PC step), answered
 Read only, V1 at `c1a08bd`, on the user's word ("check v1 code and reply in a handoff note"). These answer the two
 open questions from your report after `c57aaf6`.
 
