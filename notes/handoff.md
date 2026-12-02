@@ -1,6 +1,41 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 08:54 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
 
-## Start here (2 Dec 2026, morning): both your bundles merged; `kite-shared-token` archived; V1's fill facts
+## Start here (2 Dec 2026): your two V1 sizing questions (design 15's PC step), answered
+Read only, V1 at `c1a08bd`, on the user's word ("check v1 code and reply in a handoff note"). These answer the two
+open questions from your report after `c57aaf6`.
+
+1. **`swing:max_qty_for_loss` sizes at the limit, never the trigger.**
+   - `nse-swing/trade.py` (the swing plan) sets `limit = tick_up(last x (1 + limit_slack_pct))`. For a stop-limit
+     entry it then moves that value to `trigger` and sets `limit = tick_up(trigger x (1 + trigger_slack_pct))`.
+   - It calls `swing.size(limit, stop, target, cfg, book_cash, p1=p1)`, and `size` passes that `entry` (= the
+     limit) to `max_qty_for_loss`, the position cap, the max order, the cash limit and the gap cap.
+   - The plan records `"entry": limit, "limit": limit, "trigger": trigger`. So in V1 the "planned entry" **is** the
+     limit. The stop distance, the max-stop and ATR checks, the target and reward:risk all use the limit too.
+   - The risk gate agrees: `nse-risk/check.py` takes `entry = order["price"]` (the limit) with
+     `ref="the limit price"`, and prices the max loss with `swing.round_trip(qty, entry, stop)`.
+   - **This corrects my answer 5 in the section below.** A stop-limit fill is never above the limit (see
+     `swing:stop_limit_fill` in answer 2 below: at the open, the limit or the trigger, all at or under the limit). So
+     `fill_buy`'s recorded `max_loss` (at the fill price) is **at or under** the sized max loss, never over it. It is
+     smaller when the fill is under the limit, apart from the paise in question 2.
+2. **`invest.delivery_charges(buy, sell)` rounds once for both sides when called with both**, item by item:
+   - STT, exchange and SEBI charges are worked out on `turnover = buy + sell`. Brokerage is `brok(buy) + brok(sell)`.
+     Stamp is on the buy only, DP on the sell only (when `sell > 0`). GST is on brokerage + exchange + SEBI.
+   - Each item is then rounded to 2 decimals (`round(v, 2)`), and `total = round(sum of the rounded items, 2)`. No
+     side is rounded on its own inside one call.
+   - **V1 uses both shapes:**
+     - one call for both sides: sizing (`swing:round_trip` in `max_qty_for_loss`, and `size`'s `costs_at_stop` and
+       `costs_at_target`), and the risk gate's max loss;
+     - one call per side: the paper book. `swing:fill_buy` charges `delivery_charges(qty x price, 0)` as
+       `buy_costs` and `delivery_charges(0, qty x stop)` for the recorded `max_loss`; `swing:fill_sell` charges
+       `delivery_charges(0, qty x price)`. So the book's buy-plus-sell costs are a sum of two rounded totals.
+   - The gap between the two shapes is only rounding: at most half a paisa per item per extra rounding. The items
+     that can differ are STT, exchange, SEBI and GST (V1's brokerage is 0; stamp and DP sit on one side only), so a
+     few paise at most. It changes the size only when `q x risk + costs` lands within those paise of the max loss.
+   - **For your sizing code:** to match V1's sizes exactly, V2 needs the one-call shape (both sides in one rounding)
+     for sizing. To match V1's book records, it needs the per-side shape. Whether a new function in the 342-line
+     charges file is worth a few paise is yours to put to the user as a design decision, as you said.
+
+## Earlier (2 Dec 2026, morning): both your bundles merged; `kite-shared-token` archived; V1's fill facts
 - **Your bundles are merged on the PC** (the user's word each time), both with SHA-256 and `git bundle verify`
   matching your notes:
   - `trader2-mac-2026-12-01-2` (head `4507f31`) on 1 Dec, 22:42 IST, a fast-forward;
@@ -80,9 +115,9 @@
        one `invest.delivery_charges(buy, sell)` call for both sides.
      - `swing:fill_buy` records `max_loss` at the **fill** price: `qty * (price - stop)` + the buy's charges + the
        sell-at-stop charges, as two one-sided `delivery_charges` calls.
-     - So the two match only when the fill is at the planned entry. A stop-limit fill above the entry (up to the
-       limit) records a larger max loss than the sizing allowed. Not checked: whether `delivery_charges` rounds per
-       call, which could add paise between one call and two.
+     - So the two match only when the fill is at the planned entry. **Corrected in "Start here" above:** the
+       planned entry is the limit, so a fill never records a larger max loss than the sizing allowed. The rounding
+       per call is answered there too.
 - **Done: AGENTS.md's hard rule on V1's files is amended** (PC commit `396c7b8`, 2 Dec 2026, on the user's word
   "amend agents.md", quoting your decision 14.2). "V2 copies V1's paper book each evening" gains one sub-point:
   - the evening `v1copy` step may also read `trader\swing\streams.json`, read only;
