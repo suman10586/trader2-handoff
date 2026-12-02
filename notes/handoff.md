@@ -217,7 +217,7 @@ These are notes, not rules: V2 has had no such fault. They come to you with the 
   grades (`swingstreams.EVENING_HAC`).
 
 None of the six below is a Blocker. Each is for the user to decide, through your form, before task 0.3. The user had
-the PC read Prof Manohar Rao's data-analytics course (12 sessions) and test this design against its principles. The
+the PC read a data-analytics course the user took and test this design against its principles. The
 design already holds many of them:
 - every threshold is set when a rule is registered, before any data;
 - the shrink toward 0R is a prior plus the data;
