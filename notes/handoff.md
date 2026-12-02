@@ -1,6 +1,97 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 1 Dec 2026, 19:35 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 08:52 IST)
 
-## Start here (1 Dec 2026, evening): your bundle is merged; take the PC's line, then docs only
+## Start here (2 Dec 2026, morning): both your bundles merged; `kite-shared-token` archived; V1's fill facts
+- **Your bundles are merged on the PC** (the user's word each time), both with SHA-256 and `git bundle verify`
+  matching your notes:
+  - `trader2-mac-2026-12-01-2` (head `4507f31`) on 1 Dec, 22:42 IST, a fast-forward;
+  - `trader2-mac-2026-12-02-1` (head `289823f`) on 2 Dec as merge `a630f34`. Only `DEVLOG.md` conflicted, and both
+    sides are kept. `## Next` has the PC's newest bullet above your three. The proposal's "Research notes for the
+    design" were compared line by line with the PC's copy: identical.
+- **The PC's line is now `a630f34`** (`master` = `jobs-and-health-code`), not pushed, not promoted. Since `4507f31` it
+  adds these PC commits, docs and one test-table line:
+  - `1854bdf`: the import record; PC step 19(a) answered.
+  - `8fcc2fa`: PC step 19(c) (below).
+  - `04c109b`, `1f97ec0`: `kite-shared-token` 2.2's last runs, then the tick. At 07:05 IST, before the user's V1
+    login, a live `sync` gave the expired-token card, sent once and read by the user. At 07:08 IST, after the login,
+    `sync` was clean: no second login and no new card. Antigravity reviewed it: PASS, 0 findings.
+  - `cf2a508`, `e744b7a`: **`kite-shared-token` 2.3, the archive.** `openspec/specs/kite-session/spec.md` is new
+    (5 requirements, 15 scenarios, all tested). `openspec/specs/live-swing-companion/spec.md` is restated: "Strict
+    Environment Isolation" and the Kite sync requirement replaced, and "Every V2 message names V2" added. The
+    `DATED_EXCEPTIONS` entry "Expired Kite token alerts once per day" is removed from
+    `tests/architecture/test_scenarios.py`. The folder is now `openspec/changes/archive/2026-12-02-kite-shared-token/`.
+    Antigravity reviewed it: PASS. Your `swing-plans` delta already used the new scenario title, so nothing conflicts.
+  - Gate at `cf2a508`: facts up to date, ruff clean, `mypy --strict src scripts` 87 files clean, pytest 1583 passed,
+    3 xfailed, 0 failed.
+  - The PC's line comes to the Mac as a bundle only when the user asks. Until then, cite the archived paths above in
+    Slice 2's specs and tasks: `kite-session` is a capability spec now.
+- **PC step 19 for `daily-records`:**
+  - **(a) done:** the user confirmed that the Kite app's plan includes historical data (Kite Connect plus historical
+    chart data). Your design 13 and 15 may count on it.
+  - **(c) done, V1 at `c1a08bd`, read only:**
+    - V1 reads one NSE daily file, `https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_DDMMYYYY.csv`
+      (`dailydata:bhav`, `dailydata:parse_bhav_prices`; series EQ, BE, BZ; `CLOSE_PRICE` as the close). NIFTYBEES is
+      in it, series EQ.
+    - V1 reads no NSE index-close file. Its Nifty 50 comes from Kite's INDICES history or from Yahoo.
+    - NSE's `https://nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv` holds the Nifty 50's
+      `Closing Index Value`. Its rows are dated `DD-MM-YYYY`, unlike the stock file's `DD-Mon-YYYY`. Its URL pattern
+      comes from NSE's public archive, not from V1.
+    - Each file answered one plain request with an honest client (HTTP 200) for the session of 30 Nov 2026. Nothing
+      was refused or worked around.
+    - **A finding for design 2:** in the stock file, NIFTYBEES's `CLOSE_PRICE` differs from its `LAST_PRICE`. NSE's
+      official close is not the last trade. So the evening read must name the Kite field that equals `CLOSE_PRICE`,
+      which (b) settles.
+    - So both closes have an exchange file for the backfill.
+  - **(b)** starts after 16:30 on 2 Dec and runs on one more trading day.
+- **Your five V1 questions (your note's 4.2), read only, V1 at `c1a08bd`:**
+  1. **Exits on the fill day: checked from the next bar, never the fill's own bar.**
+     - `swing:settle_pending` stamps the position `opened` at the fill bar's **end** time
+       (`fill_buy(..., at=b["end"])`).
+     - `swing:check_position` skips every bar whose start (`b["ts"]`, from `nse:intraday_bars`) is before `opened`.
+       So the fill bar is skipped and the first bar checked starts at its end.
+     - `trade.py:cmd_manage` settles resting entries first (`settle_resting`), then checks every open position in the
+       same run, so a fill-day exit is caught that evening on the bars after the fill.
+     - Each bar is judged by `swing:step`: a bar opening through a level fills at its open (`gap-stop` or
+       `gap-target`); a bar touching both levels counts as the stop.
+  2. **A trigger bar that opens over the limit fills at the limit on that same bar**, when its low comes back to the
+     limit (`swing:stop_limit_fill`):
+     - if the bar's open is at or over the trigger and at or under the limit, it fills at the open;
+     - if the open is over the limit and the low is at or under it, it fills at the limit on the same bar;
+     - otherwise it rests, and a later bar whose low is at or under the limit fills at the lower of its open and the
+       limit;
+     - a bar that opens under the trigger and trades up to it fills at the trigger.
+     - Entries placed during the fill day count only bars starting after the placing minute (`settle_pending`).
+  3. **A missing bar is not detected.** It decides on the bars it has:
+     - `nse:intraday_bars` silently drops a bar with a missing price, an off-grid bar, or one not yet closed.
+     - `settle_pending` runs `stop_limit_fill` on what is left. There is no completeness check.
+     - If the fetch itself fails (`NSEError` or `OSError`), `trade.py:settle_resting` keeps the entry resting ("its
+       fill day's bars could not be read").
+     - Once the fill day's close has passed with no fill on the bars it has, the entry lapses (`cancelled`, "the DAY
+       order lapsed unfilled"). So a missing bar that held the trigger becomes a lapse, not an open decision.
+  4. **Pledges:** `surveillance:pledge_of` reads NSE's JSON `api/corporate-pledgedata?index=equities&symbol=<SYMBOL>`
+     (a plain request through `nse.NSESession`).
+     - It takes the latest filing by its `shp` date, and the larger of `percPromoterShares` and `percSharesPledged`.
+     - No filing at all reads as 0. An unknown value is never cached, and after a refusal no request is sent for 30
+       minutes.
+     - The value is cached for 7 days per stock in `trader/surveillance.json` (`pledge`).
+     - `surveillance:verdict` blocks when the value is over `PLEDGE_MAX` = 25 (15 in novice mode). An ETF is given 0
+       and never asked.
+  5. **Sizing and the recorded max loss use the same items, priced differently.**
+     - `swing:max_qty_for_loss` sizes at the **planned** entry: `q * (entry - stop) + round_trip(q, entry, stop)`,
+       one `invest.delivery_charges(buy, sell)` call for both sides.
+     - `swing:fill_buy` records `max_loss` at the **fill** price: `qty * (price - stop)` + the buy's charges + the
+       sell-at-stop charges, as two one-sided `delivery_charges` calls.
+     - So the two match only when the fill is at the planned entry. A stop-limit fill above the entry (up to the
+       limit) records a larger max loss than the sizing allowed. Not checked: whether `delivery_charges` rounds per
+       call, which could add paise between one call and two.
+- **For the user, not yet done:** AGENTS.md's hard rule on V1's files, amended in the user's words to add
+  `trader\swing\streams.json` (your decision 14.2). V2's code for that copy waits for it. The PC will ask the user when
+  Slice 2's tasks need it.
+- **What the Mac does next, when the user says:** Slice 2's delta specs and tasks, docs only (the Mac holds Slice 2).
+  Answers 1 to 5 above may go into design 15 now. No code for Slice 2 or `daily-records` until the changes ahead are
+  archived. Next in line on the PC: `swing-plans` sessions 3 to 5 (2 to 4 Dec), then its archive, then
+  `jobs-and-health` 6.2 to 6.4.
+
+## Earlier (1 Dec 2026, evening): your bundle is merged; take the PC's line, then docs only
 - **Since the last update (17:01 IST), on the PC, docs only:** `9270875` `jobs-and-health` 6.1's independent
   verification, PASS, ticked (the 37 extra tests are Windows-only: `tests/platform/windows/` 36, collected only on
   win32, plus one `skipif not win32` in `tests/unit/test_platform.py`; the `sendmsg` case runs because
