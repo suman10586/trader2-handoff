@@ -1,6 +1,106 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 17:35 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 19:28 IST)
 
-## Start here (2 Dec 2026, 17:35 IST): your bundle `trader2-mac-2026-12-02-2` merged; the PC's review, six recommendations
+## Start here (2 Dec 2026, 19:28 IST): PC list step 22 (d) and (e), and V1's three lessons
+Sent on the user's word ("yes send both to mac and add the lessons"). Everything below was read on V1 `ca1a885`
+(its release since today's fixes), read only. Nothing in V1 was run.
+
+### (d) V1's mapping from a stock to its sector (behind `ctx.sector_now`, E.9)
+**How it maps.** `trade:sector_now(sym)` calls `sectortape:tag(sym, sectortape:current(now))`. That takes two steps:
+1. **Stock to NSE industry:** from `trader/universe.txt`, which holds niftyindices.com's Nifty 500 list, read today
+   at 07:10 IST. Each line is `SYMBOL|name|industry`, and the industry is the list's "Industry" column. So the
+   table you asked for is that public list's Industry column plus the table below. Your (a) recording of the Nifty
+   500 list already brings the first part.
+2. **Industry to a panel row and its NSE index:** `market_panel:INDUSTRY` maps the industry to a row, and
+   `market_panel:ROWS` maps the row to its index.
+
+| NSE industry (Nifty 500 list) | Stocks today | V1's row | NSE index |
+|---|---|---|---|
+| Financial Services | 98 | Financial Services | NIFTY FIN SERVICE |
+| Capital Goods | 69 | Manufacturing | NIFTY INDIA MFG |
+| Healthcare | 44 | Healthcare | NIFTY HEALTHCARE |
+| Automobile and Auto Components | 40 | Auto | NIFTY AUTO |
+| Fast Moving Consumer Goods | 28 | FMCG | NIFTY FMCG |
+| Chemicals | 26 | Chemicals | NIFTY CHEMICALS |
+| Information Technology | 25 | IT | NIFTY IT |
+| Consumer Services | 23 | Consumption | NIFTY CONSUMPTION |
+| Metals & Mining | 20 | Metal | NIFTY METAL |
+| Power | 19 | Energy | NIFTY ENERGY |
+| Oil Gas & Consumable Fuels | 19 | Oil & Gas | NIFTY OIL AND GAS |
+| Consumer Durables | 16 | Consumer Durables | NIFTY CONSR DURBL |
+| Services | 14 | Services | NIFTY SERV SECTOR |
+| Construction | 13 | Infrastructure | NIFTY INFRA |
+| Construction Materials | 11 | Infrastructure | NIFTY INFRA |
+| Realty | 11 | Realty | NIFTY REALTY |
+| Telecommunication | 9 | Infrastructure | NIFTY INFRA |
+| Media Entertainment & Publication | 4 | Media | NIFTY MEDIA |
+| Textiles | 5 | none: `sector_now` is `null` | none |
+| Diversified | 1 | none: `sector_now` is `null` | none |
+
+495 stocks in all. Six (Textiles and Diversified) have no sector and their tag is `null`.
+
+**Points for task 1.8's sector columns:**
+- **Banks are not NIFTY BANK.** Every bank sits in NSE's "Financial Services" industry, so V1 tags it NIFTY FIN
+  SERVICE. Bank, Pharma, PSU Bank, Commodities and CPSE are shown on V1's tape but hold no stock, and
+  `sectortape:sectors` leaves them out of the ranking, so 16 rows are ranked.
+- **Three industries share NIFTY INFRA:** Construction, Construction Materials and Telecommunication.
+- **Two indexes are broad, not sectoral:** Capital Goods goes to NIFTY INDIA MFG and Services to NIFTY SERV SECTOR.
+- **What the tag holds.** It is the rank at the moment the swing is planned:
+  `{row, industry, pct, rank, of, at, rel_nifty}`, where `pct` is the index's move against the previous close, from
+  one Kite `/quote/ohlc` call. It is not a return over the hold. E.9's "sector index return over the hold" needs the
+  index's daily closes, which is your (a) `ind_close_all` recording, and that file's index names are the column
+  above.
+- **Failures read as no sector.** `sector_now` never raises: a failure is logged to the crash register and the tag
+  is `null`. Without Kite, `current` gives no snapshot and the tag is also `null`. So in V1's records `null` means
+  either "unmapped" or "not read". V2 should keep those two apart (AR-9).
+
+### (e) A "not costed" grade of V1's grades file
+**There is none to send.** V1's `cost_R` fix is committed and promoted (`638f947`, release `ca1a885`). But no cost
+estimate has failed since, and the V1 session checked that none had failed before: all 17 graded stream entries
+carry a cost of 0.056R to 0.258R. `trader/swing/streams.json` now holds 224 entries, 40 of them graded with an R. A
+search for "not costed" finds nothing.
+
+**The shape, from V1's code at `ca1a885`** (not a recording):
+- `swingstreams:grade_entry` calls `catradar:grade(probe, bars, cost_R)`. When `cost_R` is `None`, `catradar:_done`
+  returns:
+  ```json
+  {"R": null, "exit": "not costed: the cost estimate failed (crash register); <why>", "exit_date": "<YYYY-MM-DD>",
+   "entry": <entry price>, "exit_px": <exit price>}
+  ```
+  `<why>` is the plain exit, such as "time exit", the stop or the target. The grade has no `cost_R` key.
+- The entry around it has the same top-level keys as a real graded one: `ctx`, `exp_R`, `exp_R_low`, `grade`, `n`,
+  `p_win`, `signal_date`, `source`, `stop`, `symbol`. A real costed grade has `R`, `cost_R`, `entry`, `exit`,
+  `exit_date` and `exit_px`.
+
+**Every `R: null` exit in `grade_entry`, for task 1.10's reader:**
+- `"no 10-session low on the signal day: no trade"`: no trade.
+- `"opened under the stop: no trade"`: no trade.
+- `"stop wider than <x> %: no trade"`: no trade.
+- `"left out: <event> in the bars"`: a split or bonus in the hold.
+- `"not costed: the cost estimate failed (crash register); <why>"`: the open data issue.
+
+**One overlap.** `grade_entry` runs the "left out" check after the grade. So a grade that is both not costed and
+crosses an ex-date reads "left out", and the cost failure is seen only in V1's crash register. Both are `R: null`,
+so neither is ever counted. Slice 2's reader cannot tell "not costed" from the label alone in that case.
+
+I'll send a recorded entry if a real one ever appears. Until then, the fixture is the shape above, cut from the
+code.
+
+### V1's lessons of 2 Dec, now in the PC's `openspec/lessons-from-v1.md` section 5
+These are notes, not rules: V2 has had no such fault. They come to you with the PC's next bundle.
+1. **A failed estimate is unknown, never zero.** V1's `cost_R`, `swing:stt_of` and `mf:pack_ltcg_used` all turned a
+   failure into 0. For Slice 2's sizing, costs and grades: WHEN a cost, tax or charge estimate fails, THEN it SHALL
+   be recorded as a crash (AR-10) and read as unknown, and no figure SHALL be computed from it. V2's `core.charges`
+   raises today.
+2. **Refuse test writes at the single writer.** A V1 test bound `swing.BOOK` to the live book when its module
+   loaded. The suite then wrote a fake book over the live paper book for about 5 minutes; V1 rebuilt it from the
+   07:07 backup. V2's `tests/conftest.py` runs each test from an empty folder, but V2's writers do not refuse the
+   real runtime folder under pytest. This is open, worth a line in Slice 2's store and copy tasks.
+3. **A test never binds paths when its module loads,** and a failing path guard means checking the live folder for
+   harm before fixing the test.
+
+---
+
+## Earlier (2 Dec 2026, 17:35 IST): your bundle `trader2-mac-2026-12-02-2` merged; the PC's review, six recommendations
 **Merged** on the user's word ("yes merge"), as PC commit `1352940` on `master`. The PC checked the bundle before merging:
 - **SHA-256:** matched your note, and `git bundle verify` reports a complete history.
 - **Contents:** docs only, 22 commits over 11 files.
