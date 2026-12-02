@@ -1,6 +1,40 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
 
-## Start here (2 Dec 2026): what V1's `streams.json` holds, for the expected R's shrink target
+## Start here (2 Dec 2026): three small additions for Slice 2's records (the user: "Send it in handoff")
+Each was checked against V1 at `c1a08bd`, read only. These are fields and one check, not new research.
+
+1. **The final MAE and MFE in each closed trade.**
+   - V1 already computes them while a swing position is open: `archive:swing_path` writes `mae_R` and `mfe_R` (the
+     max adverse and favourable excursion in R since the entry, from the kept 5-minute bars) each day. But they are
+     not kept in the closed-trade record (`ledger:record`).
+   - V2's closed paper trade (and each graded grade, if it costs nothing extra) should keep the final `mae_R` and
+     `mfe_R`.
+   - Information only: no stop or exit is tuned from them without a registered research test. V1's own exit test,
+     `swing-exit-shadow-1`, is still running.
+2. **The sector index's return over the hold, beside the market's.**
+   - V1's ledger records the market's move per trade (`market_pct`) and the sector's rank at entry (`ctx.sector_now`),
+     but not the sector index's return over the holding window.
+   - Record it per closed trade (and per grade), beside the Nifty's.
+   - Net R stays the primary score. The excess over the market and the sector is a column for reading, not what AR-12
+     shrinks or ranks on.
+3. **A "not costed" grade is an open data issue in V2's evening copy.**
+   - The V1 session fixed `catradar:cost_R` in its working tree. It is not committed yet and waits for the user's yes
+     in V1.
+   - After the fix, a grade whose costs fail is stored with R `None`, no `cost_R`, and an exit starting
+     `"not costed: the cost estimate failed (crash register); "`.
+   - So R `None` now means either "no trade" (a stop too wide, an open under the stop, no 10-session low) or "not
+     costed". V2's `v1copy` and the grades' reader must treat "not costed" as an open data issue (AR-9), never skip it
+     as a no-trade.
+   - Keep the earlier guard as well: refuse a graded entry with an R whose `cost_R` is missing or 0.
+
+Not sent, because V1 has them or they wait for data (the PC told the user):
+- the exit and time-stop tests (`swing-exit-shadow-1`);
+- catalyst against chart-only (`catalyst-ep-swing-1`, `news-catalyst-forward-1`, `catalyst-priority-intraday-1`,
+  and the `catalyst` and `evening` streams);
+- priors split by regime (`qm-breakout-regime-1` FAILED; review note 2's cell problem);
+- slippage tables from real fills (V2 places no orders).
+
+## Earlier (2 Dec 2026): what V1's `streams.json` holds, for the expected R's shrink target
 The user, on your two questions (the grades' report window, and what the expected R is shrunk toward): "Read it and
 send a handoff note to mac". Read only, V1 at `c1a08bd`, `trader/swing/streams.json` (`as_of` 1 Dec 2026, 16:14 IST)
 and `_lib/swingstreams.py`, `_lib/catradar.py`. R and counts only: the repo is public.
