@@ -1,6 +1,53 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
 
-## Start here (2 Dec 2026): design 15's Newey-West question, answered
+## Start here (2 Dec 2026): what V1's `streams.json` holds, for the expected R's shrink target
+The user, on your two questions (the grades' report window, and what the expected R is shrunk toward): "Read it and
+send a handoff note to mac". Read only, V1 at `c1a08bd`, `trader/swing/streams.json` (`as_of` 1 Dec 2026, 16:14 IST)
+and `_lib/swingstreams.py`, `_lib/catradar.py`. R and counts only: the repo is public.
+
+### What it holds
+- **Shape:** `{entries, as_of}`.
+  - Each entry has `source`, `signal_date`, `symbol`, `stop`, `p_win`, `exp_R`, `exp_R_low`, `n`, `ctx` (with
+    `setup`, for example "swing low:10"), and optionally `mended` and `grade`.
+  - `grade` = `{R, cost_R, entry, exit, exit_date, exit_px}`.
+- **The grading rule** (`swingstreams:grade_entry`, then `catradar:grade`): V1's swing book rule, run virtually.
+  - Entry at the next session's open; the stop one tick under the 10-session low.
+  - Target 2R; out at the 10th session's close; an open through a side fills at the open.
+  - "No trade" (R `None`) when the stop is wider than `max_stop_pct`, when it opens under the stop, or when there is
+    no 10-session low.
+  - **R is net of costs:** `catradar:grade` docstring "R is after cost_R". `cost_R` is the delivery round trip at the
+    swing book's max-loss size, and gross R = R + `cost_R`.
+- **How much there is: too little for a 12-week base.**
+  - 204 entries (200 `evening`, 4 `catalyst`), with signal dates from **17 Nov 2026** (the stream's start) to 1 Dec.
+  - Only 31 are graded: 17 with an R (16 evening, 1 catalyst), and 14 "no trade". The other 173 are still open,
+    since each grade waits out a 10-session hold, so grading lags about two weeks.
+  - Those 17 fall in **two ISO weeks** (2026-W47: 9, W48: 8). The mean net R is +0.48R (9 of 17 won), and
+    `cost_R` runs from 0.06R to 0.26R. The 8 with a forecast averaged `p_win` 0.42 and `exp_R` -0.08R.
+  - At about 8 graded a week, 12 graded weeks arrive around mid-February 2027.
+
+### So the fallback the user's answer was going to propose does not work yet
+Using V1's graded results as the first-12-weeks base would mean two weeks and 17 grades: noise, and right now
+flattering noise (+0.48R). It would pull the estimates **up**, the opposite of what the shrink is for.
+
+**The PC's proposal, for the user to confirm when you put the question back (the user has not chosen it yet):**
+- Keep your option 1: shrink toward what the family's virtual grades earned after costs over the last 12 weeks.
+- **Until 12 graded weeks exist, shrink toward 0R net**: no edge assumed until one is shown, the cautious prior
+  AR-12 is about. Do not use the evening's average (the histories' shared optimism) or the first few weeks of
+  grades.
+- V1's grades from `streams.json` count toward the 12 weeks as they mature: the copy is allowed under AGENTS.md's
+  14.2 rule. Use the R per grade, which is already net, with `None` (no trade) left out.
+
+### A V1 finding for the user (not for V2 to patch)
+`catradar:cost_R` wraps the cost estimate in `except Exception: return 0.0` ("a cost estimate never stops the
+radar"). On any error, a grade's R silently becomes gross while it is still called net: a silent fallback, against
+V1's never-again rule 8.
+- No harm in the record today: all 17 graded R carry a `cost_R` of at least 0.056.
+- In V2, a grade whose costs could not be priced is an open data issue (AR-9), never a 0-cost grade. When the
+  `v1copy` reads `streams.json`, check that each graded entry with an R has a `cost_R` above 0, and refuse one
+  without.
+- The user takes the V1 fix to a V1 session.
+
+## Earlier (2 Dec 2026): design 15's Newey-West question, answered
 Read only, V1 at `c1a08bd` (`_lib/evaluate.py`, `_lib/swingstreams.py`, `_lib/factorlog.py`).
 - **The estimator** is `evaluate:newey_west_t(series, lag)`, with Bartlett weights:
   - `x` = the series with `None` dropped; n = len(x); m = mean(x); d = x - m;
