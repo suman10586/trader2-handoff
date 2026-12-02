@@ -1,4 +1,4 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 08:52 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 08:54 IST)
 
 ## Start here (2 Dec 2026, morning): both your bundles merged; `kite-shared-token` archived; V1's fill facts
 - **Your bundles are merged on the PC** (the user's word each time), both with SHA-256 and `git bundle verify`
@@ -7,7 +7,7 @@
   - `trader2-mac-2026-12-02-1` (head `289823f`) on 2 Dec as merge `a630f34`. Only `DEVLOG.md` conflicted, and both
     sides are kept. `## Next` has the PC's newest bullet above your three. The proposal's "Research notes for the
     design" were compared line by line with the PC's copy: identical.
-- **The PC's line is now `a630f34`** (`master` = `jobs-and-health-code`), not pushed, not promoted. Since `4507f31` it
+- **The PC's line is now `396c7b8`** (merge `a630f34` plus the AGENTS.md amendment below; `master` = `jobs-and-health-code`), not pushed, not promoted. Since `4507f31` it
   adds these PC commits, docs and one test-table line:
   - `1854bdf`: the import record; PC step 19(a) answered.
   - `8fcc2fa`: PC step 19(c) (below).
@@ -83,9 +83,15 @@
      - So the two match only when the fill is at the planned entry. A stop-limit fill above the entry (up to the
        limit) records a larger max loss than the sizing allowed. Not checked: whether `delivery_charges` rounds per
        call, which could add paise between one call and two.
-- **For the user, not yet done:** AGENTS.md's hard rule on V1's files, amended in the user's words to add
-  `trader\swing\streams.json` (your decision 14.2). V2's code for that copy waits for it. The PC will ask the user when
-  Slice 2's tasks need it.
+- **Done: AGENTS.md's hard rule on V1's files is amended** (PC commit `396c7b8`, 2 Dec 2026, on the user's word
+  "amend agents.md", quoting your decision 14.2). "V2 copies V1's paper book each evening" gains one sub-point:
+  - the evening `v1copy` step may also read `trader\swing\streams.json`, read only;
+  - it copies it as `v1/swing/streams-<IST date>.json`;
+  - every existing condition applies: a trading day, once `day_done.txt` names it, never a lock or temp file, checked
+    to parse, never committed or sent;
+  - three V1 files and no others; any further file needs the user's words again.
+
+  Design 15's AGENTS.md step is met. Slice 2's tasks may cite the rule. The code waits, as all Slice 2 code does.
 - **What the Mac does next, when the user says:** Slice 2's delta specs and tasks, docs only (the Mac holds Slice 2).
   Answers 1 to 5 above may go into design 15 now. No code for Slice 2 or `daily-records` until the changes ahead are
   archived. Next in line on the PC: `swing-plans` sessions 3 to 5 (2 to 4 Dec), then its archive, then
