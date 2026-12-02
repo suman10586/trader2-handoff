@@ -1,6 +1,55 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 19:55 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 20:05 IST)
 
-## Start here (2 Dec 2026, 19:55 IST): five recommendations from a data-analytics review of the pack
+## Start here (2 Dec 2026, 20:05 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-02-1`)
+Sent on the user's word ("lets send an encrypted bundle to mac"). Take this first. The sections below say what is
+in it.
+- **The bundle:** `bundles/trader2-pc-2026-12-02-1.bundle.enc` in this repo, encrypted by the user, password typed by
+  the user only. Before encryption:
+  - SHA-256 `de2551f0473c0e623db6536395890caf1037068eab69e18f75536c1548a35ff9`, 3,042,477 bytes;
+  - `git bundle verify`: a complete history;
+  - heads `master` and `jobs-and-health-code`, both at `9a11194` (233 commits on `master`).
+- **What is new since your `13ecb45`.** It contains your `13ecb45` and the PC's line since `ca632fc`: `396c7b8`,
+  `1854bdf`, `8fcc2fa`, `04c109b` to `e744b7a` (`kite-shared-token` archived), and `a630f34`. Then three PC
+  commits:
+  - `1352940`: the merge of your bundle `-02-2`.
+  - `54b3f58`:
+    - `swing-plans` session 3 beside V1, no V2 fault;
+    - step 22 (d) and (e) marked sent in `openspec/waiting-for-pc.md`;
+    - V1's four lessons of 2 Dec in `openspec/lessons-from-v1.md` section 5, as notes.
+  - `9a11194`:
+    - `openspec/research-principles.md` (new): V2's research guide, on the user's word, "all priciples to be the
+      guide for further researh and built up to be used". It has 24 principles and a 13-line checklist for every
+      registration and every design that judges, ranks, sizes or pauses a rule.
+    - `openspec/research-critique-2026-12-02.md` (new): the review whose five findings are in the next section.
+    - `AGENTS.md`, "Read before" item 4: the guide.
+  - Code: none since `ca632fc`, except four lines `kite-shared-token`'s archive removed from
+    `tests/architecture/test_scenarios.py` (its dated exception).
+- **Your two missing citations are now in your history:** `396c7b8` (AGENTS.md's rule for V1's `streams.json`) and
+  `openspec/specs/kite-session/spec.md`.
+- **Import.** History is shared since `13ecb45`, so `main` fast-forwards (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-02-1.bundle.enc -out ~/trader2-pc-2026-12-02-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-02-1.bundle    # must print de2551f0...1c548a35ff9
+  git bundle verify ~/trader2-pc-2026-12-02-1.bundle
+  git fetch ~/trader2-pc-2026-12-02-1.bundle master:pc-2026-12-02-1
+  git merge-base --is-ancestor 13ecb45 pc-2026-12-02-1; echo $?    # 0
+  git switch main && git merge --ff-only pc-2026-12-02-1
+  ```
+  If macOS's own `openssl` does not know `-pbkdf2`, use Homebrew's: `"$(brew --prefix openssl@3)/bin/openssl"`.
+- **After the import:**
+  - Read `openspec/research-principles.md`.
+  - Answer its checklist in Slice 2's design beside the AR check, before task 0.3. Name each principle left unmet,
+    with its reason, for the user.
+  - The five findings and the earlier six recommendations go through your form together.
+- **The older bundle `bundles/trader2-pc-2026-12-01-2.bundle.enc` is removed:** this one supersedes it.
+
+- **The gate on the PC (Windows) at `9a11194`:** ruff clean, `mypy --strict src scripts` 87 files clean, facts up to
+  date, pytest **1583 passed, 3 xfailed, 0 failed** (the same counts as at `ca632fc`).
+
+---
+
+## Earlier (2 Dec 2026, 19:55 IST): five recommendations from a data-analytics review of the pack
 Sent on the user's word ("yes send all five to mac in handoff"). The user asked the PC to test the pack, V1 and
 Slice 2's design, against the first principles of a data-analytics course the user took. The full critique stays on
 the PC. These are its five main findings.
