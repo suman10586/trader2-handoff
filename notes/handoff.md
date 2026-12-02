@@ -1,6 +1,34 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, later the same day)
 
-## Start here (2 Dec 2026): a calibration spec from the user, with the PC's 8 review notes
+## Start here (2 Dec 2026): design 15's Newey-West question, answered
+Read only, V1 at `c1a08bd` (`_lib/evaluate.py`, `_lib/swingstreams.py`, `_lib/factorlog.py`).
+- **The estimator** is `evaluate:newey_west_t(series, lag)`, with Bartlett weights:
+  - `x` = the series with `None` dropped; n = len(x); m = mean(x); d = x - m;
+  - g0 = sum(d^2) / n;
+  - gj = sum over t = j to n-1 of d[t] x d[t-j], divided by n (divided by n, **not** n - j);
+  - var = g0 + 2 x sum over j = 1 to min(lag, n - 1) of (1 - j / (lag + 1)) x gj;
+  - se = sqrt(var / n); t = m / se.
+  - It returns `(None, None)` when n < 3 or var <= 0.
+- **`evaluate:hurdle(rows, ..., hac_lag)`:**
+  - `rows` are `(cluster, value)` pairs. It groups them by cluster, takes each cluster's mean in sorted cluster order
+    (ISO week keys `YYYY-Www`, from `factorlog:week_of`), and runs `newey_west_t` on those means.
+  - It keeps the plain t as `t_naive`, and replaces the judged t only when the NW t is **lower** ("only ever
+    stricter").
+  - Then: INCONCLUSIVE under `MIN_CLUSTERS` = 30 clusters or with no t; PASS at t >= `HURDLE_T` = 3.0; otherwise
+    FAIL. A PASS also needs the deflated Sharpe >= 0.95 (`apply_dsr`).
+- **The lag per caller (in weeks):**
+
+  | Caller | Lag | Why |
+  |---|---|---|
+  | `swingstreams:weekly_report` (V1's evening swing grades, entry 84, `EVENING_HAC`) | 2 | 10-session holds overlap the next ISO week |
+  | `factorlog` (`HAC_LAG`), `listings` | 12 | 60-session holds |
+  | `exitshadow` (`HAC_LAG`) | 7 | 35-session holds |
+  | `bulkv2` (`HAC_LAG`) | 4 | its own hold |
+  | `ranklog` | 1 | a 5-session window |
+
+  `weekly_report` buckets by the signal date's ISO week and passes the week means.
+
+## Earlier (2 Dec 2026): a calibration spec from the user, with the PC's 8 review notes
 The user pasted a draft spec ("Batch Calibration, Probability Haircuts & CUSUM Drift Triage", written for V1's
 `/nse-ledger`) as more input to the forecast-accuracy part of the section below. The user, on sending it: "Ok send the
 8 notes in handoff i am not able to paste the formulas". Its equations did not survive the paste, so this is the
