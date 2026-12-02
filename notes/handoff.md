@@ -1,6 +1,113 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 19:28 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 19:55 IST)
 
-## Start here (2 Dec 2026, 19:28 IST): PC list step 22 (d) and (e), and V1's three lessons
+## Start here (2 Dec 2026, 19:55 IST): five recommendations from a data-analytics review of the pack
+Sent on the user's word ("yes send all five to mac in handoff"). The user asked the PC to test the pack, V1 and
+Slice 2's design, against the first principles of a data-analytics course the user took. The full critique stays on
+the PC. These are its five main findings.
+- **Sources:** each number was read today, read only, from V1's research registry (86 entries: 58 registrations, 28
+  results, of which 20 FAIL, 7 INCONCLUSIVE and 1 PASS) and V1's `streams.json` (224 entries, 40 graded), and from
+  Slice 2 at the PC's `1352940`.
+- **What the review found sound:**
+  - rules set before the data (the hash-chained registry, judging once, a variant as a new registration);
+  - forward tests out of sample;
+  - week clusters and Newey-West for the overlapping holds;
+  - every candidate graded, not only those passed;
+  - the shrink toward 0R;
+  - AR-9.
+- **What follows:** none of the five is a Blocker. Each is for the user to decide through your form before task 0.3,
+  as with today's six. Items 1 to 3 change what Slice 2 judges; 4 and 5 change what it reports.
+
+### 1. Judge the excess over the Nifty, not only R above 0 ("compared to what?")
+- **The gap.** The pass bar is mean net R > 0 with t >= 3 (design 8). The Nifty's and the sector's return over the
+  hold are reading columns only (E.9, design 1.3). In a rising market, most long breakout rules earn R > 0, so a rule
+  can PASS and still trail the Nifty. The user's goal is relative: at least 25 % better than the Nifty 50 and the
+  median Flexi Cap fund, with no deeper fall.
+- **R is not a return.** It is in risk units, not on capital. A PASS says nothing about the goal until it is turned
+  into a return on the capital used, over the same days as the index.
+- **Proposal:**
+  - Register a second judged measure beside net R: the per-trade (and per-week) excess of the trade's return over
+    the Nifty 50's return across the same hold, from the `nifty_ret` column Slice 2 already keeps.
+  - Report the book's weekly return on the capital it used, beside the Nifty and the Flexi Cap median.
+  - The proposal's paired bootstrap against the baseline is the tool. Today it is only a research note.
+
+### 2. Plan the power of each test; the bar now confirms only edges about twice the size the goal needs
+- **The bar.** t >= 3 over >= 30 weeks, the lower of the plain and Newey-West t, plus a deflated Sharpe >= 0.95 over
+  the family's tries. That is a one-sided alpha of about 0.0013. Beta is never stated in any registration.
+- **The arithmetic.** It assumes a weekly-mean sd of 0.4R to 0.6R. This is unknown: only 3 weeks are graded, with
+  week means +0.21, +0.54 and -1.1 (one trade).
+  - The standard error over 30 weeks is 0.07R to 0.11R.
+  - An 80 % chance to pass needs a true edge of about **0.28R to 0.42R**.
+  - A true edge of **0.15R** passes about **5 % to 17 %** of the time, before the deflated-Sharpe step.
+- **Why 0.15R matters.** It is roughly the edge the goal needs. A year's return is about trades x risk per trade x
+  mean R. As an example only: 100 trades at 1 % risk at 0.15R make about 15 %, which is 25 % above a 12 % index
+  year. So a goal-sized edge most likely ends INCONCLUSIVE after about 7 months, and the 3-year window holds few such
+  tries.
+- **The other side.** The high bar guards the false pass well (specs 038 and 076 came from real ones). The cost of
+  the false fail, dropping a real edge, is not weighed anywhere.
+- **Proposal:**
+  - Each registration records its minimum detectable effect at 80 % power, and its power at a goal-sized edge,
+    beside the pass bar. The weekly sd comes from the registration's own data or its family's, stated as such.
+  - Then the user chooses one of:
+    - (a) two bars: a lower one to keep paper-trading (for example t >= 2 at the judge date) and the present bar
+      before any real money;
+    - (b) a longer sample, planned from the start;
+    - (c) a lower-noise measure, such as item 1's paired excess over the Nifty, which removes the market's weekly
+      swing from the noise.
+  - The agents show the trade-off; the costs of the two errors are the user's to set.
+
+### 3. Simulate the fall: "no deeper fall than the Nifty" is not measured
+- **The gap.** V1's paper book runs dozens of swing positions at once, and NSE's "Financial Services" industry is 98
+  of the 495 stocks on the list. Slice 2 configures no sector cap and no drawdown brake ("not configured in this
+  change", design 5.4), and nothing estimates the book's fall. The mean R cannot show it: two rules with one mean can
+  fall very differently.
+- **Proposal:**
+  - A block bootstrap by ISO week of the graded values: whole weeks resampled, so the week's co-movement stays.
+  - In the nightly report, reading only, from the first judged week:
+    - the distribution of the book's maximum fall over 3 years at the configured sizing;
+    - the chance of meeting the 25 % goal;
+    - both beside the Nifty's own fall over the same weeks.
+  - Standard library, seeded, so a rerun gives the same figures (AR-23).
+
+### 4. Report weeks beside trades, a 95 % range, and a regime split, from the first judged week
+- **The gap.** V1's 40 graded values (mean +0.264R, sd 1.15R) all have signal days from 17 to 30 Nov 2026: 3 ISO
+  weeks of 28, 11 and 1. For inference that is about 3 observations from one market month, yet the headline reads
+  40. The first rule's CUSUM expectation, and the shrink base once 12 weeks are graded, would be set from that one
+  regime.
+- **Proposal:**
+  - Every headline mean on the card and in the report shows its count of weeks beside its count of values, with its
+    95 % range. This joins today's recommendation 4.
+  - The regime split named in design 12 is reported from the first judged week, shown even when the cells are too
+    small to judge: the Nifty above or below its 200-day average, and the month's Nifty return up or down.
+  - Design 13 says no regime field is recorded now. That is acceptable only if the Nifty's daily closes from (a)'s
+    index file let the field be derived for every past day. Please confirm that they do.
+
+### 5. Count what is left out, and grade it in a shadow column
+- **The gap.** Values leave the judged record as `R: null` in several ways:
+  - "stop wider than 15 %";
+  - "opened under the stop";
+  - "left out: <event> in the bars";
+  - from today, "not costed".
+  Paper trades can also be marked `evidence_excluded`. Each rule is sensible alone. But the widest stops and the
+  gaps under the stop are the most violent movers, so if they would have lost, dropping them flatters the rule.
+- **Proposal:**
+  - Count each exclusion kind per week, beside the judged figures.
+  - Grade the exclusions in a reading-only shadow column. For example, an open under the stop is graded as a loss at
+    that open, and a stop wider than 15 % at its own stop.
+  - If the shadow R of the excluded is clearly worse than the judged R, it is named on the card.
+  - Never judged and never pausing.
+
+### Also from the review (smaller, for the same form)
+- **A discrimination lens in the forecast report.** Do higher forecasts win more? Add a rank IC or AUC per window,
+  beside the bias and the Brier score. V1's 10 graded values with a forecast averaged P(win) 0.40 and won 0.20: too
+  few to judge, but the lens would show it.
+- **The median, and the share of values below -1R,** beside the mean. A win is capped near +2R, while a gap through
+  the stop can lose more than -1R.
+- **Correlated features.** V1's one PASS (meta-labeling, IC +0.183) rests on RVOL and relative strength against the
+  Nifty, and V1 writes its own caveat. If a score gate uses both, judge the pair as one feature, or show each alone.
+
+---
+
+## Earlier (2 Dec 2026, 19:28 IST): PC list step 22 (d) and (e), and V1's three lessons
 Sent on the user's word ("yes send both to mac and add the lessons"). Everything below was read on V1 `ca1a885`
 (its release since today's fixes), read only. Nothing in V1 was run.
 
