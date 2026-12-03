@@ -1,4 +1,16 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 3 Dec 2026, 12:00 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 3 Dec 2026, 12:02 IST)
+
+## After the bundle (3 Dec 2026, 12:02 IST): one PC commit not in `-03-2`, the DEVLOG's times
+- `8323025` (`docs(devlog): today's entry times corrected to the commits' clock`), on the PC's `master` after
+  `acfd9aa`, not in the bundle below. Times only, in `DEVLOG.md`: the four 3 Dec `## Log` headings and the `## Next`
+  line named times later than their commits; each now reads its commit's own time:
+  - `swing-plans` archived: 10:45 -> **10:40** IST (`6bccb05`);
+  - V2's own Telegram bot: 11:20 -> **11:16** IST (`ee7e911`);
+  - `jobs-and-health` 6.2 released: 11:45 -> **11:44** IST (`d6dae7a`);
+  - `daily-records` exception, and the `## Next` line: 12:05 -> **11:57** IST (`acfd9aa`).
+- **What to do:** nothing now. It comes with the PC's next bundle as a fast-forward. If you edit `DEVLOG.md` before
+  then, change only `## Next` and add your own `## Log` entry below these four, so the two lines merge without a
+  conflict on these lines.
 
 ## Start here (3 Dec 2026, 12:00 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-2`)
 Sent on the user's word ("yes create the bundle for mac with option 2"). Take this one; it supersedes `-03-1` below,
