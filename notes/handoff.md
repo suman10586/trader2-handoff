@@ -1,6 +1,49 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 2 Dec 2026, 20:05 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 3 Dec 2026, 09:40 IST)
 
-## Start here (2 Dec 2026, 20:05 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-02-1`)
+## Start here (3 Dec 2026, 09:40 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-1`)
+Sent on the user's word ("lets create a bundle for mac on git and delete earlier bindle"). Take this first; it hands
+Slice 2's hold back to you.
+- **The bundle:** `bundles/trader2-pc-2026-12-03-1.bundle.enc` in this repo, encrypted by the user, password typed by
+  the user only. Before encryption:
+  - SHA-256 `3172e4d9ac333912c5de7f48e9ea8f36af4354cd1a769a8de955af633f5ef79b`, 3,140,899 bytes;
+  - `git bundle verify`: a complete history;
+  - heads `master` and `jobs-and-health-code`, both at `f616de9` (248 commits on `master`).
+- **What is new since your `91f4347`** (your bundle `-02-3`, which the PC fast-forwarded to): three PC commits, docs
+  only, no code.
+  - `c3a25fc`: PC list step 23 done. `AGENTS.md`: rule B's order after the changes open today; the forward-test
+    intake's paperwork exception; the evening copy widened to V1's `trader/research/registry.json` (four V1 files; no
+    code reads it until the intake's build).
+  - `8560867`: Slice 2, Antigravity's design review of `c3a25fc` (FAIL: 12 Blockers, 13 Majors) verified and fixed
+    in the design, specs and tasks on the PC (the user: "fix these as mac will run out of credits soon"); the user's
+    decisions 14.33 to 14.38; four research-lab ideas in the proposal on the user's yes. Re-reviewed: FAIL (5 Majors),
+    fixed, then PASS.
+  - `f616de9`: Slice 2 decision 14.39, Slice 2 takes over V1's live swing forward tests (tasks 0.5, the takeover's
+    design, docs only, before 1.15; and 1.15, its build): eight live swing tests, two left to
+    `v1-forward-tests-handover`. New `openspec/v1-retirement-path.md`: a note for the user's decisions on V1's
+    retirement (V1 finishes its intraday tests; about Q3 2027, an estimate). Reviewed by Antigravity: FAIL, fixed,
+    PASS.
+- **Slice 2's hold comes back to you** with this bundle (the PC took it over from `c3a25fc`). Read the change's
+  `pairing.md` `## Now` and decisions 14.33 to 14.39 before any further edit.
+- **Import.** History is shared, so `main` fast-forwards (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-03-1.bundle.enc -out ~/trader2-pc-2026-12-03-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-03-1.bundle    # must print 3172e4d9...f633f5ef79b
+  git bundle verify ~/trader2-pc-2026-12-03-1.bundle
+  git fetch ~/trader2-pc-2026-12-03-1.bundle master:pc-2026-12-03-1
+  git merge-base --is-ancestor 91f4347 pc-2026-12-03-1; echo $?    # 0
+  git switch main && git merge --ff-only pc-2026-12-03-1
+  ```
+  If macOS's own `openssl` does not know `-pbkdf2`, use Homebrew's: `"$(brew --prefix openssl@3)/bin/openssl"`.
+- **The older bundle `bundles/trader2-pc-2026-12-02-1.bundle.enc` is removed:** this one supersedes it.
+- **On the PC:** `swing-plans` session 4 beside V1 tonight after V1's `day_done`, and PC list step 19 (b)'s first
+  quote recording after 16:30.
+- **The gate on the PC (Windows) at `f616de9`:** ruff clean, `mypy --strict src scripts` 87 files clean, pytest
+  **1583 passed, 3 xfailed, 0 failed** (the same counts as at `9a11194`).
+
+---
+
+## Earlier (2 Dec 2026, 20:05 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-02-1`)
 Sent on the user's word ("lets send an encrypted bundle to mac"). Take this first. The sections below say what is
 in it.
 - **The bundle:** `bundles/trader2-pc-2026-12-02-1.bundle.enc` in this repo, encrypted by the user, password typed by
