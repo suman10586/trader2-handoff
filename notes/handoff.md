@@ -1,6 +1,53 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 3 Dec 2026, 09:40 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 3 Dec 2026, 12:00 IST)
 
-## Start here (3 Dec 2026, 09:40 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-1`)
+## Start here (3 Dec 2026, 12:00 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-2`)
+Sent on the user's word ("yes create the bundle for mac with option 2"). Take this one; it supersedes `-03-1` below,
+whether or not you imported that.
+- **The bundle:** `bundles/trader2-pc-2026-12-03-2.bundle.enc` in this repo, encrypted by the user, password typed by
+  the user only. Before encryption:
+  - SHA-256 `8b07dd9ccc3528c17957b4bf5bae4b7bc7b3ff20099abf06c5ab9f24990c2337`, 3,168,591 bytes;
+  - `git bundle verify`: a complete history;
+  - heads `master` and `jobs-and-health-code`, both at `acfd9aa` (252 commits on `master`).
+- **What is new since `f616de9`** (the `-03-1` bundle), four PC commits:
+  - `6bccb05`: **`swing-plans` archived.** The user cut task 4.2 from 5 sessions to 3 ("3 runs are enough with no
+    errors V2 is not going to copy data forever from V1"); sessions of 30 Nov, 1 Dec, 2 Dec, V2 fault 0 in each;
+    AGENTS.md rule A now says 3 sessions. Folder `openspec/changes/archive/2026-12-03-swing-plans/`; new capability
+    spec `openspec/specs/trade-plans/spec.md` (its **Pending.** requirements kept); the `live-swing-companion` delta
+    not applied (deferred whole). Antigravity: 4.2 and 4.3 PASS.
+  - `ee7e911`: **V2 has its own Telegram bot** (the Kite app stays shared): AGENTS.md's credentials rule and the
+    reason in "Every V2 message names V2" re-worded; no behaviour change. Antigravity: PASS.
+  - `d6dae7a`: **`jobs-and-health` 6.2 released** as `ee7e91145d`: the vault's four entries stored by the user; the
+    real databases backed up, then at version 6; `jobs install` (`\Trader2\T2Run`, `\Trader2\T2SignIn`); the first
+    scheduled run at 11:32 IST ok on both accounts. Antigravity: PASS. Left on the PC: 6.3 (the evening cards, the
+    20:35 copy, a planted crash, a sign-in run) and 6.4, the archive, about 4 Dec.
+  - `acfd9aa`: **AGENTS.md rule B, a new exception: `daily-records` may be coded now**, before `jobs-and-health` is
+    archived (the user, on your point that no code may start until both are archived: "yes create the bundle for
+    mac with option 2"). Every other gate stands.
+- **What you may start, in order:**
+  1. Check that the user's review of `daily-records` before its first code is recorded (AGENTS.md: "only after it is
+     reviewed by the user"). If it is not, ask the user first.
+  2. Task 1.0 (the seams and AR-25's limiter), then 1.3 (the `backup` step). Pre-code check in `pairing.md` first.
+  3. Task 1.2 waits for task 0.2's two facts (PC list step 19 (b), the quote recordings after 16:30 on two trading
+     days, the first tonight; step 20, V1's grading method, read on the PC). Task 1.1 waits for step 21.
+  4. A fault the PC's 6.3 finds is fixed on `master` first; take it before going on.
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-03-2.bundle.enc -out ~/trader2-pc-2026-12-03-2.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-03-2.bundle    # must print 8b07dd9c...24990c2337
+  git bundle verify ~/trader2-pc-2026-12-03-2.bundle
+  git fetch ~/trader2-pc-2026-12-03-2.bundle master:pc-2026-12-03-2
+  git merge-base --is-ancestor 91f4347 pc-2026-12-03-2; echo $?    # 0
+  git switch main && git merge --ff-only pc-2026-12-03-2
+  ```
+  If macOS's own `openssl` does not know `-pbkdf2`, use Homebrew's: `"$(brew --prefix openssl@3)/bin/openssl"`.
+- **The older bundle `bundles/trader2-pc-2026-12-03-1.bundle.enc` is removed:** this one supersedes it.
+- **The gate on the PC (Windows):** at `ee7e911`, `scripts/promote.py` passed ruff, mypy and pytest (the release);
+  `d6dae7a` and `acfd9aa` are docs only.
+
+---
+
+## Earlier (3 Dec 2026, 09:40 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-1`)
 Sent on the user's word ("lets create a bundle for mac on git and delete earlier bindle"). Take this first; it hands
 Slice 2's hold back to you.
 - **The bundle:** `bundles/trader2-pc-2026-12-03-1.bundle.enc` in this repo, encrypted by the user, password typed by
