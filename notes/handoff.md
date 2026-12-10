@@ -2,9 +2,13 @@
 
 ## Latest (10 Dec 2026, 23:12 IST): Slice 2 slimmed, uncommitted on the PC (no new bundle)
 Read this first, then the bundle section below. Nothing here is in a bundle yet: the PC's work sits uncommitted on
-`fb63ec6` (session 4's record, pushed to the PC's own remote), so **do not edit `slice2-paper-picks`,
-`v1-forward-tests-handover` or `openspec/research-lab-redesign-2026-12-04.md` on the Mac** until a bundle carries it,
-or the two lines will conflict.
+`fb63ec6` (session 4's record, pushed to the PC's own remote), so **do not edit `slice2-paper-picks` or
+`v1-forward-tests-handover` on the Mac** until a bundle carries it, or the two lines will conflict. **Carry on with
+`research-lab`'s EGM:** the PC has not touched `openspec/changes/research-lab/`; its only change to
+`openspec/research-lab-redesign-2026-12-04.md` is one new appendix appended at the very end of the file (the research
+notes moved from Slice 2's proposal), so edit that file freely above its last section and the merge stays clean. If a
+research-lab EGM finding touches the slimmed items (pause/resume/override, replay, second look and power, the
+diagnostics), note that they are now `research-lab`'s to build (Slice 2 decision 14.45 Q4).
 - **A whole-change EGM of Slice 2** (Ergo, seven lenses, at `fb63ec6`) found 1 Blocker (the judged population against
   the quarantine view) and 19 verified Majors; all lenses NOT READY. The record is
   `openspec/changes/slice2-paper-picks/egm-fb63ec6.md`.
