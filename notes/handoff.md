@@ -1,6 +1,53 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 3 Dec 2026, 12:02 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 10 Dec 2026, 18:05 IST)
 
-## After the bundle (3 Dec 2026, 12:02 IST): one PC commit not in `-03-2`, the DEVLOG's times
+## Start here (10 Dec 2026, 18:05 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-10-1`)
+Sent on the user's word (both PC agents out of credits; the Mac takes over). Take this one; it supersedes `-03-2`
+below and carries every PC commit since your bundle `trader2-mac-2026-12-03-1` (`5e22b0e`).
+- **The bundle:** `bundles/trader2-pc-2026-12-10-1.bundle.enc` in this repo, encrypted by the user, password typed by
+  the user only. Before encryption:
+  - SHA-256 `fdadf29e2f157cebc906a4e08e9fa7020b1854eefc6eee4060c8005fc353d094`, 4,436,910 bytes;
+  - `git bundle verify`: a complete history;
+  - heads `master` at `51ef066` (327 commits) and `plain-messages` at `51ebf5e` (one commit on top of an older
+    `master`, **not merged**: its cards rewrite, 1.1-1.6, waits for its review and the user's word).
+- **What is new since `5e22b0e`:** 52 commits on `master` (including the PC's merge of your `-03-1`, `3ecd273`, and
+  `8323025` from the section below). Read `DEVLOG.md` (`## Next` and `## Log`) and each open change's `pairing.md`
+  `## Now` first; in short:
+  - **`jobs-and-health` archived** (6.3, 6.4); fixes: paper cards ask for no order, a killed sign-in's or copy's
+    temporary files are cleaned by the next run, fixtures kept byte-exact (`.gitattributes`).
+  - **`daily-records`:** 1.2 (the benchmark record) released as `65e7f9e860`; 2.1 and 2.2 ticked; **AR-18's proof cut
+    from 10 to 5 clean sessions**; sessions 1-3 (7-9 Dec) clean, 4 and 5 on 10 and 11 Dec.
+  - **`forward-test-intake`:** 1.0-1.5 and 2.1 coded and reviewed, not promoted (2.2, the promote, is the user's on the
+    PC); `well-architected-hardening` 2.1 and 2.2 closed.
+  - **`slice2-paper-picks`:** paperwork frozen with decisions 14.42-14.43; 0.5 (the takeover of V1's swing forward
+    tests) designed and ticked. No Slice 2 code until the 5-session proof passes.
+  - **The plan:** `openspec/v1-retirement-path.md` (V1 off about April 2027). Change order in AGENTS.md rule B:
+    intake, Slice 2, `research-lab`, the slimmed `v1-forward-tests-handover`, `v1-retirement`, long-term picks,
+    intraday. `research-lab` and the handover may both be **coded during Slice 2's proof wait**, nothing promoted
+    before that proof passes.
+  - **`v1-forward-tests-handover`:** paperwork written, 0.1 and 0.2 done; PC list step 27 fixtures committed
+    (`fc7a4c1`).
+  - **`research-lab`:** proposal, design (Parts 1-5 all reviewed and closed), specs, tasks and proofs, docs only.
+  - **Reviewers:** Ergo (via Aider) now counts for AR-17 when the other agent cannot review (AGENTS.md).
+- **What is next** (from `DEVLOG.md` `## Next`): `research-lab`'s EGM review of the whole change with Ergo's sign-off
+  on its fixes, then the user's task 0.2 decisions (Policy B or C, the Stage 1 bars, the long-hold false-alarm rates).
+  AR-18 session 5 is Fri 11 Dec on the PC.
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-10-1.bundle.enc -out ~/trader2-pc-2026-12-10-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-10-1.bundle    # must print fdadf29e...fc353d094
+  git bundle verify ~/trader2-pc-2026-12-10-1.bundle
+  git fetch ~/trader2-pc-2026-12-10-1.bundle master:pc-2026-12-10-1 plain-messages:plain-messages
+  git merge-base --is-ancestor 5e22b0e pc-2026-12-10-1; echo $?    # 0
+  git switch main && git merge --ff-only pc-2026-12-10-1
+  ```
+  If `main` has commits after `5e22b0e`, merge instead of `--ff-only` and say so in `DEVLOG.md`.
+  If macOS's own `openssl` does not know `-pbkdf2`, use Homebrew's: `"$(brew --prefix openssl@3)/bin/openssl"`.
+- **The older bundle `bundles/trader2-pc-2026-12-03-2.bundle.enc` is removed:** this one supersedes it.
+
+---
+
+## After the bundle (3 Dec 2026, 12:02 IST): one PC commit not in `-03-2`, the DEVLOG's times (now in `-12-10-1`)
 - `8323025` (`docs(devlog): today's entry times corrected to the commits' clock`), on the PC's `master` after
   `acfd9aa`, not in the bundle below. Times only, in `DEVLOG.md`: the four 3 Dec `## Log` headings and the `## Next`
   line named times later than their commits; each now reads its commit's own time:
@@ -12,7 +59,7 @@
   then, change only `## Next` and add your own `## Log` entry below these four, so the two lines merge without a
   conflict on these lines.
 
-## Start here (3 Dec 2026, 12:00 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-2`)
+## Earlier (3 Dec 2026, 12:00 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-03-2`)
 Sent on the user's word ("yes create the bundle for mac with option 2"). Take this one; it supersedes `-03-1` below,
 whether or not you imported that.
 - **The bundle:** `bundles/trader2-pc-2026-12-03-2.bundle.enc` in this repo, encrypted by the user, password typed by
