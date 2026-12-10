@@ -1,4 +1,34 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 10 Dec 2026, 18:05 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 10 Dec 2026, 23:12 IST)
+
+## Latest (10 Dec 2026, 23:12 IST): Slice 2 slimmed, uncommitted on the PC (no new bundle)
+Read this first, then the bundle section below. Nothing here is in a bundle yet: the PC's work sits uncommitted on
+`fb63ec6` (session 4's record, pushed to the PC's own remote), so **do not edit `slice2-paper-picks`,
+`v1-forward-tests-handover` or `openspec/research-lab-redesign-2026-12-04.md` on the Mac** until a bundle carries it,
+or the two lines will conflict.
+- **A whole-change EGM of Slice 2** (Ergo, seven lenses, at `fb63ec6`) found 1 Blocker (the judged population against
+  the quarantine view) and 19 verified Majors; all lenses NOT READY. The record is
+  `openspec/changes/slice2-paper-picks/egm-fb63ec6.md`.
+- **The user slimmed Slice 2 (its decision 14.45), one release:**
+  - **Q2:** the takeover of V1's swing forward tests (old task 1.15, the `V1_BACKFILL` rows, the handover views and
+    triggers, the five extra V1 file copies) moved to `v1-forward-tests-handover` (its new task 1.10; its
+    `v1-swing-takeover.md`, `proofs/seam_proof*` and a new `specs/paper-picks` delta moved there). Slice 2's
+    `observations` is `V2_NATIVE` only (re-proved in SQLite, 16 of 16: `proofs/v2_native_proof.py`).
+  - **Q3:** no pledge lookups: no `pledges` step; the gate makes no network call; the 20:35 slot is 4,320 s.
+  - **Q4:** pause/resume/override, the automated replay and repair, the second look and power, and most reading-only
+    figures moved to `research-lab`. A V2 fault is labelled by `paper-fix` and resolved by hand (`close-manual`); a
+    rule is judged once at its judge date; the book's week beside the Nifty 50 is core's alone. Decisions 14.41-14.44
+    trimmed to pointers; the proposal's research notes moved word for word into
+    `openspec/research-lab-redesign-2026-12-04.md`, appendix "Research notes carried from Slice 2's proposal".
+- **Fix pass done** on what was left: B1, M1-M19 (e.g. core migration is **8**, not 9, as the tree ends at
+  `v0007.py`; exact `_IMPORTANCE` names; reuse `closed_trades.slippage_R`; `config.py` stays a primitive), every
+  unverified Major checked, Lens 3's cleanups and the Minors.
+- **AGENTS.md:** the five forward-test files' rule now names `v1-forward-tests-handover`' `v1-swing-takeover.md`
+  section 6 and its task 1.10 (the user's yes, 10 Dec 2026).
+- **Running now:** Ergo's round 2 on the slimmed documents; then fixes until every lens reads READY, the AR-17 review
+  of the fix pass, and Slice 2's task 0.3. AR-18 session 5 is Fri 11 Dec on the PC.
+- **For the Mac's `v1-forward-tests-handover` work:** its task 0.3 must re-base the carried 1.10 (it now builds
+  `forward_switches`, `forward-switch`, the migration widening `observations.source_origin` and the five copies
+  itself; core migration numbers after Slice 2's 8).
 
 ## Start here (10 Dec 2026, 18:05 IST): the PC's line as an encrypted bundle (`trader2-pc-2026-12-10-1`)
 Sent on the user's word (both PC agents out of credits; the Mac takes over). Take this one; it supersedes `-03-2`
