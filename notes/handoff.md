@@ -1,6 +1,32 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 10 Dec 2026, 23:12 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 11 Dec 2026, 00:55 IST)
 
-## Latest (10 Dec 2026, 23:12 IST): Slice 2 slimmed, uncommitted on the PC (no new bundle)
+## Start here (11 Dec 2026, 00:55 IST): bundle `trader2-pc-2026-12-11-1`, with Slice 2's slimming and both EGM rounds
+Take this one; it supersedes `-12-10-1` below (same history plus one commit). The section after it ("Slice 2
+slimmed, uncommitted") is now **committed** in it, so its "do not edit" warning is lifted once you have fetched this.
+- **The bundle:** `bundles/trader2-pc-2026-12-11-1.bundle.enc`, encrypted by the user, password typed by the user only.
+  Before encryption: SHA-256 `6a8c003757d2eff0d553091107e67eb99e5dfa7e1a4e3c39dcb45ced76284631`, 4,486,413 bytes;
+  `git bundle verify`: a complete history; heads `master` at `aac6220` (329 commits) and `plain-messages` at
+  `51ebf5e` (unchanged, **not merged**).
+- **New since `-12-10-1`:** `fb63ec6` (AR-18 session 4 of 5 clean) and `aac6220` (docs only, `Review: pending`):
+  Slice 2 slimmed by decision 14.45, round 1's EGM findings fixed, AGENTS.md's forward-test-files rule re-pointed to
+  the handover, and **the EGM results**: `openspec/changes/slice2-paper-picks/egm-fb63ec6.md`, round 1 (1 Blocker,
+  19 Majors) with each fix, and **round 2, NOT READY** (Ergo, seven lenses answered: 4 Blockers, many Majors repeated
+  across lenses; lens 2 timed out twice, to be split in two next time). Round 2's findings are recorded **unfixed** on
+  the user's word, each marked applied (part of lens 1, in `design.md`, unreviewed) or not yet.
+- **Next for Slice 2** (on the user's word): the round-2 fix pass grouped by theme (population, judge date, stale
+  pause text, cutover, AR-9 closures, the `nse_benchmark` overlap, the never-closing `v1.grades.cost` key), round 3
+  with lens 2 split, the AR-17 review, then task 0.3. AR-18 session 5 is Fri 11 Dec on the PC.
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-11-1.bundle.enc -out ~/trader2-pc-2026-12-11-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-11-1.bundle    # must print 6a8c0037...76284631
+  git bundle verify ~/trader2-pc-2026-12-11-1.bundle
+  git fetch ~/trader2-pc-2026-12-11-1.bundle master:pc-2026-12-11-1 plain-messages:plain-messages
+  ```
+  then merge `pc-2026-12-11-1` as you did `pc-2026-12-10-1` (it contains it).
+
+## Earlier (10 Dec 2026, 23:12 IST): Slice 2 slimmed, uncommitted on the PC (no new bundle)
 Read this first, then the bundle section below. Nothing here is in a bundle yet: the PC's work sits uncommitted on
 `fb63ec6` (session 4's record, pushed to the PC's own remote), so **do not edit `slice2-paper-picks` or
 `v1-forward-tests-handover` on the Mac** until a bundle carries it, or the two lines will conflict. **Carry on with
