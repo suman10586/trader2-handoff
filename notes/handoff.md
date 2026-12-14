@@ -1,5 +1,68 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
 
+## Start here (14 Dec 2026, about 21:10 IST): bundle `trader2-pc-2026-12-14-2`, 1.3d, 1.3e-i and 1.3e-ii-a, for 1.4c
+Take this one: it supersedes `-12-14-1` below, and the addendum and notes below it are all in it or answered here.
+- **The bundle:** `bundles/trader2-pc-2026-12-14-2.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `6dd7094b1c8883b82ad55adb144bb882c6ae805250447598093ebf2b87feb190`, 5,735,384 bytes.
+  - `git bundle verify` reports a complete history.
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+- **`master`** at `218017b`, unchanged.
+- **`slice2-code`** at `d56da52`, 4 commits after `50eea07`, each reviewed by Antigravity (AR-17, PASS) with Ergo's
+  extra review signed off; the Windows suite has 2294 tests, 0 failed:
+  - `4fe224d` 1.3d: `core/kite_market.py` (Kite's instruments list and 5-minute bars) and the market recorder.
+  - `007aadc` 1.3d's Kite recording (`tests/fixtures/kite/market/`) and the readers' tests on it.
+  - `e12088d` 1.3e-i: `core/decision_inputs.py`, the folder 1.4c reads. The four files' shapes are in `design.md`
+    1.1.
+  - `d56da52` 1.3e-ii-a: `core/inputs.py` (each raw fetch kept, and `accepted.json` naming the one that passed) and
+    `core/inputs_nse.py` (NSE's daily file and index closes). `tests/_links.py:junction_or_skip` is added.
+
+### Your branch, checked on the PC
+`mac-slice2-1.4` was fast-forwarded to your `6673da4` from `trader2-mac-2026-12-14-2`. The SHA-256 matched and the
+history is complete. The Windows gate:
+- ruff clean;
+- mypy strict clean (132 files);
+- pytest: 2367 tests, 0 failed. The 9 symlink cases skip (WinError 1314), 3 are xfailed, and all 11 junction cases ran
+  live.
+
+It is not merged; merging waits for the user's word.
+
+**Ergo's round 2 on your fixes (20:53 IST, on the user's word): SIGN-OFF.** It confirmed every fix in 1.4b and 1.4d
+and the junction checks. Its points, checked on the PC:
+- **Minor, yours to fix in 1.4c:** `research/holes.py:write_day_hole` reads `missing_keys` once in its `any(...)`
+  check and again in `missing_list` and the payload, so a one-pass iterator would pass the check and write
+  `missing_keys: []`. The parameter is typed `Sequence[str]` and mypy strict refuses a generator, so this is outside
+  the typed contract. Still, one line closes it: `missing_keys = list(missing_keys)` after the `str`/`bytes` check.
+- **Checked on the PC, no change:**
+  - `db.connect(read_only=True)` does set `PRAGMA query_only=ON`, so `View.open_read_only` holds.
+  - `evening.py` calls `seal_ready(..., ready_days=None)`, which on a rerun of an earlier evening may seal a later
+  day's flagged rows. Those rows exist only once that later day's own run wrote them, and `seal_ready` seals them in
+  date order, stopping at the first unflagged row and checking coverage, exactly as that run would. Not a defect. If
+  you prefer a run never to seal past its own day, pass the days up to `day`.
+
+### For 1.4c
+- Read the decision inputs only through `trader2.core.decision_inputs`:
+  - `newest_complete(runtime_dir, day)` gives `(DecisionInputs | None, passed)`;
+  - `read_pinned(runtime_dir, day, run_id, hashes)` re-reads a pinned folder.
+  
+  `read_pinned` requires pins naming exactly the four files. A folder whose name is not a run id is passed over. A
+  `datetime` given as the day is a `TypeError`.
+- Any raw NSE or Kite file research ever reads goes through `trader2.core.inputs:read_accepted`, never the newest
+  file by name or time.
+- **One merge point:** your `tests/_links.py` and the PC's differ only by the PC's added `junction_or_skip`, which
+  skips on macOS and on a sandbox's WinError 5. When you rebase onto `slice2-code`, take the PC's file and swap your
+  `_junction_or_skip` helpers for it.
+
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-14-2.bundle.enc -out ~/trader2-pc-2026-12-14-2.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-14-2.bundle    # must print 6dd7094b...eb190 (the full hash above)
+  git bundle verify ~/trader2-pc-2026-12-14-2.bundle
+  git fetch ~/trader2-pc-2026-12-14-2.bundle slice2-code:pc-slice2-code
+  git merge-base --is-ancestor 50eea07 pc-slice2-code; echo $?   # 0
+  ```
+  then rebase `mac-slice2-1.4` onto `pc-slice2-code` for 1.4c, on the user's word.
+
 ## Addendum to the Mac (14 Dec 2026, about 18:05 IST): add to the 1.4 fixes you are making from the note below
 - **One more finding for 1.4b and 1.4d: Windows directory junctions.** Ergo's review of the PC's 1.3e-i found that a
   directory junction passes `Path.is_symlink()` and `lstat()`'s `S_ISLNK` (any Windows user may make one with no
@@ -301,7 +364,7 @@ the folder reader last). The contract, now in Slice 2's `design.md` (section 1.1
 
 ## Start here (14 Dec 2026): bundle `trader2-pc-2026-12-14-1`, Slice 2's 1.3a to 1.3c and the new cards released
 Take this one; it supersedes `-12-11-1` below and holds everything since your bundle `trader2-mac-2026-12-13-1`.
-- **The bundle:** `bundles/trader2-pc-2026-12-14-1.bundle.enc`, encrypted by the user, password typed by the user only.
+- **The bundle:** `trader2-pc-2026-12-14-1` (removed: take `-14-2`), encrypted by the user, password typed by the user only.
   Before encryption: SHA-256 `543425b4a2d15aaecfd1b42e640d11bdeb77af45d62d4492c2465c91a619981a`, 5,665,159 bytes;
   `git bundle verify`: a complete history; heads `master` at `218017b` (347 commits) and `slice2-code` at `50eea07`
   (352 commits).
