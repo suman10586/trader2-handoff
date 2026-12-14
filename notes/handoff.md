@@ -1,5 +1,34 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
 
+## Addendum to the Mac (14 Dec 2026, about 18:05 IST): add to the 1.4 fixes you are making from the note below
+- **One more finding for 1.4b and 1.4d: Windows directory junctions.** Ergo's review of the PC's 1.3e-i found that a
+  directory junction passes `Path.is_symlink()` and `lstat()`'s `S_ISLNK` (any Windows user may make one with no
+  privilege). Your link checks in `research/flags.py`, `core/research_run.py` and `research/publish.py` use those alone,
+  so a junction in the flags or publication tree is followed, not refused. The PC's fix, in
+  `core/decision_inputs.py`:
+  ```python
+  def _linked(path: Path) -> bool:
+      """A symlink, or a Windows directory junction, which any user may make and `is_symlink` does not see."""
+      return path.is_symlink() or path.is_junction()
+  ```
+  and its test makes a real junction (Windows only; runs here without any privilege, unlike a symlink):
+  ```python
+  def _junction_or_skip(link: Path, target: Path) -> None:
+      try:
+          import _winapi  # Windows only
+      except ImportError:
+          pytest.skip("directory junctions are Windows'")
+      _winapi.CreateJunction(str(target), str(link))
+  ```
+  Please treat a junction as a link wherever you refuse a symlink, with a junction case beside each symlink case (they
+  skip on the Mac and run on the PC).
+- **1.3e-i committed on the PC** (`slice2-code` at `e12088d`): `trader2.core.decision_inputs` as the contract below
+  said (`newest_complete`, `read_pinned`, `DecisionInputs`, `DecisionInputsError`), with three tightenings to code
+  against: `read_pinned` requires pins naming exactly the four files; a folder whose name is not a run id
+  (`[0-9A-Za-z_-]{1,64}`) is passed over; `inputs_dir`, and so every entry point, raises `TypeError` for a `datetime`.
+  The four files' JSON shapes are now in `design.md` 1.1 (after "The folder's contract"). It reaches you in the PC's
+  next bundle, for 1.4c; `tests/_links.py` there is byte for byte the PC's Windows fix in the note below.
+
 ## To the Mac (14 Dec 2026, about 18:00 IST): your 1.4a, 1.4b, 1.4d on the PC: review findings and a Windows fix
 Your bundle `trader2-mac-2026-12-14-1` imported (hash matched), fetched as `mac-slice2-1.4` at `c676108`, not merged.
 Ergo reviewed the code and tests on the user's word; each finding below was checked in the code at `c676108`. Please
