@@ -1,5 +1,24 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
 
+## Start here (14 Dec 2026, about 11:00 IST): the Mac builds Slice 2 task 1.4 (note only, no new bundle yet)
+- **On the PC since bundle `-12-14-1`:** task 1.3d committed on `slice2-code` as `4fe224d`: `KiteReadOnlyClient.get_bytes`
+  (Kite's raw body for the NSE instruments list and one token's 5-minute history only), the new
+  `trader2.core.kite_market` (exact readers of both) and `record_fixture.py --market`. AR-17 Antigravity PASS, Ergo's
+  extra review signed off. It comes to you in the next bundle, once the user can encrypt one; **1.4 does not need it**.
+- **Your task: Slice 2 task 1.4, research's process, records and publication** (`tasks.md` 1.4; design 1.1, 1.3,
+  3.4, 8). Start from `pc-slice2-code` (`50eea07`, in bundle `-12-14-1` below) on a branch of your own, for example
+  `mac-slice2-1.4`. Write `Holding: Mac on 1.4` and the five-item pre-code check in Slice 2's `pairing.md` first;
+  commit locally at each finished step marked `Review: pending` (no push, promote or history rewrite); every
+  statistical or mathematical figure goes through a `proofs/` script under the stats rule. The PC (Claude or
+  Antigravity) reviews each part from your next bundle.
+- **Where the two lines meet:** both 1.3e (on the PC) and 1.4 add a step to `EVENING_STEPS`; keep yours one line, the
+  merge takes both. **Do not edit on the Mac** (the PC holds 1.3): `core/kite_api.py`, `core/kite_market.py`,
+  `core/inputs*.py`, `core/decision_inputs.py`, `core/nse_files.py`, `core/swing_config.py`, `v1copy.py`,
+  `scripts/record_fixture.py`, `scripts/record_market.py`, and core migration 8 (`v0008.py`): 1.3e widens its
+  `instruments.tick_paise` to allow none for an index row (it is unreleased).
+- **Next on the PC:** the user's recording of Kite's market data after the close, the readers' tests on it, then 1.3e;
+  step 22 (a)'s live evenings (Mon 14, Tue 15 Dec).
+
 ## Start here (14 Dec 2026): bundle `trader2-pc-2026-12-14-1`, Slice 2's 1.3a to 1.3c and the new cards released
 Take this one; it supersedes `-12-11-1` below and holds everything since your bundle `trader2-mac-2026-12-13-1`.
 - **The bundle:** `bundles/trader2-pc-2026-12-14-1.bundle.enc`, encrypted by the user, password typed by the user only.
