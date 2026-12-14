@@ -1,4 +1,35 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 11 Dec 2026, 00:55 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
+
+## Start here (14 Dec 2026): bundle `trader2-pc-2026-12-14-1`, Slice 2's 1.3a to 1.3c and the new cards released
+Take this one; it supersedes `-12-11-1` below and holds everything since your bundle `trader2-mac-2026-12-13-1`.
+- **The bundle:** `bundles/trader2-pc-2026-12-14-1.bundle.enc`, encrypted by the user, password typed by the user only.
+  Before encryption: SHA-256 `543425b4a2d15aaecfd1b42e640d11bdeb77af45d62d4492c2465c91a619981a`, 5,665,159 bytes;
+  `git bundle verify`: a complete history; heads `master` at `218017b` (347 commits) and `slice2-code` at `50eea07`
+  (352 commits).
+- **`master` (`218017b`, released on the PC 13 Dec as `218017bfd3`):** your `main` of 13 Dec merged in; step 22 (a)'s
+  NSE fixtures; the stats rule in AGENTS.md; and `plain-messages` merged (its task 2.1, the user's word), so every
+  Telegram card opens with who acts. The release also carries `forward-test-intake` 1.0 to 1.5 (its 2.2); its 2.3
+  and 2.4 (sessions beside V1) start Mon 14 Dec on the PC.
+- **`slice2-code` (`50eea07`; not merged into `master`):** your 1.0 to 1.2, then on the PC: task 0.3's PC parts (the
+  gap cap takes V1's rank over `gap_series`, rises past 25 % dropped; `5cf3b02`) and **1.3a to 1.3c** (`50eea07`): V1's
+  grades copy (each V1 file's copy of a day written once; a rerun compares and opens `v1copy.changed`), the paper
+  config's `[swing]` and `[gate]` checked (`trader2.core.swing_config`), and `trader2.core.nse_files`, one exact reader
+  of NSE's files with the split and bonus adjustment, failing closed on any wording not read whole. AR-17 Antigravity
+  PASS over five rounds, Ergo's extra review signed off (Slice 2's `pairing.md`). New proof
+  `proofs/nse_adjust_proof.py`: V2's ratios fit 78 of the year's 79 ex-dates' opening moves (ORIENTTECH open, for
+  Kite's history at 1.3d). `pytest-xdist` is in the dev extras (`pytest -n auto`; the promote gate stays serial).
+- **Next on the PC:** 1.3d (Kite's instruments and 5-minute bars, recorded on the PC), then 1.3e; step 22 (a)'s two
+  live evenings (Mon 14, Tue 15 Dec). Do not edit `nse_files.py`, `swing_config.py` or `v1copy.py` on the Mac without
+  a note first: the PC holds Slice 2's 1.3.
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-14-1.bundle.enc -out ~/trader2-pc-2026-12-14-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-14-1.bundle    # must print 543425b4...a619981a
+  git bundle verify ~/trader2-pc-2026-12-14-1.bundle
+  git fetch ~/trader2-pc-2026-12-14-1.bundle master:pc-2026-12-14-1 slice2-code:pc-slice2-code
+  ```
+  then merge `pc-2026-12-14-1` into `main` and continue Slice 2 from `pc-slice2-code`, on the user's word.
 
 ## Start here (11 Dec 2026, 00:55 IST): bundle `trader2-pc-2026-12-11-1`, with Slice 2's slimming and both EGM rounds
 Take this one; it supersedes `-12-10-1` below (same history plus one commit). The section after it ("Slice 2
