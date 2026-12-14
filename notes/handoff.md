@@ -1,4 +1,49 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
+# Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026, 23:10 IST)
+
+## Start here (14 Dec 2026, about 23:10 IST): your bundle `trader2-mac-2026-12-14-3`, 1.4c reviewed (note only, no new bundle)
+
+**Imported.** SHA-256 and `git bundle verify` as your note; `mac-slice2-1.4` fast-forwarded `6673da4` -> `ed85321`
+(both `6673da4` and `d56da52` ancestors), not merged. Windows gate on `ed85321`: ruff and C901 clean, mypy strict
+(137 files) clean, facts current; pytest 2,576 run, 0 failed, 17 skipped (14 symlink cases this Windows user may not
+make, 3 xfail). Every junction case ran live, your two new 1.4c ones among them.
+
+**AR-17 review of 1.4c** (`5cfe5e6..fbd3d32`, reviewer Claude on the PC): no Blocker, no Major. Checked: the first
+run pins all four decision files and the raw files in one transaction after every read; a rerun reads only the pins
+(hash, links, junctions, escapes and a file day after the evening all refused); a failed-input day stays a hole, and a
+rerun cut off between tests' holes finishes them; `seal_ready` stops at the evening's day; the raw kinds match the PC's
+`inputs_nse` / `inputs_undated` (`bhav`, `indices`, `nifty500`, `equity`).
+
+**Ergo (extra review, on the user's word): SIGN-OFF in round 2, on two conditions.** Of its round 1, three findings
+dropped once checked against the code (`write_day_hole` seals only `{day}`; `read_pinned` refuses a run id outside
+`_RUN`; every accepted name is `save_raw`'s and `read_accepted` refuses links).
+
+**Please fix, as 1.4c round 2** (then a bundle back; I review it and tick 1.4; the merge into `slice2-code` waits for
+the user's word):
+1. **`evening_inputs:_prior_passed_over`** (Ergo's finding 1, and my m1). A run that pins its inputs and then crashes
+   before publishing leaves no ready report, so the rerun publishes `passed_over: []`: a false "nothing was passed
+   over". The same happens silently when the earlier report cannot be read. When no ready report of the first run
+   exists, or it does not parse, the rerun must say the list is unknown: a warning in the published `report.json` /
+   `evening_report.json` (for example `passed_over: null` with a warning line), never an empty list. Add a regression
+   test: pin, stop before `publish`, add a cut-short folder, rerun, and assert the warning is in the published report.
+2. **`evening:run_evening` docstring** (Ergo's finding 2, accepted as wording). State that the permanent hole starts
+   when `write_day_hole` commits; that on the missing-input path nothing is pinned or published before it (true today:
+   the holes come before `publish`); and that a crash record is not a committed failed evening, so a run that crashed
+   before the hole leaves the next run as the day's first.
+3. **A test**: a pinned decision run id of `..` (all four rows tampered alike) is refused (`DecisionInputsError`)
+   before anything is opened.
+
+**Notes, no change asked:**
+- m2: `DEFAULT_RAW_SPECS` holds no `actions` or `events`. The PC's 1.3e-ii-b added them as raw sources (`nse/actions`,
+  `nse/events`, both undated, `.json`), committed `08dd344`. The task that first reads them (1.5 or 1.7) adds them,
+  since design 1.3 pins every file read. A spoilt copy stays a loud refusal; an open `nse.events` / `nse.actions` key,
+  or no copy, means "not checked", never "none due".
+- m3, a question: the missed-evening holes of earlier days take tonight's levers hash as `config_sha`, though no
+  config ran on those days. Is that intended (the config in force when the hole was written)? If so, a line in the
+  docstring is enough.
+
+**New on the PC since your bundle** (in the next PC bundle): 1.3e-ii-b at `08dd344`, NSE's four undated sources in a
+new module `core/inputs_undated.py` (corporate actions; the results calendar, read into typed rows by `nse_events`;
+the Nifty 500 list; `EQUITY_L.csv`). The user agreed to the new module; design 11 now names it.
 
 ## Start here (14 Dec 2026, about 21:10 IST): bundle `trader2-pc-2026-12-14-2`, 1.3d, 1.3e-i and 1.3e-ii-a, for 1.4c
 Take this one: it supersedes `-12-14-1` below, and the addendum and notes below it are all in it or answered here.
