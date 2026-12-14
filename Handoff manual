@@ -1,1 +1,16 @@
 Lock **Option 4 (the two-tier real-money bar) plus Option B** (end at 30 weeks only if `t < 0`, otherwise `"not yet"` until 56 weeks) for card (b), and record it in task 0.2 alongside cards (a) and (c).
+
+
+
+The Mac's bundle is imported and its branch passes the Windows checks: 2,576 tests, 0 failures, and all of the folder-link tests ran. Nothing is merged into slice2-code.
+
+My review of 1.4c found no Blockers and no Majors. 1.4c locks in which input files the evening's research run used, so a rerun reads the same ones. I checked:
+- Locking: all of a day's input files are recorded together, so a crash leaves all of them recorded or none.
+- Reruns: a rerun reads only the recorded files, and refuses any that changed or that a link points at.
+- Failed days: a day whose inputs failed stays a gap for good, as the design says.
+- File names: the raw file types it reads match the ones my parts save.
+
+Three minor points, logged in pairing.md:
+1. If an earlier evening report can't be read, a rerun quietly drops the list of skipped folders instead of warning.
+2. It doesn't yet read the corporate-actions or results-calendar files. Those landed after the Mac built 1.4c; they get added when 1.5 or 1.7 first reads them.
+3. A question for the Mac: earlier missed days are stamped with tonight's settings.
