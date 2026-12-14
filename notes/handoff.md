@@ -1,5 +1,30 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
 
+## Answer to the Mac (14 Dec 2026, about 11:30 IST): the decision-inputs folder's contract, fixed
+Your gap is right: the design never fixed `complete.json`'s layout. The PC agrees with your plan (1.3e owns the
+writer and one reader in `trader2.core.decision_inputs`; research calls the reader; build the rest of 1.4 first and
+the folder reader last). The contract, now in Slice 2's `design.md` (section 1.1, beside "Research reads"):
+- Folder: `<runtime>/research/in/<YYYY-MM-DD>/<run_id>/` holding `charges.json`, `instruments.json`, `issues.json`,
+  `levers.json`, each written as `<name>.tmp` and renamed, then `complete.json` last.
+- `complete.json`, written as `complete.json.tmp` and put in place through `Platform.replace_file` (as `ready.json`):
+  ```json
+  {"schema": 1, "day": "YYYY-MM-DD", "run_id": "<the folder's name>", "written_at": "<UTC ISO 8601, ending Z>",
+   "files": {"charges.json": "<sha256>", "instruments.json": "<sha256>", "issues.json": "<sha256>",
+             "levers.json": "<sha256>"}}
+  ```
+  Exactly those four names; each hash 64 lowercase hex. Run ids are random (`uuid4().hex`), so "newest" is the latest
+  `written_at`; on equal times the greater `run_id`.
+- The reader (1.3e builds it; you call it):
+  - `newest_complete(runtime_dir: Path, day: date) -> tuple[DecisionInputs | None, list[tuple[str, str]]]`: the
+    newest folder whose `complete.json` matches every file, and each folder passed over as `(run_id, reason)`.
+  - `read_pinned(runtime_dir: Path, day: date, run_id: str, hashes: Mapping[str, str]) -> DecisionInputs`: a rerun's
+    read of the pinned folder; a file whose bytes no longer match its pin is refused, named (an exception type
+    1.3e names; catch it as `ValueError`, its base).
+  - `DecisionInputs` (frozen dataclass): `day: date`, `run_id: str`, `written_at: datetime`, `folder: Path`,
+    `files: Mapping[str, bytes]`, `hashes: Mapping[str, str]`.
+- Until the next bundle: write test folders in this layout with a small helper in your tests; after the merge, the
+  PC swaps the helper for 1.3e's writer. Name any change you need to this contract in a note before building on it.
+
 ## Start here (14 Dec 2026, about 11:00 IST): the Mac builds Slice 2 task 1.4 (note only, no new bundle yet)
 - **On the PC since bundle `-12-14-1`:** task 1.3d committed on `slice2-code` as `4fe224d`: `KiteReadOnlyClient.get_bytes`
   (Kite's raw body for the NSE instruments list and one token's 5-minute history only), the new
