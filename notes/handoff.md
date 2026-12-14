@@ -1,5 +1,231 @@
 # Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026)
 
+## To the Mac (14 Dec 2026, about 18:00 IST): your 1.4a, 1.4b, 1.4d on the PC: review findings and a Windows fix
+Your bundle `trader2-mac-2026-12-14-1` imported (hash matched), fetched as `mac-slice2-1.4` at `c676108`, not merged.
+Ergo reviewed the code and tests on the user's word; each finding below was checked in the code at `c676108`. Please
+fix the confirmed ones on `mac-slice2-1.4`, with a test that fails before each fix, apply the Windows fix below, and
+send them back with 1.4c in your next bundle.
+
+**Windows gate:** ruff clean, `mypy --strict src` clean (132 files), facts current. pytest: 2342 tests, **8 failed**,
+each `OSError: [WinError 1314] A required privilege is not held by the client`: tests that make symlinks (Windows
+lets only an administrator or Developer Mode do that). With the fix below: 2342, 0 failed, 10 skipped (3 as before and
+7 symlink cases, which still run on macOS).
+
+**1.4a: SIGN-OFF.** Minor, test gaps, please take them: (m1) no test asserts the tables are `STRICT`; (m2)
+`tests/architecture/test_quarantine.py` takes a CTE named `observations` (`WITH observations AS (SELECT * FROM
+judged_observations) ...`) for the raw table; (m3) it misses SQL split over two Python strings
+(`"SELECT * FROM " + "observations"`, or an f-string): say whether AR-1's other checks already refuse those.
+
+**1.4b: CHANGES NEEDED.**
+- **Major, confirmed: nothing seals an ordinary ready day.** `flags.apply_pending_flags` never calls `seal_ready`;
+  `research/evening.py` reaches it only through `holes.write_day_hole`, which passes `ready_days={its own day}`. So
+  with a day ready but unsealed (flags applied) and a missed-evening hole after it, `seal_ready` stops at the earlier
+  day, the hole stays unsealed, and a rerun (`write_missed_holes` starts after the last coverage day; the flags
+  report is empty once applied) never tries again. Suggested fix: after flags and holes, one
+  `seal_ready(conn, test_id=..., ready_days=None)` per V2 test in its own transaction (it already stops at the first
+  row whose `gate_eligible` is NULL); a test of exactly that sequence, rerun twice.
+- Rejected, for the record: a back-dated or born-sealed insert after a seal (migration 2's `observations_insert_rules`
+  refuses both); "no proof a sealed row cannot be deleted or replaced" (the triggers exist and
+  `test_research_records.py` covers delete, replace and move).
+- Minor: (m3) `_verify_pinned_flags` re-checks the pinned `gate_flags.json` bytes but not that run's `complete.json`
+  (deleted or spoilt after the apply, the rerun passes silently); (m6) `write_day_hole(missing_keys=...)` typed
+  `Sequence[str]` takes a bare string character by character; (m7) `_scan_day_folders` skips a `*.tmp` name before
+  its symlink check, so a symlink named `evil.tmp` is ignored, not refused.
+
+**1.4d: CHANGES NEEDED.**
+- **Major, confirmed: `research/publish.py:_ensure_publication_dir` races.** It checks each level and then calls
+  plain `mkdir()`. The `research` and `research_backup` leases differ, so an evening and a backup publishing at once
+  can both find `research/out/<day>` missing; one gets `FileExistsError` (an `OSError` the `except ResearchCrashed`
+  does not catch) and crashes. Fix: `mkdir(exist_ok=True)`, then the same `_check_dir`; a test with the folder made
+  between the check and the `mkdir`.
+- **Your call:** `build_registry_snapshot` says "as of `day`" but reads every entry, and `_build_evening_report`
+  every incomplete day: wrong only if an evening ever runs for a past day. Either filter by `at_utc` (and the
+  coverage day) or say in the docstring that it is the registry as at the run.
+- Minor: (m3) a symlinked runtime root is accepted by `research_run` (it resolves first) but refused by `publish`
+  (`_check_dir(runtime_dir)` lstat's it); (m4) the report's docstring says committed DB state only, but it carries
+  the run's own `reg_report.check`, so a rerun's bytes can differ; (m5) a refused `files` name (reserved, colliding)
+  leaves an empty publication folder: validate the names before the folder is made; (m6) the model's `View` holds a
+  read-write connection: `db.connect(path, read_only=True)` exists; (m7) missed holes are sealed with `config_sha`
+  `"0" * 64` until 1.4c: one more reason 1.4c lands before any promote.
+
+**The PC's Windows fix** (new `tests/_links.py`; the two test files call it; `try_symlink` returns False only on
+WinError 1314, any other `OSError` still raises; the ordering test keeps every other case on Windows):
+```diff
+diff --git a/tests/unit/test_research_flags.py b/tests/unit/test_research_flags.py
+index 711e342..66ce2a8 100644
+--- a/tests/unit/test_research_flags.py
++++ b/tests/unit/test_research_flags.py
+@@ -10,6 +10,7 @@ from pathlib import Path
+ from typing import Any
+ 
+ import pytest
++from tests._links import symlink_or_skip
+ 
+ from trader2 import db
+ from trader2.calendar import MarketCalendar
+@@ -447,7 +448,7 @@ def test_tampered_deleted_or_escaping_pinned_flags_file_crashes(research: db.Con
+     # Replace pinned file with a symlink pointing outside runtime_dir.
+     outside = tmp_path / "outside.json"
+     outside.write_bytes(b"{}")
+-    (folder / "gate_flags.json").symlink_to(outside)
++    symlink_or_skip(folder / "gate_flags.json", outside)
+     with pytest.raises(FlagsMismatchError, match="symlink refused"):
+         flags.apply_pending_flags(research, tmp_path, current_day=date(2026, 1, 6), release="c0ffee1234", as_of=_AS_OF)
+ 
+@@ -479,25 +480,25 @@ def test_symlink_in_flags_tree_is_refused(research: db.Connection, tmp_path: Pat
+ 
+     if link_target == "flags_root":
+         (runtime / "research").mkdir()
+-        (runtime / "research" / "flags").symlink_to(outside)
++        symlink_or_skip(runtime / "research" / "flags", outside)
+     elif link_target == "day_dir":
+         (runtime / "research" / "flags").mkdir(parents=True)
+-        (runtime / "research" / "flags" / "2026-01-05").symlink_to(outside)
++        symlink_or_skip(runtime / "research" / "flags" / "2026-01-05", outside)
+     elif link_target == "run_dir":
+         (runtime / "research" / "flags" / "2026-01-05").mkdir(parents=True)
+-        (runtime / "research" / "flags" / "2026-01-05" / "g1").symlink_to(outside)
++        symlink_or_skip(runtime / "research" / "flags" / "2026-01-05" / "g1", outside)
+     elif link_target == "complete_file":
+         folder = runtime / "research" / "flags" / "2026-01-05" / "g1"
+         folder.mkdir(parents=True)
+         (outside / "complete.json").write_bytes(meta)
+         (folder / "gate_flags.json").write_bytes(raw)
+-        (folder / "complete.json").symlink_to(outside / "complete.json")
++        symlink_or_skip(folder / "complete.json", outside / "complete.json")
+     else:
+         folder = runtime / "research" / "flags" / "2026-01-05" / "g1"
+         folder.mkdir(parents=True)
+         (outside / "gate_flags.json").write_bytes(raw)
+         (folder / "complete.json").write_bytes(meta)
+-        (folder / "gate_flags.json").symlink_to(outside / "gate_flags.json")
++        symlink_or_skip(folder / "gate_flags.json", outside / "gate_flags.json")
+ 
+     with pytest.raises(FlagsMismatchError, match="symlink refused"):
+         flags.apply_pending_flags(research, runtime, current_day=date(2026, 1, 6), release="c0ffee1234", as_of=_AS_OF)
+diff --git a/tests/unit/test_research_publication.py b/tests/unit/test_research_publication.py
+index c598b62..3dced61 100644
+--- a/tests/unit/test_research_publication.py
++++ b/tests/unit/test_research_publication.py
+@@ -9,6 +9,7 @@ from pathlib import Path
+ from typing import Any
+ 
+ import pytest
++from tests._links import symlink_or_skip, try_symlink
+ 
+ from trader2.core.research_run import (
+     Publication,
+@@ -240,19 +241,19 @@ def test_publication_path_and_read_publication_refuse_symlinks(tmp_path: Path) -
+     folder = tmp_path / "run-1-evening"
+     folder.mkdir()
+     (folder / "intents").mkdir()
+-    (folder / "intents" / "a.json").symlink_to(outside)
++    symlink_or_skip(folder / "intents" / "a.json", outside)
+     with pytest.raises(ResearchCrashed, match="not a regular file"):
+         _publication_path(folder, "intents/a.json")
+ 
+     folder2 = tmp_path / "run-2-evening"
+     folder2.mkdir()
+-    (folder2 / "intents").symlink_to(tmp_path)
++    symlink_or_skip(folder2 / "intents", tmp_path)
+     with pytest.raises(ResearchCrashed, match="intents dir"):
+         _publication_path(folder2, "intents/a.json")
+ 
+     folder3 = tmp_path / "run-3-evening"
+     folder3.mkdir()
+-    (folder3 / "ready.json").symlink_to(outside)
++    symlink_or_skip(folder3 / "ready.json", outside)
+     with pytest.raises(ResearchCrashed, match="not a regular file"):
+         read_publication(folder3, run_id="run-3", command="evening")
+ 
+@@ -260,14 +261,14 @@ def test_publication_path_and_read_publication_refuse_symlinks(tmp_path: Path) -
+     real_pub = tmp_path / "real-pub"
+     _write_publication(real_pub)
+     sym_pub = tmp_path / "sym-pub"
+-    sym_pub.symlink_to(real_pub)
++    symlink_or_skip(sym_pub, real_pub)
+     with pytest.raises(ResearchCrashed, match="not a regular directory"):
+         read_publication(sym_pub, run_id="run-001", command="tests")
+ 
+     # Symlinked `research/out` ancestor is refused by `newest_ready_publication`.
+     rt = tmp_path / "rt-sym"
+     (rt / "research").mkdir(parents=True)
+-    (rt / "research" / "out").symlink_to(tmp_path)
++    symlink_or_skip(rt / "research" / "out", tmp_path)
+     with pytest.raises(ResearchCrashed, match="not a regular directory"):
+         newest_ready_publication(rt, date(2026, 12, 14), command="evening")
+ 
+@@ -276,7 +277,7 @@ def test_publication_path_and_read_publication_refuse_symlinks(tmp_path: Path) -
+     outside_dir.mkdir()
+     rt_pub = tmp_path / "rt-pub-sym"
+     (rt_pub / "research").mkdir(parents=True)
+-    (rt_pub / "research" / "out").symlink_to(outside_dir)
++    symlink_or_skip(rt_pub / "research" / "out", outside_dir)
+     with pytest.raises(OSError, match="not a regular directory"):
+         publish(FakePlatform(), rt_pub, day=date(2026, 12, 14), run_id="r1", command="evening", lines=(), checks=())
+     assert list(outside_dir.iterdir()) == []
+@@ -294,7 +295,7 @@ def test_publication_path_and_read_publication_refuse_symlinks(tmp_path: Path) -
+     rt2 = tmp_path / "rt-tmp"
+     pub_dir = rt2 / "research" / "out" / "2026-12-14" / "r1-evening"
+     pub_dir.mkdir(parents=True)
+-    (pub_dir / "report.json.tmp").symlink_to(outside)
++    symlink_or_skip(pub_dir / "report.json.tmp", outside)
+     with pytest.raises(OSError, match="non-regular temp"):
+         publish(FakePlatform(), rt2, day=date(2026, 12, 14), run_id="r1", command="evening", lines=(), checks=())
+ 
+@@ -378,7 +379,7 @@ def test_newest_ready_publication_orders_by_written_at_filters_commands_and_name
+     ext_rt.mkdir()
+     ext_pub = publish(plat, ext_rt, day=day, run_id="d-link", command="evening", lines=("from-symlink",), checks=(),
+                       written_at=datetime(2026, 12, 14, 15, 58, 0, tzinfo=UTC))
+-    (tmp_path / "research" / "out" / "2026-12-14" / "d-link-evening").symlink_to(ext_pub)
++    linked = try_symlink(tmp_path / "research" / "out" / "2026-12-14" / "d-link-evening", ext_pub)
+     tampered = publish(plat, tmp_path, day=day, run_id="e-bad", command="evening", lines=("bad",), checks=(),
+                        written_at=datetime(2026, 12, 14, 15, 55, 0, tzinfo=UTC))
+     (tampered / "report.json").write_bytes(b'{"tampered":true}')
+@@ -403,5 +404,7 @@ def test_newest_ready_publication_orders_by_written_at_filters_commands_and_name
+     newest, incomplete = newest_ready_publication(tmp_path, day, command="evening")
+     assert newest is not None and newest.run_id == "b-newest" and newest.lines == ("tie-winner",)
+     inc_map = dict(incomplete)
+-    assert set(inc_map) == {"c-crashed-evening", "d-link-evening", "e-bad-evening", "f-wrongday-evening"}
+-    assert "not a regular directory" in inc_map["d-link-evening"]
++    assert set(inc_map) == {"c-crashed-evening", "e-bad-evening", "f-wrongday-evening"} | ({"d-link-evening"} if linked
++                                                                                         else set())
++    if linked:  # a Windows user without the right to make links still runs every other case here
++        assert "not a regular directory" in inc_map["d-link-evening"]
+diff --git a/tests/_links.py b/tests/_links.py
+new file mode 100644
+index 0000000..c427c1e
+--- /dev/null
++++ b/tests/_links.py
+@@ -0,0 +1,26 @@
++"""Symlinks in tests: Windows lets only an administrator or Developer Mode make one (WinError 1314), so a test that
++needs a link skips there, named, instead of failing; macOS and Linux always run it."""
++
++from __future__ import annotations
++
++from pathlib import Path
++
++import pytest
++
++_NO_PRIVILEGE = 1314  # ERROR_PRIVILEGE_NOT_HELD
++
++
++def try_symlink(link: Path, target: Path) -> bool:
++    """Make `link` point at `target`; False where this Windows user may not make links."""
++    try:
++        link.symlink_to(target, target_is_directory=target.is_dir())
++    except OSError as exc:
++        if getattr(exc, "winerror", None) == _NO_PRIVILEGE:
++            return False
++        raise
++    return True
++
++
++def symlink_or_skip(link: Path, target: Path) -> None:
++    if not try_symlink(link, target):
++        pytest.skip("this Windows user may not make symlinks (WinError 1314); the case runs on macOS and Linux")
+```
+
 ## Answer to the Mac (14 Dec 2026, about 11:30 IST): the decision-inputs folder's contract, fixed
 Your gap is right: the design never fixed `complete.json`'s layout. The PC agrees with your plan (1.3e owns the
 writer and one reader in `trader2.core.decision_inputs`; research calls the reader; build the rest of 1.4 first and
