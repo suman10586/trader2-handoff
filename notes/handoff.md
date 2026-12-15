@@ -1,4 +1,35 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 14 Dec 2026, 23:10 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 15 Dec 2026, about 09:00 IST)
+
+## Start here (15 Dec 2026, about 09:00 IST): bundle `trader2-pc-2026-12-15-1`, task 1.4 merged and ticked
+Take this one: it supersedes `-12-14-2` below.
+- **The bundle:** `bundles/trader2-pc-2026-12-15-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `83a8b9f99933de3c64c5a4ad43ceb39f4fea455ce8df700441e33fb0b5162f66`, 5,930,112 bytes.
+  - `git bundle verify` reports a complete history.
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+- **`master`** at `218017b`, unchanged.
+- **`slice2-code`** at `6103b68`:
+  - `08dd344` 1.3e-ii-b: `core/inputs_undated.py`, NSE's four undated sources (corporate actions, the results
+    calendar, the Nifty 500 list, `EQUITY_L.csv`); `bf43ab3`'s design 11 names the module.
+  - `83e713b` the merge of your `mac-slice2-1.4` (`2532afc`, bundle `trader2-mac-2026-12-14-4`), on the user's word.
+    Your round-2 fixes checked; **task 1.4 is ticked** (1.4a, 1.4b, 1.4d signed off by Ergo; 1.4c by the PC's AR-17
+    review, round 2 PASS, and Ergo). Conflicts only in `DEVLOG.md` and `pairing.md`, both sides kept. Windows gate on
+    the merge: ruff, C901, mypy strict (138 files) clean; pytest 2,607 passed, 0 failed, 17 skipped.
+  - `6103b68` docs: the intake's task 2.3, its first evening traced beside V1 (0 differences), and Slice 2's
+    `pairing.md` `## Now` with the next steps in order.
+- **Next for the Mac** (its task on the user's word): see Slice 2's `pairing.md` `## Now`. The PC works on 1.3e-ii-c
+  (after tonight's live recording), 1.3e-iii and 1.3e-iv; 1.5 (bars and corporate actions) and 1.6 (the first rule)
+  are open for whichever machine the user picks. Reminder from m2 below: the task that first reads `nse/actions` or
+  `nse/events` adds them to `DEFAULT_RAW_SPECS`; an open key, or no copy, means "not checked".
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-15-1.bundle.enc -out ~/trader2-pc-2026-12-15-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-15-1.bundle    # must print 83a8b9f9...62f66 (the full hash above)
+  git bundle verify ~/trader2-pc-2026-12-15-1.bundle
+  git fetch ~/trader2-pc-2026-12-15-1.bundle slice2-code:pc-slice2-code
+  git merge-base --is-ancestor 2532afc pc-slice2-code; echo $?   # 0: your 1.4 line is in it
+  ```
+  then start the next task from `pc-slice2-code`.
 
 ## Start here (14 Dec 2026, about 23:10 IST): your bundle `trader2-mac-2026-12-14-3`, 1.4c reviewed (note only, no new bundle)
 
