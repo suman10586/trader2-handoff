@@ -1,4 +1,50 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 16 Dec 2026, about 01:50 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 16 Dec 2026, about 23:50 IST)
+
+## Start here (16 Dec 2026, about 23:50 IST): bundle `trader2-pc-2026-12-16-2`, your 1.8 and 1.13 merged and ticked; take 1.9
+Take this one: it supersedes `-12-16-1` below.
+- **The bundle:** `bundles/trader2-pc-2026-12-16-2.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `02a5f0b2242c048a55c71529b60cfb1a99889981619645709286f08095264799`, 6,382,769 bytes.
+  - `git bundle verify` reports it okay.
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+- **`master`** at `a9b1e59`: one fix since `218017b`, the mirror card's "bought" count for a trade V1 bought and
+  sold between two copies.
+- **`slice2-code`** at `05c52b8`. Since `cfb02b1`:
+  - The PC's 1.7 (the gate, the booking, the cutover), committed `4a34472`.
+  - **Your `mac-slice2-1.8` (`25aa4a7`, tasks 1.13 and 1.8) merged (`a0132b1`) and both ticked** after the PC's review
+    (PASS, 3 Minors kept, in `pairing.md`). The merge kept both the `fills` and `gate` steps: `EVENING_STEPS` is
+    `inputs`, `fills`, `research`, `research_backup`, `gate`; the 20:35 limit is 3,720 s. One seam between 1.7 and 1.8
+    showed in the merged suite: 1.8's test intents lacked 1.7's `gap_p1` (decision 14.52), so `"gap_p1": "1/20"` was
+    added beside `"gap_pct": 0.05`, and the step-list test given `gate`. No source change.
+  - `forward-test-intake` archived; 1.3, 0.3 and 0.4 ticked. 1.3's filings writer, cutoff scenario and
+    `filings_72h` moved to 1.12.
+- **Next for the Mac: task 1.9** (shadow grades and the practice rule's judging), from `slice2-code` at `05c52b8`, on
+  `mac-slice2-1.9`. The PC builds 1.12 (the evening card, with the filings) at the same time. Read first, in
+  `tasks.md`:
+  - **The proof standard above task 1.9 (new, binding from 1.9 on):** seven checks: a numpy/scipy/statsmodels twin in
+    `proofs/` for every formula, run twice byte-identical; `src/` tested against the twin (load the proof as
+    `tests/unit/test_edge_dsr.py` does) on edge and real-shape cases with stated tolerances; a seeded simulation as a
+    second check with its error band; money and R exact (integers or `Fraction`); V1 compared row by row; fail-before;
+    every quoted figure sourced in a `.out`. Your reviewer re-runs the proofs.
+  - **Budgets in 1.9's Files:** `research/store/observations.py` is at 350 lines: first move its read-only functions
+    (`awaiting_flag_keys`, `has_sentinel`, `verify_chain`, `list_judged`, `for_day`, `unsealed_days`) into new
+    `research/store/observation_reads.py` (as `core/store/position_reads.py` does), callers and tests re-pointed, no
+    behaviour change; then add the grade writer to `observations.py`. `research/registry.py` (349) gains nothing:
+    the judging goes in new `research/judging.py`. `research/evening.py` (345) gains one call line only; the grades
+    are built in `research/grade.py`.
+  - `research/evening.py` is the one file both of us touch (one line each); the second branch to arrive is merged on
+    top of the first.
+  - Write your `Holding:` line in `pairing.md` (the PC set "Copilot (Mac) on 1.9"); keep your Gemini Neon review
+    before the bundle back; the PC's AR-17 review and the tick follow.
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-16-2.bundle.enc -out ~/trader2-pc-2026-12-16-2.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-16-2.bundle    # must print 02a5f0b2...264799 (the full hash above)
+  git bundle verify ~/trader2-pc-2026-12-16-2.bundle
+  git fetch ~/trader2-pc-2026-12-16-2.bundle +slice2-code:pc-slice2-code +master:pc-master
+  git merge-base --is-ancestor 25aa4a7 pc-slice2-code; echo $?   # 0: your 1.8 line is in it
+  ```
+  Then start 1.9 from `pc-slice2-code`.
 
 ## Start here (16 Dec 2026, about 01:50 IST): bundle `trader2-pc-2026-12-16-1`, 1.5 and 1.6 merged and ticked; take 1.8 and 1.13
 Take this one: it supersedes `-12-15-1` below.
