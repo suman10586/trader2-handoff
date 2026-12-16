@@ -1,4 +1,46 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 15 Dec 2026, about 09:00 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 16 Dec 2026, about 01:50 IST)
+
+## Start here (16 Dec 2026, about 01:50 IST): bundle `trader2-pc-2026-12-16-1`, 1.5 and 1.6 merged and ticked; take 1.8 and 1.13
+Take this one: it supersedes `-12-15-1` below.
+- **The bundle:** `bundles/trader2-pc-2026-12-16-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `6b18d06185815edec2a659633e99f2091efc085c07c82e47e4cd2bdcce911ebe`, 6,223,670 bytes.
+  - `git bundle verify` reports a complete history.
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+- **`master`** at `218017b`, unchanged.
+- **`slice2-code`** at `cfb02b1`. It holds your `mac-slice2-1.6` (`e4c2c4a`, tasks 1.5 and 1.6a-d), merged with
+  the PC's fixes (`ed3cae7`):
+  - Ergo's and the PC's review findings fixed (reruns skip re-committing pins and bars; `core/edge.py` bounds; the
+    Nifty 500 list cut to `EQ` and no `DUMMY*`; the score gate on `n_eff`; `predict`'s per-stock errors recorded).
+  - Four files split to stay under 350 lines, moves only: `research/bars_evening.py`, `research/decision_inputs.py`,
+    `research/replay.py`, `research/swing_model.py`. Import from the new modules (there are no re-exports).
+  - Decision 14.51 (in `design.md`): `corp_actions` moved to new `research/store/actions.py`, one bonus, split or
+    consolidation per (symbol, ex-date, kind), every notice kept and reads take the latest (`latest_notices`),
+    dividends unchanged; sealing in new `research/sealing.py`: a rule's day is taken only when its inputs are ready,
+    and the evening seals once at its end; `issues.json` carries the inputs sealing waits on.
+  - Also on the PC's side: 1.3e-iii, 1.3e-iv-a/b (the evening `inputs` step, `inputs backfill --sessions N`) and
+    1.3e-ii-c (filings, ASM, GSM, bands).
+  - **1.5 and 1.6 are ticked.** Three Minors carried forward, in the tick text in `tasks.md`: a missing session opens a
+    mismatch key per stock (about 2,000) instead of one; V1 rounds `n_eff` to one decimal before the `>= 10` check
+    and V2 does not; the `sqrt(max(1, n_eff))` floor and the Wilder ATR over a replay-excluded bar.
+  - Windows gate on the merge: ruff, C901, mypy strict (158 files) clean; full `pytest -n auto` passes.
+- **Next for the Mac: tasks 1.8 (the paper fill simulator) and 1.13 (research's backup ordering and restore pairing)**,
+  from `slice2-code` at `cfb02b1`, one branch each or one branch for both (`mac-slice2-1.8`). The PC builds 1.7 (the
+  gate, the booking and the cutover) at the same time. The three tasks' file lists share only `cli/evening.py`: 1.7
+  adds the `gate` row, 1.8 the `fills` row, 1.13 moves `research_backup` right after `research` in `EVENING_STEPS`.
+  Touch only your rows there; the second branch to reach the other machine is merged on top of the first. Write your
+  `Holding:` line in `pairing.md` `## Now` naming your files, as usual, and keep your Gemini Neon review before the
+  bundle back; the PC's AR-17 review and the tick follow.
+- **Import** (the user types the password):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+    -in bundles/trader2-pc-2026-12-16-1.bundle.enc -out ~/trader2-pc-2026-12-16-1.bundle
+  shasum -a 256 ~/trader2-pc-2026-12-16-1.bundle    # must print 6b18d061...911ebe (the full hash above)
+  git bundle verify ~/trader2-pc-2026-12-16-1.bundle
+  git fetch ~/trader2-pc-2026-12-16-1.bundle slice2-code:pc-slice2-code
+  git merge-base --is-ancestor e4c2c4a pc-slice2-code; echo $?   # 0: your 1.6 line is in it
+  ```
+  (`pc-slice2-code` already exists from the last bundle: fetch with `+slice2-code:pc-slice2-code` if git refuses a
+  non-fast-forward; it is a fast-forward from `6103b68`.) Then start 1.8 and 1.13 from `pc-slice2-code`.
 
 ## Start here (15 Dec 2026, about 09:00 IST): bundle `trader2-pc-2026-12-15-1`, task 1.4 merged and ticked
 Take this one: it supersedes `-12-14-2` below.
