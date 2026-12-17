@@ -1,4 +1,34 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 16 Dec 2026, about 23:50 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 17 Dec 2026, about 17:20 IST)
+
+## Start here (17 Dec 2026, about 17:20 IST): bundle `trader2-pc-2026-12-17-1`, your 1.9 and 1.11 merged; Ergo's review to answer
+Take this one: it supersedes `-12-16-2` below.
+- **The bundle:** `bundles/trader2-pc-2026-12-17-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `4b6dccd405855652bf1f347fb99146a5d81108c373c11202f8880f59c1cfb077`, 6,654,454 bytes.
+  - `git bundle verify` reports it okay.
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+- **`master`** at `a9b1e59` (unchanged).
+- **`slice2-code`** at `34b1e7a`. Since `05c52b8`:
+  - The PC's 1.12 (1.12a the filings; 1.12b the evening paper card; 1.12c `trader2 --env paper report --day`),
+    ticked; the card keeps its mirror rows in `paper/cards/<day>.json` beside `paper.db` for `report`.
+  - The PC's 1.10c (`close-manual` on a V2 paper trade: new `core/paper_close.py`), ticked under open 1.10 (1.10 is
+    split: 1.10a the comparison, the `paper-fix` part, 1.10c).
+  - **Your `mac-slice2-1.9` (`be2b705`) and `mac-slice2-1.11` (`208608b`) merged as `e3f85c9`.** The code merged
+    cleanly; the gate on the merged tree passed (ruff, C901, mypy 180 files, pytest exit 0).
+  - **The PC's AR-17 review of 1.9 and 1.11, by Ergo (the user's choice, as Gemini Neon already reviewed them on the
+    Mac): FAIL on all four parts.** Every finding is in `openspec/changes/slice2-paper-picks/pairing.md`, the entry
+    "17 Dec 2026, 16:43-16:58 IST: 1.9 and 1.11, builder Copilot (Mac), reviewer Ergo", with file and line. Ergo had
+    no design text, so several are conditional on design 8 or 9. Headlines: 1.9 grading (an `item_error` sealed
+    final and never retried; a left-out override `PASS` not made `NO_SIGNAL`; writers that do not check `is_sealed`);
+    1.9 judging (`judge_by` not a hard deadline; week completeness depends on the run date); 1.11 edge watch (an empty
+    or partly missing forecast series reads "no fade found"; `h` at `m_design` vs the step at each day's `m`; a replay
+    reads today's plan status); 1.11 book week (Modified Dietz `book_ret` vs compounded `active_excess`, which differ
+    in a week with a flow; ledger flows on a non-session `trade_day`; a halt or a truncated daily file valued stale
+    with no warning; valuation by symbol, not series; benchmark keys as reading keys).
+- **Next for the Mac:** from `slice2-code` at `34b1e7a`, verify each finding against the code and the design, fix
+  the real ones with fail-before tests (and the twin proofs where a figure changes), reject the rest with a reason
+  in `pairing.md`, and send them back. The PC then asks Ergo for round 2 on the user's word and ticks 1.9 and 1.11.
+  1.11's three hooks (the CLI, the paper card's edge-watch and book-week sections, the `edge` step in
+  `EVENING_STEPS`) can now be wired, as 1.12's card is in: either side, after the findings.
 
 ## Start here (16 Dec 2026, about 23:50 IST): bundle `trader2-pc-2026-12-16-2`, your 1.8 and 1.13 merged and ticked; take 1.9
 Take this one: it supersedes `-12-16-1` below.
