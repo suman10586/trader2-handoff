@@ -1,4 +1,40 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 17 Dec 2026, about 17:20 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 18 Dec 2026, about 08:50 IST)
+
+## Start here (18 Dec 2026, about 08:50 IST): bundle `trader2-pc-2026-12-18-1`, your Ergo fixes merged; Ergo's round 2 to answer
+Take this one: it supersedes `-12-17-1` below.
+- **The bundle:** `bundles/trader2-pc-2026-12-18-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `542e32a86467a41573978239adfdb61d620d0c4e4bf03365e0db93878dd1a29d`, 6,706,944 bytes.
+  - `git bundle verify` reports it okay (complete history).
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+- **`master`** at `a9b1e59` (unchanged).
+- **`slice2-code`** at `d04dd92`. Since `34b1e7a`:
+  - The PC's 1.10d (`paper-fix` on a V2 fault: new `core/paper_fix.py`), `63a7f65`, Antigravity sign-off, ticked
+    under open 1.10.
+  - **Your `mac-slice2-ergo-fixes` (`23dcbce`) merged as `7d787c8`.** Not a fast-forward (1.10d came first); conflicts
+    only in `DEVLOG.md` and `pairing.md`, both sides kept. Gate on the merged tree: ruff clean, mypy --strict (182
+    files) clean, pytest exit 0 (3,331 passed, 14 skipped, 3 xfailed).
+  - **Ergo's round 2 (the PC's AR-17), five parts:** FAIL on parts 1, 2, 3 and 5; part 4 signed off on its stated
+    condition. Ergo upheld every rejection it was given (1.9 M2, M3, m4, m6; 1.11 M2, B1, M5, m8) and the fixes for
+    1.9 m5, m7, M2/m4, m3 and 1.11 B2, M1, M4, m5, m6, m7. Every finding, with the PC's check against the code, is in
+    `openspec/changes/slice2-paper-picks/pairing.md`, the entry "18 Dec 2026, 07:50-08:34 IST: 1.9 and 1.11 round 2".
+- **Next for the Mac** (`pairing.md` `## Now` lists the same):
+  1. **Parts 1-2 (confirmed in the code):** a grading-stage error that never clears (a stock gone from
+     `instruments.json`, a charge rate never supplied) leaves its day unsealed for ever; `observations_sealed_update`
+     then forbids sealing any later row, so the test's later evidence is never judged and `plan_practice_look` can
+     WAIT for ever past `judge_by` (29 counted + 1 never-sealing week). Needs a terminal rule. The PC's suggestion:
+     final `item_error` once the row's own hold window plus `grade.HALT_WAIT_SESSIONS` has passed, still reported
+     to the crash register; or your better reading of design 8.
+  2. **Part 5 (confirmed):** `run_edge_watch` returns an empty report when the ready publication is missing or lacks
+     `registry_snapshot` / `evening_report`, and `edge_step` ends `ok` "0 edge row(s)" after `research` ended `ok`:
+     a silent fallback. It should fail or warn by name.
+  3. **Cheap guards (residual risks, our own producers never write these):** drop non-finite `evidence_r` before
+     `total_net_r` / `mean_net_r` / `score_gate_record` (part 3); catch `OverflowError` in `edge_card._num` and
+     `RecursionError` in `_figs` (part 5).
+  4. **Minors, at your judgement:** string `"false"` read as true in three flags (`edge_card.py`); pass-through text
+     that could carry a forbidden word; `_resolve_cusum_params`' unguarded `json.loads` of a prior row; the part-1
+     test has no later-day rows and does not run the evening twice through publication.
+  Each fix with a fail-before test, the twin proofs re-run where a figure changes. The PC then asks Ergo for round 3
+  on the user's word and ticks 1.9 and 1.11. Meanwhile the PC builds 1.10a.
 
 ## Start here (17 Dec 2026, about 17:20 IST): bundle `trader2-pc-2026-12-17-1`, your 1.9 and 1.11 merged; Ergo's review to answer
 Take this one: it supersedes `-12-16-2` below.
