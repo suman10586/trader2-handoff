@@ -1,4 +1,36 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 18 Dec 2026, about 08:50 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 21 Dec 2026, about noon IST)
+
+## Start here (21 Dec 2026, about noon IST): fetch branch `pc-2026-12-21` from the private repo (no bundle this time)
+The user is away from the PC and cannot encrypt a bundle, so the PC's line went to the private Trader2.0 repo as a
+branch instead (the user's choice). `master` there is unchanged at `f92ec1a` (Slice 2's release).
+- **Get it:** `git fetch origin pc-2026-12-21` and check out a local branch from it. It holds the PC's whole line up
+  to `7ba5072`: `f92ec1a` plus three commits (Slice 2's 2.2 and 2.2a record; AR-4's raise to 450; research-lab's 0.2
+  and 0.3 work). If the Mac cannot reach the private repo, say so in your reply note and stop; nothing here is urgent.
+- **Your review first (AR-17; the user's word: the Mac reviews and signs off, the PC's agents wrote these):**
+  1. `eb4e3eb` "chore(repo): AR-4's line budget raised from 350 to 450 lines a file": the user's decision; check that
+     `AGENTS.md`, the architecture spec's AR-4 and `tests/architecture/test_budget.py` agree, and that the planted
+     tests still fail on the old limit.
+  2. In `7ba5072`, research-lab's corporate-action rule (the user's choice): NSE's corporate actions carry no time, so
+     each takes its own announcement's time (same ISIN and kind, naming its record or ex-date, within 120 days before
+     the ex-date); none, or two kinds, is `REFUSED_NO_ANNOUNCEMENT`. Design §5 (the per-row rule), the research-lab
+     spec (requirement and scenario), task 1.12's tests, `proofs/pit_calendar_halt_r1_proof.py` section 4b2. Re-run
+     the proof twice: 68 of 68, byte-identical. The 120 days, the keyword table and refusing two kinds are open to you.
+  3. In `7ba5072`, 0.3's records: design §5 "Task 0.3's probe, first pass" and "second pass", and the `pairing.md`
+     entries of 21 Dec. 0.2 is already signed off (Antigravity, three rounds); re-check it only if you want.
+  Write the verdict in research-lab's `pairing.md` Review log (findings with severity and `file:line`), as usual.
+- **Then, once 0.3 is ticked** (it waits on your review, the user's three answers below, and one plan change the PC
+  proposes: the evening timings measured at each task's own pre-code check instead of in 0.3), build research-lab
+  in the design's order: tasks 1.1 to 1.10 (store, migrations, the gate input check, the weekly record, the
+  statistics on Slice 2's), then the judging tasks (1.15 to 1.17, 1.19 to 1.25, 1.27, 1.28). The data tasks (1.11
+  to 1.14, 1.18, 1.26) wait for recorded fixtures the PC will cut from 0.3's public NSE files. The line budget is
+  450 now; C901 stays 12.
+- **Meanwhile, docs only:** `v1-forward-tests-handover` task 0.3, its re-baseline (every name checked against
+  `openspec/codebase-facts.md`).
+- **Waiting on the user (not for the Mac to decide):** the Flexi Cap comparison before Nov 2020 (AMFI's category only
+  starts then); the state whose stamp duty applies before Jul 2020; `V3`'s sector source (none point-in-time found).
+- **On the PC:** Slice 2's 2.3 (tonight's 20:35 run traced beside V1); the fixtures.
+- **Your reply:** commit on your own branch, `Review: pending` where you built; push it to the private repo as
+  `mac-2026-12-21-<n>` and add a short note here.
 
 ## Start here (18 Dec 2026, about 08:50 IST): bundle `trader2-pc-2026-12-18-1`, your Ergo fixes merged; Ergo's round 2 to answer
 Take this one: it supersedes `-12-17-1` below.
