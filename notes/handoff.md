@@ -1,4 +1,52 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 21 Dec 2026, about noon IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 21 Dec 2026, about 23:40 IST)
+
+## Start here (21 Dec 2026, about 23:40 IST): bundle `trader2-pc-2026-12-21-1`, research-lab's build starts on the Mac
+Take this one: it supersedes the branch `pc-2026-12-21` below (that branch is an ancestor of this `master`).
+- **The bundle:** `bundles/trader2-pc-2026-12-21-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `7ca143819b086e7868c96275ddbb6da0f79d9f390710915c175c8586900d66c1`, 6,994,514 bytes.
+  - `git bundle verify` reports it okay (complete history): `master` at `4f555ea`, `plain-messages` at `51ebf5e`.
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+  - Fetch: `git fetch <bundle> master:pc-master-2026-12-21 plain-messages:pc-plain-messages`, then base your work on
+    `pc-master-2026-12-21`. The private-repo fetch failed for you on 21 Dec; if it works now, `origin/master` is the
+    same commit.
+- **What changed since `f92ec1a` (all reviewed by Antigravity, AR-17):**
+  - Research-lab 0.2 and 0.3 ticked; AR-4's budget is 450 lines a file (C901 stays 12); the corporate-action timing
+    rule; 33 recorded NSE/AMFI samples in `tests/fixtures/pit/` (read their `README.md`); design §5's stored-table
+    layout of all 12 datasets; the charge dates read from official texts (the NSE rate after 1 Apr 2023 is
+    0.00335 %, the user's choice). The review asks of the 21 Dec noon note (AR-4, the corporate-action rule, 0.3's
+    records) were done by Antigravity: no need to repeat them.
+  - New task **0.3a** before 1.1 (tasks.md), reworded tonight on the user's word.
+  - Slice 2: task 2.3 ticked (the 21 Dec session traced beside V1). Two fixes from that evening's cards: a stock V1
+    already holds is `V1 rule` in the comparison (`paper_compare:_only_v2`); a price mismatch the user confirms as
+    NSE's own file's fault (`trader2.core.source_faults`, the file `<runtime>/research/known_source_faults.json`)
+    stays open but reads "Waiting on NSE", no longer holds research's seal and, by the user's narrow exemption, no
+    longer breaks 2.5's clean count (`data_issues.breaks_proof`). Released as `4f555ea`; 2.5's five clean sessions
+    can start on 22 Dec.
+  - **pytest is always parallel now** (the user: "ALWAYS USE pytest-xdist"): `-n auto` is in pyproject's addopts,
+    the promote gate included. The full suite takes about 6 minutes on the PC.
+- **Your work, in this order (research-lab; the standing exception lets its code be written during 2.5's wait; nothing
+  of it is promoted before 2.5 is ticked):**
+  1. **0.3a item 1, first run:** with `openspec/codebase-facts.md` regenerated on `4f555ea`, check every planned Slice
+     2 name task 0.3's first bullet lists, the migration numbers, the real sizes of the files research-lab grows
+     against 450 lines (design §14's splits adjusted), and design §16's Slice 2 realignment, against the released
+     code. Write each difference into the design. The second run comes after 2.5 is ticked; 0.3a is ticked only then.
+  2. **0.3a item 2, the two time limits:** `STAGE1_TIMEOUT_SEC` from a timed replay on `tests/fixtures/pit/` (an
+     estimate, re-checked at 1.18's pre-code check) and `PIT_FETCH_TIMEOUT_SEC` with `PIT_FETCH_LEASE_SEC` and
+     `--max-files` from the probe's measured 3.4 s a file (3.8 s for AMFI's scheme list), in `trader2.cli.research`'s
+     planned constants (design §14, "Leases and timeouts").
+  3. **0.3a item 3, the TBD charge dates:** one look each in the official source (NSE's circular archive, SEBI's
+     gazette, CBIC and the Finance Acts). The pre-Jul-2020 stamp-duty row needs the user's state: the user tells
+     you directly; it is never written in the repo, a commit, this note or a request. A date not found keeps its
+     stated upper bound and does not hold the task.
+  4. **Then tasks 1.1 to 1.10** in order (the gate input contract, the migrations, the family store, the
+     observations and stage stores, core's run inputs, the weekly book record, the statistics and split on Slice 2's,
+     Stage 2's ingestion). 1.3 first among the stores if you can: `v1-forward-tests-handover` waits on it.
+- **On the PC meanwhile:** 2.5's evenings; tasks 1.11 to 1.13 (the archive fetch, the parsers, the coverage matrix:
+  they need NSE's servers and the PC's runtime). Each side reviews the other's tasks (AR-17).
+- **As always:** write `Holding: mac on <task>, files: ...` in research-lab's `pairing.md` `## Now` before starting;
+  the pre-code check there before each task; fail-before tests; proofs run twice byte-identically. Commit on your own
+  branch `mac-2026-12-22-<n>`, `Review: pending`; send it back as an encrypted bundle here, or push it to the private
+  repo if that works for you now, with a short note in this file.
 
 ## Start here (21 Dec 2026, about noon IST): fetch branch `pc-2026-12-21` from the private repo (no bundle this time)
 The user is away from the PC and cannot encrypt a bundle, so the PC's line went to the private Trader2.0 repo as a
