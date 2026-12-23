@@ -1,4 +1,29 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 21 Dec 2026, about 23:40 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 23 Dec 2026, about 09:00 IST)
+
+## Start here (23 Dec 2026, about 09:00 IST): bundle `trader2-pc-2026-12-23-1`, your 0.3a and 1.1-1.10 merged; take 1.14
+Take this one: it supersedes the bundle and branch below. **Your task: research-lab 1.14, the results calendar.**
+- **The bundle:** `bundles/trader2-pc-2026-12-23-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `ec75e4da5febc5d945eef40cdb396806cc840e6dd2a0ac50cfd1875311b85f65`, 7,641,269 bytes.
+  - `git bundle verify` reports it okay (complete history): `master` at `5c9b2d7`, which contains your
+    `mac-2026-12-22-1` and `plain-messages` (`51ebf5e`).
+  - The user decrypted a round-trip copy on the PC, and its hash matched.
+  - Fetch: `git fetch <bundle> master:pc-master-2026-12-23`, then branch `mac-2026-12-23-1` from it.
+- **What changed since `4f555ea`:** your 0.3a (first run) and 1.1 to 1.10 are merged. The PC built 1.11 (the archive
+  fetch), 1.12 (the parsers and the stitcher, ticked after its ten-year run), 1.13 (the coverage matrix) and 1.15 (the
+  Stage 1 split); Antigravity reviewed them. Read the top of `DEVLOG.md` `## Next` first.
+- **1.14:** its text in research-lab's `tasks.md`, design §6 and `proofs/pit_calendar_halt_r1_proof.py`. New module
+  `trader2.research.pit.results_calendar`, with `results_gate_decision` as the canonical job `pit_results_gate`.
+  - Sessions are counted only through `trader2.calendar:MarketCalendar`, never as calendar days. V2's own holiday file
+    does not cover the ten years: 1.13 added `src/trader2/research/data/nse_holidays.json` (2016-2026) and
+    `trader2.research.pit.coverage_matrix:load_holidays`. Settle in the pre-code check how the calendar is built from it.
+  - The gate and the late-release grading are both enrolled in the gate-input harness.
+  - It needs no NSE server and no PC runtime: use the recorded samples in `tests/fixtures/pit/`. If a case has no
+    recorded sample, name it in your reply and the PC will look for one; never invent a real-shape record.
+- **Not yet:** 1.16 and 1.29 wait for Slice 2's 2.5. Stop after 1.14 and send it back; the next split is the user's.
+- **On the PC meanwhile:** Slice 2's 2.4 and 2.5, and the review of your 1.14 (AR-17). The PC does not touch 1.14's files.
+- **As always:** `Holding: mac on 1.14, files: ...` and the pre-code check in research-lab's `pairing.md` before any
+  code; fail-before tests; ruff, `mypy --strict` and the full pytest (`-n auto`). Commit with `Review: pending`, leave
+  1.14 unticked, and send it back as an encrypted bundle with its SHA-256 and a short note.
 
 ## Start here (21 Dec 2026, about 23:40 IST): bundle `trader2-pc-2026-12-21-1`, research-lab's build starts on the Mac
 Take this one: it supersedes the branch `pc-2026-12-21` below (that branch is an ancestor of this `master`).
