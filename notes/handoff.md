@@ -1,6 +1,31 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 23 Dec 2026, about 09:00 IST)
+# Trader2.0: PC to Mac, the one handoff note (updated 23 Dec 2026, about 10:35 IST: after 1.14, take 1.19 and 1.22)
 
-## Start here (23 Dec 2026, about 09:00 IST): bundle `trader2-pc-2026-12-23-1`, your 0.3a and 1.1-1.10 merged; take 1.14
+## Start here (23 Dec 2026, after your 1.14): take 1.19, then 1.22, on the same bundle
+**No new bundle is needed.** Everything both tasks build on is in the one you have (`master` at `5c9b2d7`). Branch
+from your own 1.14, or from `pc-master-2026-12-23`; say which in your reply. You need not wait for 1.14's review: if
+it changes anything you use, the PC tells you here. Send 1.14 back whenever it is ready.
+- **First, 1.19, Stage 1 validation** (`tasks.md` 1.19; design §10 and §13.5): `research/stage1/validation.py`
+  (`V1` to `V3`, the coverage floors, `t_stress_scenario`, `t_capital_loss_bound`) and `research/stage1/diagnostics.py`
+  (report-only `V4`, `V5`). Its worked cases: `proofs/stage1_bet_selection_v1_v5_proof.py`.
+  - Pure functions, no CLI or evening step yet. The replay (1.18) is not built, so take its trades and weeks as
+    arguments; never write a stand-in for it. Name in the pre-code check anything the inputs cannot give.
+  - Reuse `week_mean_se`, `decompose_week_checked` and `stage1/stats.py`; no second copy of any formula (AR-2).
+- **Then 1.22, calibration** (`tasks.md` 1.22; design §11 and §13.5): `research/calibration.py`, on the released
+  `trader2.core.edge_drift:h5a_brier_check` and the view `shadow_regime_unjudged_observations` (its reader entry goes
+  into `tests/architecture/test_quarantine.py`). Its worked figures: `proofs/stats_calibration_lag_proof.py`.
+- **For both:** every gate enrolled in `tests/unit/test_gate_inputs.py`, and each statistic checked against scipy or
+  statsmodels in a proof under `proofs/`, run twice byte-identical, its `.out` beside it.
+- **On the PC since your bundle** (you do not have it, and neither task needs it): 1.23, the admission correlation
+  (`research/correlation.py`, and `active_holding_weeks` added to `stage1/stats.py`), and the V1 handover's
+  re-baseline. Expect small merges in `test_gate_inputs.py`, `stage1/stats.py`, `codebase-facts.md`, `DEVLOG.md` and
+  `pairing.md`; the PC does them.
+- **Leave alone:** 1.16, 1.27 and 1.29 (after Slice 2's 2.5); 1.17 (the PC, with the user); 1.18 and 1.24 to 1.26
+  (they need the others first). 1.20, 1.21 and 1.28 come next, on the user's word. Stop after 1.22.
+- **As always:** `Holding: mac on <task>, files: ...` and a pre-code check in `pairing.md` before any code; fail-before
+  tests; ruff, `mypy --strict`, the full pytest (`-n auto`). One commit per task with `Review: pending`, both left
+  unticked, back as one encrypted bundle with its SHA-256 and a short note.
+
+## The bundle and 1.14 (23 Dec 2026, about 09:00 IST): bundle `trader2-pc-2026-12-23-1`, your 0.3a and 1.1-1.10 merged; take 1.14
 Take this one: it supersedes the bundle and branch below. **Your task: research-lab 1.14, the results calendar.**
 - **The bundle:** `bundles/trader2-pc-2026-12-23-1.bundle.enc`, encrypted by the user, who alone types the password.
   - Before encryption: SHA-256 `ec75e4da5febc5d945eef40cdb396806cc840e6dd2a0ac50cfd1875311b85f65`, 7,641,269 bytes.
@@ -19,7 +44,7 @@ Take this one: it supersedes the bundle and branch below. **Your task: research-
   - The gate and the late-release grading are both enrolled in the gate-input harness.
   - It needs no NSE server and no PC runtime: use the recorded samples in `tests/fixtures/pit/`. If a case has no
     recorded sample, name it in your reply and the PC will look for one; never invent a real-shape record.
-- **Not yet:** 1.16 and 1.29 wait for Slice 2's 2.5. Stop after 1.14 and send it back; the next split is the user's.
+- **Not yet:** 1.16 and 1.29 wait for Slice 2's 2.5. After 1.14: the section above.
 - **On the PC meanwhile:** Slice 2's 2.4 and 2.5, and the review of your 1.14 (AR-17). The PC does not touch 1.14's files.
 - **As always:** `Holding: mac on 1.14, files: ...` and the pre-code check in research-lab's `pairing.md` before any
   code; fail-before tests; ruff, `mypy --strict` and the full pytest (`-n auto`). Commit with `Review: pending`, leave
