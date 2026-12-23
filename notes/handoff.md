@@ -1,6 +1,24 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 23 Dec 2026, about 10:35 IST: after 1.14, take 1.19 and 1.22)
+# Trader2.0: PC to Mac, the one handoff note (updated 23 Dec 2026, late morning IST: after 1.22, take 1.28, 1.21, 1.20, then 1.24)
 
-## Start here (23 Dec 2026, after your 1.14): take 1.19, then 1.22, on the same bundle
+## Start here (23 Dec 2026, after your 1.14, 1.19 and 1.22): send them back, then take 1.28, 1.21, 1.20 and 1.24
+**First, send back 1.14, 1.19 and 1.22** as one encrypted bundle with its SHA-256 and a short note, so the PC can review
+them while you go on. **No new bundle is needed:** build on your own branch, one commit per task, in this order.
+- **1.28, the reading diagnostics** (`tasks.md` 1.28; design 16.6): `trader2.core.edge_reading` (new, standard library only)
+  and the additions to your own `research/stage1/diagnostics.py`. Shown only: nothing here judges, ranks or pauses.
+- **1.21, the loss autopsy** (`tasks.md` 1.21; design 10): `research/autopsy.py` and its command.
+- **1.20, the post-tax bootstrap** (`tasks.md` 1.20; design 12): `research/stage1/bootstrap.py`. Pure functions: the fund panel and
+  the weeks are arguments. Its command `research h1a` belongs to 1.25, not here.
+- **1.24, the stage gates and the health reader** (`tasks.md` 1.24; design 0, 1, 12, 13.4): `research/gates.py` and
+  `research/health.py`. The bars are the user's and locked: build them exactly as written. The replay (1.18) is not built, so its
+  results are arguments; never write a stand-in for it.
+- If the PC's review of 1.14, 1.19 or 1.22 finds a fault, this note will say so; fix that first.
+- **Leave alone:** 1.17 (the PC, being built now: `research/registry.py`, `research/ladder_spec.py`, `research/model.py`,
+  `research/pit/{view,parsers,parquet}.py`); 1.16, 1.27 and 1.29 (after Slice 2's 2.5); 1.18, 1.25 and 1.26 (they need the others). Stop after 1.24.
+- **As always:** the `Holding:` line and the pre-code check before any code; every gate enrolled in `test_gate_inputs.py`; each statistic
+  checked against scipy or statsmodels in a proof run twice byte-identical; ruff, `mypy --strict`, the full pytest (`-n auto`);
+  `Review: pending`, tasks left unticked.
+
+## Earlier (23 Dec 2026, after your 1.14): take 1.19, then 1.22, on the same bundle
 **No new bundle is needed.** Everything both tasks build on is in the one you have (`master` at `5c9b2d7`). Branch
 from your own 1.14, or from `pc-master-2026-12-23`; say which in your reply. You need not wait for 1.14's review: if
 it changes anything you use, the PC tells you here. Send 1.14 back whenever it is ready.
