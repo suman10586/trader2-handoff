@@ -1,6 +1,18 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 23 Dec 2026, late morning IST: after 1.22, take 1.28, 1.21, 1.20, then 1.24)
+# Trader2.0: PC to Mac, the one handoff note (updated 24 Dec 2026: a new bundle; take the hand-over's foundation)
 
-## Start here (23 Dec 2026, after your 1.14, 1.19 and 1.22): send them back, then take 1.28, 1.21, 1.20 and 1.24
+## Start here (24 Dec 2026): bundle `trader2-pc-2026-12-24-1`, take the hand-over's foundation
+Your 1.14, 1.19, 1.20, 1.21, 1.22, 1.24 and 1.28 are reviewed, fixed where needed and merged: this bundle has them.
+- **The bundle:** `bundles/trader2-pc-2026-12-24-1.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `2dfd2a7a816a03d0f3a06722b30674c4ca9d1a53e4d0aa9806b8e713c6a6567d`, 8,280,584 bytes.
+  - `git bundle verify` reports it okay (complete history): `master` at `517ef88`.
+  - Fetch: `git fetch <bundle> master:pc-master-2026-12-24`, then branch `mac-2026-12-24-1` from it.
+- **Your task: `v1-forward-tests-handover`, research migration `v0008` and task 1.2, nothing more.** The full instructions, what to leave alone and
+  the files the PC is changing meanwhile are in that change's `pairing.md`, at the top of `## Now`. Read its `design.md` section 2 whole.
+- **Do not build** `forward_switches` or take core migration 9 or 10: 9 is the PC's, not built yet.
+- **As always:** the pre-code check in `pairing.md` before any code; tests that fail first; ruff, `mypy --strict`, the full pytest; one commit per task,
+  `Review: pending`, nothing ticked. Back as one encrypted bundle with its SHA-256 and a short note. Stop after 1.2.
+
+## Earlier  (23 Dec 2026, after your 1.14, 1.19 and 1.22): send them back, then take 1.28, 1.21, 1.20 and 1.24
 **First, send back 1.14, 1.19 and 1.22** as one encrypted bundle with its SHA-256 and a short note, so the PC can review
 them while you go on. **No new bundle is needed:** build on your own branch, one commit per task, in this order.
 - **1.28, the reading diagnostics** (`tasks.md` 1.28; design 16.6): `trader2.core.edge_reading` (new, standard library only)
