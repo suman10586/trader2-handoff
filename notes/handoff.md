@@ -1,6 +1,22 @@
-# Trader2.0: PC to Mac, the one handoff note (updated 24 Dec 2026: a new bundle; take the hand-over's foundation)
+# Trader2.0: PC to Mac, the one handoff note (updated 24 Dec 2026, afternoon: a new bundle; three tasks)
 
-## Start here (24 Dec 2026): bundle `trader2-pc-2026-12-24-1`, take the hand-over's foundation
+## Start here (24 Dec 2026, afternoon): bundle `trader2-pc-2026-12-24-2`, three tasks
+Your 1.10 judge and three collectors are merged and match V1's own rows. **This bundle has them, with three small fixes on top.**
+- **The bundle:** `bundles/trader2-pc-2026-12-24-2.bundle.enc`, encrypted by the user, who alone types the password.
+  - Before encryption: SHA-256 `7318521a4cb4b86973653928a164d2c6f7ca027cb893a8a482703adc8f3b92b0`, 8,521,260 bytes.
+  - Complete history. Two branches: `rl-1.18` at `5f0c995` (work from this one) and `master` at `f5619c5`.
+  - Fetch: `git fetch <bundle> rl-1.18:pc-rl-1.18-2026-12-24`, then branch `mac-2026-12-24-3` from it.
+- **What the comparison found:** ce-trix 26 of 26 signals (two were missing: young stocks refused by the 300-session rule, fixed with
+  `listed_on`); residual momentum's entrants all equal, 1,911 of 1,925 rows identical and the rest near a dividend or split; every
+  exit-shadow event found. Also fixed: TRIX in V1's order of sums (your point 5); an event with no bar on its signal day waits.
+  Your point 4: V1 does the same. Point 7: keep the private name for now.
+- **Your tasks, in order:** `research-lab` 1.29 (the pacing); 1.10's runner `research/v1_forward.py`; 1.10's comparison and switch, with **core
+  migration 11**. The full instructions, and the files the PC holds, are at the top of `## Now` in
+  `openspec/changes/v1-forward-tests-handover/pairing.md` inside the bundle. Stop after the third.
+- **As always:** the pre-code check before any code; tests that fail first; ruff, `mypy --strict`, the full pytest; one commit per piece,
+  `Review: pending`, nothing ticked. Back as one bundle with its SHA-256 and a short note.
+
+## Earlier (24 Dec 2026, morning): bundle `trader2-pc-2026-12-24-1`, take the hand-over's foundation
 Your 1.14, 1.19, 1.20, 1.21, 1.22, 1.24 and 1.28 are reviewed, fixed where needed and merged: this bundle has them.
 - **The bundle:** `bundles/trader2-pc-2026-12-24-1.bundle.enc`, encrypted by the user, who alone types the password.
   - Before encryption: SHA-256 `2dfd2a7a816a03d0f3a06722b30674c4ca9d1a53e4d0aa9806b8e713c6a6567d`, 8,280,584 bytes.
